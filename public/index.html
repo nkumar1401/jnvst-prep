@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#185FA5">
+<meta name="description" content="Free JNVST Class 6 Practice App — AI-powered mock tests for Navodaya Vidyalaya entrance exam">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="JNVST Prep">
+<link rel="manifest" href="/manifest.json">
+<title>JNVST Prep — Navodaya Vidyalaya Class 6</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #185FA5;
+    --primary-light: #E6F1FB;
+    --primary-dark: #0C447C;
+    --green: #3B6D11;
+    --green-light: #EAF3DE;
+    --red: #A32D2D;
+    --red-light: #FCEBEB;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: rgba(0,0,0,0.12);
+    --bg: #ffffff;
+    --bg2: #f5f5f3;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #f0f0f0; --muted: #999; --border: rgba(255,255,255,0.12);
+      --bg: #1c1c1e; --bg2: #2c2c2e; --primary-light: #0c2a45; --green-light: #1a2e0a;
+      --red-light: #2e0a0a; --amber-light: #2e1e0a;
+    }
+  }
+  html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg2); color: var(--text); font-size: 16px; }
+
+  .app { max-width: 480px; margin: 0 auto; background: var(--bg2); min-height: 100vh; position: relative; }
+
+  /* Header */
+  .header { background: var(--primary); color: #fff; padding: 16px 16px 12px; position: sticky; top: 0; z-index: 10; }
+  .header-top { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .logo svg { width: 24px; height: 24px; }
+  .header-sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+
+  /* Bottom nav */
+  .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--bg); border-top: 0.5px solid var(--border); display: flex; z-index: 10; padding-bottom: env(safe-area-inset-bottom); }
+  .nav-btn { flex: 1; padding: 10px 4px 8px; text-align: center; border: none; background: transparent; cursor: pointer; color: var(--muted); font-size: 11px; font-weight: 500; transition: color 0.15s; }
+  .nav-btn svg { width: 22px; height: 22px; display: block; margin: 0 auto 3px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-btn.active { color: var(--primary); }
+
+  /* Scroll area */
+  .scroll { overflow-y: auto; padding: 12px 12px 80px; }
+
+  /* Stat cards */
+  .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 14px; }
+  .stat { background: var(--bg); border-radius: var(--radius); padding: 12px 8px; text-align: center; border: 0.5px solid var(--border); }
+  .stat-num { font-size: 22px; font-weight: 600; color: var(--primary); }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* Streak banner */
+  .streak { background: var(--amber-light); border: 0.5px solid rgba(186,117,23,0.3); border-radius: var(--radius); padding: 10px 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: #633806; font-weight: 500; }
+  @media (prefers-color-scheme: dark) { .streak { color: #f0c070; } }
+
+  /* Section divider */
+  .divider { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; margin: 14px 0 8px; }
+
+  /* Paper card */
+  .paper-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 8px; cursor: pointer; transition: box-shadow 0.15s; active:scale(0.98); }
+  .paper-card:active { transform: scale(0.99); box-shadow: var(--shadow); }
+  .pc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .pc-title { font-size: 15px; font-weight: 500; color: var(--text); }
+  .pc-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+  .badge-blue { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-amber { background: var(--amber-light); color: #633806; }
+  .badge-done { background: var(--green-light); color: var(--green); }
+  .pc-meta { display: flex; gap: 14px; margin-top: 10px; }
+  .pc-meta span { font-size: 12px; color: var(--muted); }
+  .prog-wrap { height: 4px; background: var(--bg2); border-radius: 20px; margin-top: 8px; overflow: hidden; }
+  .prog-bar { height: 100%; border-radius: 20px; background: var(--primary); }
+
+  /* Test screen */
+  .test-top { background: var(--primary); color: #fff; padding: 12px 14px; }
+  .test-title-row { display: flex; justify-content: space-between; align-items: center; }
+  .test-name { font-size: 14px; font-weight: 600; }
+  .exit-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; font-size: 12px; padding: 5px 12px; border-radius: 20px; cursor: pointer; }
+  .timer-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .timer { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .timer.warn { color: #fca5a5; }
+  .q-count { font-size: 13px; opacity: 0.85; }
+  .test-prog-wrap { height: 3px; background: rgba(255,255,255,0.3); margin-top: 8px; border-radius: 20px; overflow: hidden; }
+  .test-prog { height: 100%; background: #fff; border-radius: 20px; transition: width 0.3s; }
+
+  /* Dot nav */
+  .dot-scroll { overflow-x: auto; padding: 10px 14px; background: var(--bg); border-bottom: 0.5px solid var(--border); }
+  .dot-row { display: flex; gap: 6px; width: max-content; }
+  .dot { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--border); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--muted); background: var(--bg); flex-shrink: 0; transition: all 0.15s; }
+  .dot.answered { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+  .dot.current { border: 2px solid var(--primary); color: var(--primary); }
+  .dot.correct { background: var(--green-light); color: var(--green); border-color: var(--green); }
+  .dot.wrong { background: var(--red-light); color: var(--red); border-color: var(--red); }
+
+  /* Question area */
+  .q-area { padding: 14px; }
+  .sec-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px; }
+  .q-text { font-size: 15px; font-weight: 500; line-height: 1.65; color: var(--text); margin-bottom: 16px; }
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; background: var(--bg); transition: all 0.12s; }
+  .opt:active { transform: scale(0.99); }
+  .opt.selected { border-color: var(--primary); background: var(--primary-light); }
+  .opt.correct { border-color: var(--green); background: var(--green-light); }
+  .opt.wrong { border-color: var(--red); background: var(--red-light); }
+  .opt-key { font-size: 13px; font-weight: 700; min-width: 20px; color: var(--muted); }
+  .opt.selected .opt-key { color: var(--primary); }
+  .opt.correct .opt-key { color: var(--green); }
+  .opt.wrong .opt-key { color: var(--red); }
+  .opt-text { font-size: 14px; color: var(--text); line-height: 1.5; }
+
+  .explain { background: var(--bg2); border-left: 3px solid var(--primary); padding: 10px 12px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 12px; }
+  .explain strong { color: var(--text); }
+
+  .nav-row { display: flex; gap: 8px; padding: 12px 14px; background: var(--bg); border-top: 0.5px solid var(--border); position: sticky; bottom: 0; }
+  .nav-row button { flex: 1; padding: 12px; border-radius: var(--radius); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--text); transition: all 0.12s; }
+  .nav-row button:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+
+  /* Results */
+  .result-hero { background: var(--primary); color: #fff; padding: 28px 20px; text-align: center; }
+  .score-big { font-size: 52px; font-weight: 700; }
+  .score-of { font-size: 16px; opacity: 0.85; margin-top: 2px; }
+  .verdict { font-size: 14px; opacity: 0.9; margin-top: 8px; }
+  .result-body { padding: 14px; }
+  .sec-score-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; }
+  .sec-score-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .sec-score-val { font-size: 14px; color: var(--muted); }
+  .sec-score-pct { font-size: 13px; font-weight: 600; }
+  .pct-good { color: var(--green); }
+  .pct-ok { color: var(--amber); }
+  .pct-bad { color: var(--red); }
+
+  /* Generating overlay */
+  .generating { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; padding: 32px; text-align: center; }
+  .spinner { width: 44px; height: 44px; border: 4px solid var(--bg2); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .gen-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .gen-sub { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  /* Pages */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Info page */
+  .info-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 10px; }
+  .info-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .info-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 6px; }
+  .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .label { color: var(--muted); }
+  .info-row .val { font-weight: 500; color: var(--text); }
+
+  /* Empty state */
+  .empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <div class="header">
+      <div class="header-top">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M2 17l10 6 10-6"/><path d="M2 13l10 6 10-6"/></svg>
+          JNVST Prep
+        </div>
+        <div style="font-size:12px;opacity:0.85">Class 6 · Free</div>
+      </div>
+      <div class="header-sub">Navodaya Vidyalaya Entrance Exam Practice</div>
+    </div>
+    <div class="scroll">
+      <div class="streak" id="streak-banner">
+        <span style="font-size:20px">🔥</span>
+        <span id="streak-text">Start your streak today!</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num" id="stat-done">0</div><div class="stat-lbl">Tests done</div></div>
+        <div class="stat"><div class="stat-num" id="stat-avg">—</div><div class="stat-lbl">Avg score</div></div>
+        <div class="stat"><div class="stat-num" id="stat-best">—</div><div class="stat-lbl">Best score</div></div>
+      </div>
+
+      <!-- Daily test card -->
+      <div class="paper-card" onclick="startDailyTest()" style="background: linear-gradient(135deg, #185FA5 0%, #0C447C 100%); color:#fff; border:none;">
+        <div class="pc-top">
+          <div>
+            <div class="pc-title" style="color:#fff; font-size:16px">📅 Today's Daily Test</div>
+            <div class="pc-sub" style="color:rgba(255,255,255,0.8)">20 mixed questions · 24 minutes · AI generated</div>
+          </div>
+          <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff">Start</span>
+        </div>
+      </div>
+
+      <!-- Sectional -->
+      <div class="divider">🧠 Mental Ability — 20 papers</div>
+      <div id="mat-list"></div>
+      <div class="divider">🔢 Arithmetic — 20 papers</div>
+      <div id="arith-list"></div>
+      <div class="divider">📖 Language (English) — 20 papers</div>
+      <div id="lang-list"></div>
+      <div class="divider">📝 Full Mock Tests — 50 papers</div>
+      <div id="mock-list"></div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="showBottomTab('home',this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home
+      </button>
+      <button class="nav-btn" onclick="showBottomTab('progress',this)">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Progress
+      </button>
+      <button class="nav-btn" onclick="showBottomTab('info',this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>About
+      </button>
+    </nav>
+  </div>
+
+  <!-- PROGRESS PAGE (shown in same scroll area via tab) -->
+  <div id="tab-progress" style="display:none; padding: 12px 12px 80px;">
+    <div class="divider">Your performance by section</div>
+    <div id="progress-content"></div>
+  </div>
+
+  <!-- INFO PAGE -->
+  <div id="tab-info" style="display:none; padding: 12px 12px 80px;">
+    <div class="info-card">
+      <h3>📋 About JNVST Class 6</h3>
+      <p>Jawahar Navodaya Vidyalaya Selection Test (JNVST) is conducted by NVS for admission to Class 6. Free residential education is provided to selected students across India.</p>
+    </div>
+    <div class="info-card">
+      <h3>📊 Exam Pattern 2026</h3>
+      <div class="info-row"><span class="label">Total questions</span><span class="val">80</span></div>
+      <div class="info-row"><span class="label">Total marks</span><span class="val">100</span></div>
+      <div class="info-row"><span class="label">Duration</span><span class="val">2 hours</span></div>
+      <div class="info-row"><span class="label">Negative marking</span><span class="val">None ✅</span></div>
+      <div class="info-row"><span class="label">Mental Ability</span><span class="val">40 Qs · 50 marks · 60 min</span></div>
+      <div class="info-row"><span class="label">Arithmetic</span><span class="val">20 Qs · 25 marks · 30 min</span></div>
+      <div class="info-row"><span class="label">Language</span><span class="val">20 Qs · 25 marks · 30 min</span></div>
+      <div class="info-row"><span class="label">Phase 1 exam</span><span class="val">13 Dec 2025</span></div>
+      <div class="info-row"><span class="label">Phase 2 exam</span><span class="val">11 Apr 2026</span></div>
+    </div>
+    <div class="info-card">
+      <h3>🎯 Minimum qualifying marks</h3>
+      <div class="info-row"><span class="label">Mental Ability</span><span class="val">14 / 50</span></div>
+      <div class="info-row"><span class="label">Arithmetic</span><span class="val">7 / 25</span></div>
+      <div class="info-row"><span class="label">Language</span><span class="val">7 / 25</span></div>
+    </div>
+    <div class="info-card">
+      <h3>💡 Tips to crack JNVST</h3>
+      <p>• Practice Mental Ability daily — it carries 50% marks</p>
+      <p>• No negative marking — always attempt every question</p>
+      <p>• Target 90+ marks for safe selection in General category</p>
+      <p>• Use full mock tests to build exam speed and accuracy</p>
+    </div>
+    <div class="info-card" style="text-align:center; padding: 20px;">
+      <div style="font-size:13px; color: var(--muted)">Built with ❤️ for Swara and every student who dreams of Navodaya</div>
+      <div style="font-size:12px; color: var(--muted); margin-top:6px">Completely free · AI-powered · No login needed</div>
+    </div>
+  </div>
+
+  <!-- GENERATING PAGE -->
+  <div id="page-generating" class="page">
+    <div class="generating">
+      <div class="spinner"></div>
+      <div class="gen-title" id="gen-title">Generating your test...</div>
+      <div class="gen-sub" id="gen-sub">AI is creating fresh questions just for you.<br>This takes about 15–20 seconds.</div>
+    </div>
+  </div>
+
+  <!-- TEST PAGE -->
+  <div id="page-test" class="page">
+    <div class="test-top">
+      <div class="test-title-row">
+        <div class="test-name" id="test-name">Paper 1</div>
+        <button class="exit-btn" onclick="confirmExit()">✕ Exit</button>
+      </div>
+      <div class="timer-row">
+        <div class="timer" id="timer">00:00</div>
+        <div class="q-count" id="q-count">Q 1 / 10</div>
+      </div>
+      <div class="test-prog-wrap"><div class="test-prog" id="test-prog" style="width:0%"></div></div>
+    </div>
+    <div class="dot-scroll"><div class="dot-row" id="dot-row"></div></div>
+    <div id="q-area" class="q-area" style="padding-bottom: 20px;"></div>
+    <div class="nav-row">
+      <button id="btn-prev" onclick="prevQ()" style="flex:0.7">← Prev</button>
+      <button id="btn-next" onclick="nextQ()" class="btn-primary">Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULT PAGE -->
+  <div id="page-result" class="page">
+    <div class="result-hero">
+      <div style="font-size:14px; opacity:0.85; margin-bottom:4px" id="result-paper-name">Full Mock Test 1</div>
+      <div class="score-big" id="score-big">72</div>
+      <div class="score-of">out of <span id="score-max">100</span> marks</div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div class="result-body">
+      <div class="divider">Section-wise breakdown</div>
+      <div id="sec-breakdown"></div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button onclick="reviewAnswers()" style="flex:1;padding:12px;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text)">Review Answers</button>
+        <button onclick="goHome()" style="flex:1;padding:12px;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;border:none;background:var(--primary);color:#fff">Home</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const PAPERS = {
+  mat: Array.from({length:20},(_,i)=>({id:`mat_${i+1}`,title:`Mental Ability — Paper ${i+1}`,section:'mat',qs:10,marks:12.5,mins:15})),
+  arith: Array.from({length:20},(_,i)=>({id:`arith_${i+1}`,title:`Arithmetic — Paper ${i+1}`,section:'arith',qs:10,marks:12.5,mins:15})),
+  lang: Array.from({length:20},(_,i)=>({id:`lang_${i+1}`,title:`Language — Paper ${i+1}`,section:'lang',qs:10,marks:12.5,mins:15})),
+  mock: Array.from({length:50},(_,i)=>({id:`mock_${i+1}`,title:`Full Mock Test ${i+1}`,section:'full',qs:80,marks:100,mins:120}))
+};
+
+const ALL_PAPERS = [...PAPERS.mat,...PAPERS.arith,...PAPERS.lang,...PAPERS.mock];
+
+const SEC_PROMPTS = {
+  mat:`Generate 10 MCQ questions for JNVST Class 6 Mental Ability Test. Topics: odd-one-out, pattern completion, mirror image, figure series (described in text), space visualisation (described in text), classification, analogy. All questions must be text-only — describe any visual patterns with words (e.g. "A B C _ E" or "Triangle, Square, Circle, _"). Format: JSON array [{q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"explanation"}]. Pure JSON only.`,
+  arith:`Generate 10 MCQ questions for JNVST Class 6 Arithmetic Test (Class 5 level). Topics: place value, fractions, decimals, HCF/LCM, ratio/proportion, percentage, simple interest, profit/loss, time/distance/speed, perimeter, area, volume, unitary method. Format: JSON array [{q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"step-by-step solution"}]. Pure JSON only.`,
+  lang:`Generate 10 MCQ questions for JNVST Class 6 English Language Test (Class 5 level). Mix: one short passage with 3 comprehension questions, fill-in-the-blank grammar (tense, preposition, article), synonyms/antonyms, one-word substitution, sentence correction. Format: JSON array [{q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"explanation"}]. Pure JSON only.`,
+  full:`Generate 80 MCQ questions for JNVST Class 6 Full Mock Test. Exactly: 40 Mental Ability, 20 Arithmetic, 20 Language (Class 5 level). Format: JSON array [{section:"Mental Ability",q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"..."}]. Vary difficulty appropriately. Pure JSON only.`,
+  daily:`Generate 20 MCQ questions for JNVST Class 6 Daily Practice Test. Mix: 8 Mental Ability, 6 Arithmetic, 6 Language (Class 5 level). Format: JSON array [{section:"Mental Ability"|"Arithmetic"|"Language",q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"..."}]. Pure JSON only.`
+};
+
+const SEC_NAMES = { mat:'Mental Ability', arith:'Arithmetic', lang:'Language', full:'Full Mock', daily:'Daily Test' };
+const SEC_BADGE = { mat:'badge-blue', arith:'badge-green', lang:'badge-amber', full:'badge-blue', daily:'badge-amber' };
+
+// State
+let S = { testId:null, paper:null, questions:[], current:0, answers:{}, timerInterval:null, reviewMode:false };
+let results = {};
+let streak = 0;
+
+// Load saved data
+try { results = JSON.parse(localStorage.getItem('jnvst_results') || '{}'); } catch(e){}
+try { streak = parseInt(localStorage.getItem('jnvst_streak') || '0'); } catch(e){}
+
+function save() { try { localStorage.setItem('jnvst_results', JSON.stringify(results)); } catch(e){} }
+
+function renderHome() {
+  document.getElementById('stat-done').textContent = Object.keys(results).length;
+  const vals = Object.values(results);
+  if (vals.length) {
+    const pcts = vals.map(r => Math.round((r.score/r.max)*100));
+    document.getElementById('stat-avg').textContent = Math.round(pcts.reduce((a,b)=>a+b)/pcts.length) + '%';
+    document.getElementById('stat-best').textContent = Math.max(...pcts) + '%';
+  }
+  document.getElementById('streak-text').textContent = streak > 0 ? `${streak}-day streak — keep going! 🎯` : 'Complete a test to start your streak!';
+  ['mat','arith','lang'].forEach(sec => {
+    document.getElementById(sec+'-list').innerHTML = PAPERS[sec].map(p => paperCardHTML(p)).join('');
+  });
+  document.getElementById('mock-list').innerHTML = PAPERS.mock.map(p => paperCardHTML(p)).join('');
+}
+
+function paperCardHTML(p) {
+  const r = results[p.id];
+  const pct = r ? Math.round((r.score/r.max)*100) : 0;
+  const badge = r
+    ? `<span class="badge badge-done">✓ ${r.score}/${Math.round(r.max)}</span>`
+    : `<span class="badge ${SEC_BADGE[p.section]}">Start</span>`;
+  const qs = p.section === 'full' ? '80 questions' : '10 questions';
+  return `<div class="paper-card" onclick="launchPaper('${p.id}')">
+    <div class="pc-top">
+      <div>
+        <div class="pc-title">${p.title}</div>
+        <div class="pc-sub">${qs} · ${p.mins} min · No negative marking</div>
+      </div>${badge}
+    </div>
+    ${r ? `<div class="prog-wrap"><div class="prog-bar" style="width:${pct}%"></div></div>` : ''}
+  </div>`;
+}
+
+async function launchPaper(id) {
+  const paper = ALL_PAPERS.find(p => p.id === id);
+  if (!paper) return;
+  showPage('page-generating');
+  document.getElementById('gen-title').textContent = `Generating ${paper.title}...`;
+  document.getElementById('gen-sub').textContent = 'AI is creating fresh questions just for you.\nThis takes about 15–20 seconds.';
+  try {
+    const qs = await fetchQuestions(SEC_PROMPTS[paper.section], paper.qs);
+    startTest(paper, qs);
+  } catch(e) {
+    alert('Could not generate test: ' + e.message + '\nPlease check your internet and try again.');
+    goHome();
+  }
+}
+
+async function startDailyTest() {
+  const paper = { id:'daily_'+new Date().toISOString().slice(0,10), title:`Daily Test — ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}`, section:'daily', qs:20, marks:20, mins:24 };
+  showPage('page-generating');
+  document.getElementById('gen-title').textContent = 'Generating Daily Test...';
+  document.getElementById('gen-sub').textContent = '20 fresh mixed questions for today.\nThis takes about 15–20 seconds.';
+  try {
+    const qs = await fetchQuestions(SEC_PROMPTS.daily, 20);
+    startTest(paper, qs);
+  } catch(e) {
+    alert('Could not generate test: ' + e.message);
+    goHome();
+  }
+}
+
+async function fetchQuestions(prompt, count) {
+  const res = await fetch('/api/generate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt, count })
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error(err.error || 'Server error');
+  }
+  const data = await res.json();
+  if (!data.questions || !data.questions.length) throw new Error('Empty response from server');
+  return data.questions;
+}
+
+function startTest(paper, questions) {
+  S = { testId: paper.id, paper, questions, current: 0, answers: {}, timerInterval: null, reviewMode: false };
+  showPage('page-test');
+  document.getElementById('test-name').textContent = paper.title;
+  renderQuestion();
+  startTimer(paper.mins * 60);
+}
+
+function renderQuestion() {
+  const { questions, current, answers, reviewMode } = S;
+  const q = questions[current];
+  const ans = answers[current];
+  const answered = ans !== undefined;
+
+  document.getElementById('q-count').textContent = `Q ${current+1} / ${questions.length}`;
+  document.getElementById('test-prog').style.width = Math.round(((current+1)/questions.length)*100) + '%';
+  document.getElementById('btn-prev').style.opacity = current === 0 ? '0.4' : '1';
+  document.getElementById('btn-next').textContent = current === questions.length-1 ? (reviewMode ? 'Done' : 'Finish ✓') : 'Next →';
+
+  const sec = q.section || SEC_NAMES[S.paper.section] || 'Mental Ability';
+  const badgeCls = sec.includes('Arith') ? 'badge-green' : sec.includes('Lang') ? 'badge-amber' : 'badge-blue';
+
+  const opts = (q.opts || q.options || []);
+  const correctKey = (q.ans || '').charAt(0).toUpperCase();
+
+  const optsHTML = opts.map((o, i) => {
+    const key = String.fromCharCode(65+i);
+    let cls = 'opt';
+    if (answered || reviewMode) {
+      if (i === ans) cls += key === correctKey ? ' correct' : ' wrong';
+      else if (key === correctKey) cls += ' correct';
+    } else if (i === ans) cls += ' selected';
+    const clickable = !answered && !reviewMode;
+    return `<div class="${cls}" onclick="${clickable ? 'selectOpt('+i+')' : ''}" style="${!clickable?'cursor:default':''}">
+      <span class="opt-key">${key}</span>
+      <span class="opt-text">${o.replace(/^[A-D][.)]\s*/,'')}</span>
+    </div>`;
+  }).join('');
+
+  const expHTML = (answered || reviewMode) && q.exp
+    ? `<div class="explain"><strong>Explanation:</strong> ${q.exp}</div>` : '';
+
+  document.getElementById('q-area').innerHTML = `
+    <span class="sec-tag ${badgeCls}">${sec}</span>
+    <div class="q-text">Q${current+1}. ${q.q || q.question}</div>
+    <div class="options">${optsHTML}</div>
+    ${expHTML}
+  `;
+  renderDots();
+}
+
+function renderDots() {
+  const { questions, current, answers, reviewMode } = S;
+  const correctKey = q => (q.ans || '').charAt(0).toUpperCase();
+  document.getElementById('dot-row').innerHTML = questions.map((q,i) => {
+    let cls = 'dot';
+    if (i === current) cls += ' current';
+    if (answers[i] !== undefined) {
+      if (reviewMode) {
+        const k = String.fromCharCode(65+answers[i]);
+        cls += k === correctKey(q) ? ' correct' : ' wrong';
+      } else cls += ' answered';
+    }
+    return `<div class="${cls}" onclick="jumpQ(${i})">${i+1}</div>`;
+  }).join('');
+}
+
+function selectOpt(i) { S.answers[S.current] = i; renderQuestion(); }
+function nextQ() {
+  if (S.current < S.questions.length-1) { S.current++; renderQuestion(); }
+  else if (S.reviewMode) goHome();
+  else finishTest();
+}
+function prevQ() { if (S.current > 0) { S.current--; renderQuestion(); } }
+function jumpQ(i) { S.current = i; renderQuestion(); }
+
+function finishTest() {
+  clearInterval(S.timerInterval);
+  const { questions, answers, paper } = S;
+  let correct = 0;
+  const secMap = {};
+  questions.forEach((q, i) => {
+    const sec = q.section || SEC_NAMES[paper.section] || 'Mental Ability';
+    if (!secMap[sec]) secMap[sec] = { correct:0, total:0 };
+    secMap[sec].total++;
+    const k = answers[i] !== undefined ? String.fromCharCode(65+answers[i]) : '';
+    const ck = (q.ans||'').charAt(0).toUpperCase();
+    if (k === ck) { correct++; secMap[sec].correct++; }
+  });
+  const score = Math.round((correct/questions.length)*paper.marks);
+  const max = paper.marks;
+  results[paper.id] = { score, max, date: new Date().toISOString() };
+  save();
+  // Update streak
+  const today = new Date().toISOString().slice(0,10);
+  const lastDay = localStorage.getItem('jnvst_last_day');
+  if (lastDay !== today) {
+    streak = lastDay === new Date(Date.now()-86400000).toISOString().slice(0,10) ? streak+1 : 1;
+    localStorage.setItem('jnvst_streak', streak);
+    localStorage.setItem('jnvst_last_day', today);
+  }
+  showResults(score, max, correct, questions.length, secMap);
+}
+
+function showResults(score, max, correct, total, secMap) {
+  showPage('page-result');
+  document.getElementById('result-paper-name').textContent = S.paper.title;
+  document.getElementById('score-big').textContent = Math.round(score);
+  document.getElementById('score-max').textContent = Math.round(max);
+  const pct = Math.round((score/max)*100);
+  const v = pct>=90?'🏆 Excellent! Exam ready!' : pct>=75?'👍 Good job! Keep it up.' : pct>=60?'💪 Improving! Practice more.' : '📚 Keep going! Practice makes perfect.';
+  document.getElementById('verdict').textContent = `${correct}/${total} correct · ${v}`;
+  document.getElementById('sec-breakdown').innerHTML = Object.entries(secMap).map(([name,v]) => {
+    const p = Math.round((v.correct/v.total)*100);
+    const cls = p>=75?'pct-good':p>=50?'pct-ok':'pct-bad';
+    return `<div class="sec-score-row"><div class="sec-score-name">${name}</div><div style="display:flex;gap:8px;align-items:center"><div class="sec-score-val">${v.correct}/${v.total}</div><div class="sec-score-pct ${cls}">${p}%</div></div></div>`;
+  }).join('') || `<div class="sec-score-row"><div class="sec-score-name">Total</div><div class="sec-score-val">${correct}/${total}</div></div>`;
+}
+
+function reviewAnswers() {
+  S.reviewMode = true;
+  S.current = 0;
+  showPage('page-test');
+  document.getElementById('test-name').textContent = 'Reviewing: ' + S.paper.title;
+  document.getElementById('timer').textContent = '—';
+  renderQuestion();
+}
+
+function startTimer(secs) {
+  clearInterval(S.timerInterval);
+  let rem = secs;
+  const el = document.getElementById('timer');
+  S.timerInterval = setInterval(() => {
+    rem--;
+    const m = Math.floor(rem/60), s = rem%60;
+    el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    el.className = 'timer' + (rem < 60 ? ' warn' : '');
+    if (rem <= 0) { clearInterval(S.timerInterval); finishTest(); }
+  }, 1000);
+}
+
+function confirmExit() {
+  if (confirm('Exit test? Your progress will be lost.')) { clearInterval(S.timerInterval); goHome(); }
+}
+
+function goHome() {
+  showPage('page-home');
+  renderHome();
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+let activeTab = 'home';
+function showBottomTab(tab, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('page-home').querySelector('.scroll').style.display = tab === 'home' ? '' : 'none';
+  document.getElementById('tab-progress').style.display = tab === 'progress' ? 'block' : 'none';
+  document.getElementById('tab-info').style.display = tab === 'info' ? 'block' : 'none';
+  if (tab === 'progress') renderProgress();
+}
+
+function renderProgress() {
+  const allDone = ALL_PAPERS.filter(p => results[p.id]);
+  if (!allDone.length) {
+    document.getElementById('progress-content').innerHTML = '<div class="empty">No tests completed yet.<br>Start practicing to see your progress here!</div>';
+    return;
+  }
+  const bySection = { mat:[], arith:[], lang:[], full:[], daily:[] };
+  allDone.forEach(p => {
+    const r = results[p.id];
+    const pct = Math.round((r.score/r.max)*100);
+    (bySection[p.section] = bySection[p.section]||[]).push(pct);
+  });
+  let html = '';
+  Object.entries({mat:'🧠 Mental Ability',arith:'🔢 Arithmetic',lang:'📖 Language',full:'📝 Full Mock',daily:'📅 Daily Tests'}).forEach(([sec,label]) => {
+    const arr = bySection[sec];
+    if (!arr||!arr.length) return;
+    const avg = Math.round(arr.reduce((a,b)=>a+b)/arr.length);
+    const best = Math.max(...arr);
+    html += `<div class="info-card">
+      <h3>${label}</h3>
+      <div class="info-row"><span class="label">Tests done</span><span class="val">${arr.length}</span></div>
+      <div class="info-row"><span class="label">Average score</span><span class="val ${avg>=75?'pct-good':avg>=50?'pct-ok':'pct-bad'}">${avg}%</span></div>
+      <div class="info-row"><span class="label">Best score</span><span class="val pct-good">${best}%</span></div>
+      <div class="prog-wrap" style="margin-top:8px"><div class="prog-bar" style="width:${avg}%"></div></div>
+    </div>`;
+  });
+  document.getElementById('progress-content').innerHTML = html;
+}
+
+// PWA service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+
+renderHome();
+</script>
+</body>
+</html>
