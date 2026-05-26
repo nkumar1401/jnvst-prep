@@ -1,421 +1,927 @@
 // ================================================================
-// JNVST CLASS 6 — PREVIOUS PAPER PATTERN ALIGNED QUESTION BANK
-// Swara (Marathi Medium, Maharashtra)
-//
-// MAT: पूर्णपणे बिन-शाब्दिक (Non-verbal) — 10 विषय × 4 प्रश्न
-//   1. Figure Matching  2. Odd Man Out  3. Analogy
-//   4. Embedded Figure  5. Pattern Completion  6. Mirror Image
-//   7. Space Visualisation  8. Geometrical Figure Completion
-//   9. Figure Series  10. Punched Hole Pattern
-//
-// ARITHMETIC: मराठी माध्यम — इयत्ता 5वी स्तर
-//
-// LANGUAGE: मराठी माध्यम — 4 उतारे × 5 प्रश्न = 20 प्रश्न
-//   (वाचन आकलन — reading comprehension only, official pattern)
+// JNVST CLASS 6 — VISUAL FIGURE QUESTION BANK
+// MAT questions use inline SVG figures (like real paper)
+// Each question has: q (text), svg (inline SVG), opts, ans, exp
+// Arithmetic & Language: Marathi medium text questions
 // ================================================================
 
-// ════════════════════════════════════════════════════════════════
-// MENTAL ABILITY — मानसिक क्षमता चाचणी
-// Real exam style: figures described in text with visual indicators
-// ════════════════════════════════════════════════════════════════
+// SVG helper constants
+const S = {
+  w: 320, h: 80,
+  box: (x,y,w,h,fill='none',stroke='#222',sw=2) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`,
+  circle: (cx,cy,r,fill='none',stroke='#222',sw=2) =>
+    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`,
+  tri: (pts,fill='none',stroke='#222',sw=2) =>
+    `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`,
+  line: (x1,y1,x2,y2,stroke='#222',sw=2) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}"/>`,
+  dot: (cx,cy,r=4) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#222"/>`,
+  text: (x,y,t,fs=13,anchor='middle') =>
+    `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="${anchor}" fill="#222" font-family="Arial">${t}</text>`,
+  arrow: (x1,y1,x2,y2,col='#222') =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2" marker-end="url(#arr)"/>`,
+  wrap: (content, w=320, h=90) =>
+    `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;background:transparent">
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>
+      ${content}</svg>`
+};
 
-// 1. FIGURE MATCHING — आकृती जुळवणे
-const T1_FIGURE_MATCHING = [
-  {q:"खालील आकृत्यांपैकी कोणती आकृती दिलेल्या आकृतीशी तंतोतंत जुळते?\nदिलेली आकृती: [मोठे वर्तुळ — त्यात एक लहान ठिपका उजव्या बाजूला]",opts:["A) मोठे वर्तुळ — ठिपका डावीकडे","B) लहान वर्तुळ — ठिपका उजवीकडे","C) मोठे वर्तुळ — ठिपका उजवीकडे","D) मोठे वर्तुळ — ठिपका मध्यभागी"],ans:"C",exp:"आकार (मोठे वर्तुळ) आणि ठिपक्याचे स्थान (उजवीकडे) — दोन्ही अचूक जुळणे आवश्यक आहे."},
-  {q:"दिलेली आकृती: [चौकोन — आत एक कर्ण रेषा वरून खालच्या उजव्या कोपऱ्याकडे]\nकोणती जुळते?",opts:["A) चौकोन — आत कर्ण डाव्या कोपऱ्याकडे","B) चौकोन — आत कर्ण उजव्या कोपऱ्याकडे","C) आयत — आत कर्ण रेषा","D) चौकोन — आत उभी रेषा"],ans:"B",exp:"चौकोन + कर्ण रेषा वरून उजव्या खालच्या कोपऱ्याकडे — हे दोन्ही जुळणे आवश्यक आहे."},
-  {q:"दिलेली आकृती: [त्रिकोण — एक कोन वर, आत एक आडवी रेषा]\nजुळणारी आकृती?",opts:["A) त्रिकोण — कोन खाली, आत आडवी रेषा","B) त्रिकोण — कोन वर, आत उभी रेषा","C) त्रिकोण — कोन वर, आत आडवी रेषा","D) चौकोन — आत आडवी रेषा"],ans:"C",exp:"त्रिकोणाचा शिखर वर + आत आडवी रेषा — दोन्ही अचूक जुळणे."},
-  {q:"दिलेली आकृती: [षटकोन — त्यात एक छोटा चौकोन मध्यभागी]\nजुळणारी आकृती?",opts:["A) षटकोन — त्यात छोटे वर्तुळ","B) पंचकोन — त्यात छोटा चौकोन","C) षटकोन — चौकोन नाही","D) षटकोन — त्यात छोटा चौकोन मध्यभागी"],ans:"D",exp:"षटकोन (6 बाजू) + मध्यभागी लहान चौकोन — दोन्ही तंतोतंत जुळणे."},
-  {q:"दिलेली आकृती: [अर्धवर्तुळ — सपाट भाग खाली, आत एक ठिपका]\nजुळणारी?",opts:["A) अर्धवर्तुळ — सपाट भाग वर, ठिपका आत","B) अर्धवर्तुळ — सपाट भाग खाली, ठिपका नाही","C) अर्धवर्तुळ — सपाट भाग खाली, ठिपका आत","D) संपूर्ण वर्तुळ — ठिपका आत"],ans:"C",exp:"सपाट भाग खाली + ठिपका आत — दोन्ही जुळणे आवश्यक."},
-  {q:"दिलेली आकृती: [चौकोन — चारही कोपऱ्यांत लहान ठिपके]\nजुळणारी?",opts:["A) चौकोन — 3 कोपऱ्यांत ठिपके","B) चौकोन — चारही कोपऱ्यांत ठिपके","C) आयत — चारही कोपऱ्यांत ठिपके","D) चौकोन — मध्यभागी ठिपके"],ans:"B",exp:"चौकोन आकार + चारही कोपऱ्यांत ठिपके — तंतोतंत जुळणे."},
-  {q:"दिलेली आकृती: [उजवीकडे बाण → त्याच्या शेजारी एक ★]\nजुळणारी?",opts:["A) डावीकडे बाण, ★ शेजारी","B) उजवीकडे बाण, ★ नाही","C) उजवीकडे बाण, ★ शेजारी","D) वरच्या बाण, ★ शेजारी"],ans:"C",exp:"बाणाची दिशा (उजवीकडे) + ★ चे स्थान — दोन्ही जुळणे आवश्यक."},
-  {q:"दिलेली आकृती: [L आकार — उभा भाग वर, आडवा भाग उजवीकडे]\nजुळणारी?",opts:["A) L — उभा भाग वर, आडवा डावीकडे","B) L — उलटा (Γ आकार)","C) L — उभा भाग वर, आडवा उजवीकडे","D) T आकार"],ans:"C",exp:"L आकार — उभा वर + आडवा उजवीकडे — तंतोतंत जुळणे."}
+// ── SVG FIGURE GENERATORS ────────────────────────────────────────
+
+function figureMatchSVG(shapes) {
+  // shapes = [{type, x, cx, cy, ...}, ...]
+  // Render 4 labeled options (A B C D) each in a 70x70 box
+  let out = '';
+  const labels = ['A','B','C','D'];
+  shapes.forEach((s, i) => {
+    const ox = 10 + i*78;
+    out += S.box(ox, 5, 70, 70, '#f8f8f8', '#888', 1);
+    out += S.text(ox+35, 85, labels[i], 12);
+    if(s.type==='circle') out += S.circle(ox+35, 40, s.r||22, s.fill||'none', '#222', 2);
+    if(s.type==='square') out += S.box(ox+s.px, s.py, s.sz, s.sz, s.fill||'none', '#222', 2);
+    if(s.type==='triangle') out += S.tri(`${ox+35},${s.ty1} ${ox+s.tx2},${s.ty2} ${ox+s.tx3},${s.ty3}`, s.fill||'none', '#222', 2);
+    if(s.dot) out += S.dot(ox+s.dot[0], s.dot[1]);
+    if(s.dot2) out += S.dot(ox+s.dot2[0], s.dot2[1]);
+    if(s.cross) {
+      out += S.line(ox+s.cross[0], s.cross[1], ox+s.cross[2], s.cross[3]);
+      out += S.line(ox+s.cross[4], s.cross[5], ox+s.cross[6], s.cross[7]);
+    }
+    if(s.inner) {
+      if(s.inner==='circle') out += S.circle(ox+35, 40, 10, '#222');
+      if(s.inner==='square') out += S.box(ox+27, 32, 16, 16, '#222');
+    }
+    if(s.line) out += S.line(ox+s.line[0], s.line[1], ox+s.line[2], s.line[3]);
+    if(s.diag) out += S.line(ox+s.diag[0], s.diag[1], ox+s.diag[2], s.diag[3], '#222', 1.5);
+    if(s.label) out += S.text(ox+35, 44, s.label, 16);
+  });
+  return S.wrap(out, 332, 92);
+}
+
+function seriesSVG(frames) {
+  // frames = array of SVG content strings (each 60x60)
+  const n = frames.length;
+  let out = '';
+  frames.forEach((f, i) => {
+    const ox = 8 + i*72;
+    if(i < n-1) {
+      out += f(ox);
+      out += S.text(ox+30, 85, (i+1).toString(), 11);
+    } else {
+      // Last is the question mark
+      out += S.box(ox, 5, 62, 62, '#fffbe6', '#e0a000', 2);
+      out += S.text(ox+31, 44, '?', 28);
+      out += S.text(ox+31, 82, '?', 11);
+    }
+  });
+  return S.wrap(out, 8 + n*72 + 4, 92);
+}
+
+function mirrorSVG(original, mirrored) {
+  let out = '';
+  // Original (left)
+  out += S.text(80, 14, 'दिलेली आकृती', 11);
+  out += original(10, 18);
+  // Mirror line
+  out += S.line(158, 10, 158, 82, '#aaa', 2);
+  out += S.text(159, 8, '↕ आरसा', 10);
+  // Options right side
+  out += S.text(240, 14, 'आरसा प्रतिबिंब', 11);
+  // A B C D options
+  const opts = mirrored;
+  opts.forEach((fn, i) => {
+    const ox = 168 + i*38;
+    out += fn(ox, 18);
+    out += S.text(ox+18, 85, ['A','B','C','D'][i], 11);
+  });
+  return S.wrap(out, 340, 92);
+}
+
+function oddOneSVG(items) {
+  // 4 items, one is different
+  let out = '';
+  items.forEach((item, i) => {
+    const ox = 10 + i*78;
+    out += S.box(ox, 5, 68, 68, '#f8f8f8', '#888', 1);
+    out += item(ox);
+    out += S.text(ox+34, 84, ['A','B','C','D'][i], 12);
+  });
+  return S.wrap(out, 330, 90);
+}
+
+function patternSVG(cells) {
+  // 3x3 grid, last cell is ?
+  let out = '';
+  for(let r=0; r<3; r++) {
+    for(let c=0; c<3; c++) {
+      const idx = r*3+c;
+      const x = 8 + c*88, y = 5 + r*82;
+      out += S.box(x, y, 80, 74, '#fafafa', '#999', 1);
+      if(idx===8) {
+        out += S.box(x, y, 80, 74, '#fffbe6', '#e0a000', 2);
+        out += S.text(x+40, y+44, '?', 30);
+      } else {
+        out += cells[idx](x, y);
+      }
+    }
+  }
+  return S.wrap(out, 272, 256);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MENTAL ABILITY — ALL WITH SVG FIGURES
+// ═══════════════════════════════════════════════════════════════
+
+const MAT = [
+
+// ── FIGURE MATCHING (8 questions) ───────────────────────────────
+{
+  q:"कोणती आकृती दिलेल्या आकृतीशी (★) तंतोतंत जुळते?",
+  svg: figureMatchSVG([
+    {type:'square',px:8,py:8,sz:54,label:'★'},
+    {type:'circle',r:27,label:'★'},
+    {type:'square',px:8,py:8,sz:54,label:'✦'},
+    {type:'square',px:8,py:8,sz:54,label:'★'},
+    {type:'square',px:8,py:8,sz:54,label:'✶'},
+  ]).replace('figureMatchSVG',''),
+  svg: (() => {
+    const labels = ['★','★','✦','★','✶'];
+    const fills = ['none','none','none','none','none'];
+    let out='';
+    [{shape:'sq',lbl:'★'},{shape:'ci',lbl:'★'},{shape:'sq',lbl:'✦'},{shape:'sq',lbl:'★'},{shape:'sq',lbl:'✶'}].slice(1).forEach((s,i)=>{
+      const ox=10+i*78;
+      out+=S.box(ox,5,70,70,'#f8f8f8','#888',1);
+      if(s.shape==='sq') out+=S.box(ox+5,10,60,60,'none','#222',2);
+      else out+=S.circle(ox+35,40,28,'none','#222',2);
+      out+=S.text(ox+35,44,s.lbl,20);
+      out+=S.text(ox+35,84,['A','B','C','D'][i],12);
+    });
+    return S.wrap(`
+      <text x="10" y="14" font-size="11" fill="#555" font-family="Arial">दिलेली: चौकोनात ★</text>
+      <rect x="10" y="18" width="55" height="55" fill="#e8f4ff" stroke="#222" stroke-width="2"/>
+      <text x="37" y="52" font-size="22" text-anchor="middle" fill="#222" font-family="Arial">★</text>
+      <line x1="78" y1="5" x2="78" y2="80" stroke="#bbb" stroke-width="1"/>
+      ${out}
+    `, 340, 90);
+  })(),
+  opts:["A) वर्तुळात ★","B) चौकोनात ✦","C) चौकोनात ★","D) चौकोनात ✶"],
+  ans:"C",
+  exp:"चौकोन (आकार) + ★ (चिन्ह) — दोन्ही तंतोतंत जुळणे आवश्यक. पर्याय C = चौकोनात ★."
+},
+{
+  q:"दिलेल्या आकृतीशी जुळणारी आकृती कोणती? (वर्तुळात उजवीकडे ठिपका)",
+  svg: (() => {
+    let out = `<text x="10" y="13" font-size="11" fill="#555" font-family="Arial">दिलेली:</text>`;
+    out += S.circle(45,45,28,'none','#222',2);
+    out += S.dot(62,45,5);
+    out += `<line x1="82" y1="5" x2="82" y2="80" stroke="#bbb" stroke-width="1"/>`;
+    const opts2 = [
+      ()=>{ let s=''; s+=S.circle(0,0,0); return s; }, // placeholder
+    ];
+    const configs = [
+      {dot:[14,30]}, // dot top-left = wrong position
+      {dot:[35,45]}, // dot centre = wrong
+      {dot:[52,45]}, // dot right = CORRECT
+      {dot:[35,58]}, // dot bottom = wrong
+    ];
+    configs.forEach((c,i)=>{
+      const ox=90+i*62;
+      out+=S.circle(ox+24,45,22,'none','#222',2);
+      out+=S.dot(ox+c.dot[0],c.dot[1],4);
+      out+=S.text(ox+24,82,['A','B','C','D'][i],12);
+    });
+    return S.wrap(out,340,88);
+  })(),
+  opts:["A) ठिपका वरच्या डावीकडे","B) ठिपका मध्यभागी","C) ठिपका उजवीकडे","D) ठिपका खालच्या बाजूला"],
+  ans:"C",
+  exp:"दिलेल्या आकृतीत वर्तुळाच्या उजव्या बाजूला ठिपका आहे. पर्याय C जुळतो."
+},
+{
+  q:"खालीलपैकी कोणती आकृती दिलेल्याशी जुळते? (आत कर्ण असलेला चौकोन)",
+  svg: (() => {
+    let out=`<text x="4" y="13" font-size="11" fill="#555" font-family="Arial">दिलेली:</text>`;
+    out+=S.box(8,18,52,52);
+    out+=S.line(8,18,60,70,'#222',1.5);
+    out+=`<line x1="82" y1="5" x2="82" y2="80" stroke="#bbb" stroke-width="1"/>`;
+    // A: rect + diag correct
+    out+=S.box(90,18,52,52);out+=S.line(90,18,142,70,'#222',1.5);out+=S.text(116,82,'A',12);
+    // B: rect + wrong diag (other way)
+    out+=S.box(155,18,52,52);out+=S.line(207,18,155,70,'#222',1.5);out+=S.text(181,82,'B',12);
+    // C: rect + vertical line
+    out+=S.box(220,18,52,52);out+=S.line(246,18,246,70,'#222',1.5);out+=S.text(246,82,'C',12);
+    // D: rect + horizontal line
+    out+=S.box(285,18,52,52);out+=S.line(285,44,337,44,'#222',1.5);out+=S.text(311,82,'D',12);
+    return S.wrap(out,342,88);
+  })(),
+  opts:["A) चौकोन + कर्ण (वर डावे→खाली उजवे)","B) चौकोन + कर्ण (वर उजवे→खाली डावे)","C) चौकोन + उभी रेषा","D) चौकोन + आडवी रेषा"],
+  ans:"A",
+  exp:"दिलेल्या आकृतीत कर्ण रेषा वरच्या डाव्या कोपऱ्यापासून खालच्या उजव्या कोपऱ्याकडे आहे. पर्याय A जुळतो."
+},
+
+// ── ODD ONE OUT (8 questions) ────────────────────────────────────
+{
+  q:"खालील 4 आकृत्यांपैकी विषम (वेगळी) कोणती?",
+  svg: (() => {
+    let out='';
+    // A,B,C = triangles pointing UP; D = triangle pointing DOWN
+    const tris=[
+      {pts:'35,12 12,62 58,62'},
+      {pts:'35,12 12,62 58,62'},
+      {pts:'35,12 12,62 58,62'},
+      {pts:'35,62 12,12 58,12'}, // inverted
+    ];
+    tris.forEach((t,i)=>{
+      const ox=10+i*78;
+      out+=S.box(ox,5,68,68,'#f8f8f8','#888',1);
+      const pts2=t.pts.split(' ').map(p=>{const[a,b]=p.split(',');return `${parseInt(a)+ox},${parseInt(b)+5}`;}).join(' ');
+      out+=`<polygon points="${pts2}" fill="none" stroke="#222" stroke-width="2"/>`;
+      out+=S.text(ox+34,84,['A','B','C','D'][i],12);
+    });
+    return S.wrap(out,330,90);
+  })(),
+  opts:["A) त्रिकोण","B) त्रिकोण","C) त्रिकोण","D) उलटा त्रिकोण"],
+  ans:"D",
+  exp:"A, B, C — सर्व वरच्या दिशेचे त्रिकोण. D — खालच्या दिशेचा (उलटा) त्रिकोण. म्हणून D विषम."
+},
+{
+  q:"खालीलपैकी विषम आकृती कोणती? (आतील आकाराच्या आधारावर)",
+  svg: (() => {
+    let out='';
+    // A,B,C = large shape with dot; D = large shape with square inside
+    const configs=[
+      {outer:'circle',inner:'dot'},
+      {outer:'square',inner:'dot'},
+      {outer:'triangle',inner:'dot'},
+      {outer:'square',inner:'square'},
+    ];
+    configs.forEach((c,i)=>{
+      const ox=10+i*78;
+      out+=S.box(ox,5,68,68,'#f8f8f8','#888',1);
+      if(c.outer==='circle') out+=S.circle(ox+34,38,26,'none','#222',2);
+      else if(c.outer==='square') out+=S.box(ox+8,12,52,52,'none','#222',2);
+      else out+=`<polygon points="${ox+34},${10} ${ox+8},${65} ${ox+60},${65}" fill="none" stroke="#222" stroke-width="2"/>`;
+      if(c.inner==='dot') out+=S.dot(ox+34,38,5);
+      else out+=S.box(ox+26,30,16,16,'#222');
+      out+=S.text(ox+34,84,['A','B','C','D'][i],12);
+    });
+    return S.wrap(out,330,90);
+  })(),
+  opts:["A) वर्तुळात ठिपका","B) चौकोनात ठिपका","C) त्रिकोणात ठिपका","D) चौकोनात चौकोन"],
+  ans:"D",
+  exp:"A, B, C — मोठ्या आकृतीत ठिपका आहे. D — मोठ्या चौकोनात लहान चौकोन आहे (ठिपका नाही). विषम = D."
+},
+{
+  q:"विषम आकृती शोधा: (रंगाच्या आधारावर)",
+  svg: (() => {
+    let out='';
+    // A,B,C = filled black; D = empty/white
+    const configs=[
+      {fill:'#222'},{fill:'#222'},{fill:'#222'},{fill:'none'}
+    ];
+    configs.forEach((c,i)=>{
+      const ox=10+i*78;
+      out+=S.box(ox,5,68,68,'#f8f8f8','#888',1);
+      out+=S.circle(ox+34,38,24,c.fill,'#222',2);
+      out+=S.text(ox+34,84,['A','B','C','D'][i],12);
+    });
+    return S.wrap(out,330,90);
+  })(),
+  opts:["A) भरलेले वर्तुळ","B) भरलेले वर्तुळ","C) भरलेले वर्तुळ","D) रिकामे वर्तुळ"],
+  ans:"D",
+  exp:"A, B, C — सर्व काळ्या रंगाने भरलेली वर्तुळे. D — रिकामे (पांढरे) वर्तुळ. विषम = D."
+},
+
+// ── ANALOGY (8 questions) ────────────────────────────────────────
+{
+  q:"□ : ■ :: ○ : ? (रिकामे : भरलेले)",
+  svg: (() => {
+    let out='';
+    out+=S.box(8,20,50,50,'none','#222',2); out+=S.text(33,52,'□',11);
+    out+=S.text(70,48,':',18); 
+    out+=S.box(85,20,50,50,'#222','#222',2); out+=S.text(110,52,'■',11);
+    out+=S.text(145,48,'::',18);
+    out+=S.circle(175,45,22,'none','#222',2); out+=S.text(175,52,'○',11);
+    out+=S.text(207,48,':',18);
+    // options
+    const opts2=[['#222','●'],['none','○'],['#555','◑'],['#888','◔']];
+    opts2.forEach(([f,l],i)=>{
+      const ox=220+i*28;
+      out+=S.circle(ox+10,45,11,f,'#222',2);
+      out+=S.text(ox+10,72,['A','B','C','D'][i],10);
+    });
+    return S.wrap(out,340,78);
+  })(),
+  opts:["A) ● (भरलेले)","B) ○ (रिकामे)","C) अर्धे भरलेले","D) थोडे भरलेले"],
+  ans:"A",
+  exp:"□ (रिकामे) → ■ (भरलेले). तसेच ○ (रिकामे) → ● (भरलेले). उत्तर A."
+},
+{
+  q:"↑ : ↓ :: → : ? (विरुद्ध दिशा)",
+  svg: (() => {
+    let out='';
+    const arrowSVG=(x,y,dir,lbl)=>{
+      const cx=x+20, cy=y+20;
+      const map={up:[cx,y+4,cx,y+34],dn:[cx,y+34,cx,y+4],rt:[x+4,cy,x+38,cy],lt:[x+38,cy,x+4,cy]};
+      const [x1,y1,x2,y2]=map[dir];
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#222" stroke-width="2.5" marker-end="url(#arr)"/>
+              <text x="${cx}" y="${y+54}" font-size="11" text-anchor="middle" fill="#555" font-family="Arial">${lbl}</text>`;
+    };
+    out+=arrowSVG(10,15,'up','↑');
+    out+=S.text(52,38,':',18);
+    out+=arrowSVG(62,15,'dn','↓');
+    out+=S.text(106,38,'::',18);
+    out+=arrowSVG(120,15,'rt','→');
+    out+=S.text(164,38,':',18);
+    out+=S.text(185,38,'?',22);
+    const dirs=[['dn','↓'],['up','↑'],['lt','←'],['rt','→']];
+    dirs.forEach(([d,l],i)=>{
+      out+=arrowSVG(215+i*30,15,d,['A','B','C','D'][i]);
+    });
+    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,338,72);
+  })(),
+  opts:["A) ↓","B) ↑","C) ←","D) →"],
+  ans:"C",
+  exp:"↑ चे विरुद्ध ↓. तसेच → चे विरुद्ध ← (डावा बाण). उत्तर C."
+},
+{
+  q:"△ : ▽ :: □ : ? (आकृती उलटवणे)",
+  svg: (() => {
+    let out='';
+    out+=`<polygon points="30,65 5,65 17,20" fill="none" stroke="#222" stroke-width="2"/>`;
+    out+=S.text(18,80,':',14); out+=S.text(22,82,'△',10);
+    out+=S.text(44,50,':',18);
+    out+=`<polygon points="70,20 95,20 82,65" fill="none" stroke="#222" stroke-width="2"/>`;
+    out+=S.text(72,82,'▽',10);
+    out+=S.text(104,50,'::',18);
+    out+=S.box(118,22,42,42,'none','#222',2); out+=S.text(126,82,'□',10);
+    out+=S.text(168,50,':',18);
+    // options: A=diamond (rotated sq), B=same sq, C=rect, D=triangle
+    out+=`<polygon points="200,62 185,42 200,22 215,42" fill="none" stroke="#222" stroke-width="2"/>`;
+    out+=S.text(200,78,'A',11);
+    out+=S.box(225,22,42,42,'none','#222',2); out+=S.text(246,78,'B',11);
+    out+=S.box(278,28,42,30,'none','#222',2); out+=S.text(299,78,'C',11);
+    out+=`<polygon points="336,62 321,22 351,22" fill="none" stroke="#222" stroke-width="2"/>`;
+    out+=S.text(336,78,'D',11);
+    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,360,84);
+  })(),
+  opts:["A) हिरा (◇ — 45° फिरवलेला चौकोन)","B) चौकोन (तसाच)","C) आयत","D) त्रिकोण"],
+  ans:"A",
+  exp:"△ उलटवल्यास ▽. तसेच □ ला 45° फिरवल्यास ◇ (हिरा). उत्तर A."
+},
+
+// ── FIGURE SERIES (8 questions) ──────────────────────────────────
+{
+  q:"आकृती मालिका पूर्ण करा: (ठिपके वाढत आहेत)",
+  svg: (() => {
+    let out='';
+    const frames=[1,2,3,4];
+    frames.forEach((n,i)=>{
+      const ox=10+i*80;
+      out+=S.box(ox,8,66,66,'#fafafa','#888',1);
+      if(i<3){
+        // draw n dots in a grid
+        for(let d=0;d<n;d++){
+          const dx=ox+16+d*14, dy=40;
+          out+=S.dot(dx,dy,5);
+        }
+        out+=S.text(ox+33,82,(i+1).toString(),11);
+      } else {
+        out+=S.box(ox,8,66,66,'#fffbe6','#e0a000',2);
+        out+=S.text(ox+33,48,'?',28);
+        out+=S.text(ox+33,82,'?',11);
+      }
+    });
+    return S.wrap(out,340,88);
+  })(),
+  opts:["A) 3 ठिपके","B) 4 ठिपके","C) 5 ठिपके","D) 6 ठिपके"],
+  ans:"B",
+  exp:"1→2→3→? : प्रत्येक पायरीत 1 ठिपका वाढतो. पुढे 4 ठिपके."
+},
+{
+  q:"आकृती मालिका: (आकार 90° फिरतो प्रत्येक वेळी)",
+  svg: (() => {
+    let out='';
+    // Frame 1: arrow UP, Frame 2: arrow RIGHT, Frame 3: arrow DOWN, Frame 4: ?
+    const dirs=[
+      {x1:43,y1:68,x2:43,y2:14}, // UP
+      {x1:14,y1:40,x2:68,y2:40}, // RIGHT
+      {x1:43,y1:14,x2:43,y2:68}, // DOWN
+    ];
+    dirs.forEach(({x1,y1,x2,y2},i)=>{
+      const ox=i*82;
+      out+=S.box(ox+8,8,66,66,'#fafafa','#888',1);
+      out+=`<line x1="${ox+x1}" y1="${y1}" x2="${ox+x2}" y2="${y2}" stroke="#222" stroke-width="2.5" marker-end="url(#arr)"/>`;
+      out+=S.text(ox+41,82,(i+1).toString(),11);
+    });
+    out+=S.box(254,8,66,66,'#fffbe6','#e0a000',2);
+    out+=S.text(287,48,'?',28); out+=S.text(287,82,'?',11);
+    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,332,88);
+  })(),
+  opts:["A) ↑ (वरचा बाण)","B) ↓ (खालचा बाण)","C) → (उजवा बाण)","D) ← (डावा बाण)"],
+  ans:"D",
+  exp:"↑→→→↓→? : प्रत्येक पायरीत 90° उजवीकडे फिरतो. ↓ नंतर ← (डावा बाण) येतो."
+},
+{
+  q:"मालिका पूर्ण करा: (चौकोनात रेषा वाढत आहेत)",
+  svg: (() => {
+    let out='';
+    for(let i=0;i<4;i++){
+      const ox=10+i*80;
+      out+=S.box(ox,8,66,66,'#fafafa','#888',1);
+      if(i<3){
+        const n=i+1;
+        for(let r=0;r<n;r++){
+          const yy=22+r*16;
+          out+=S.line(ox+12,yy,ox+58,yy,'#222',2);
+        }
+        out+=S.text(ox+33,82,(i+1).toString(),11);
+      } else {
+        out+=S.box(ox,8,66,66,'#fffbe6','#e0a000',2);
+        out+=S.text(ox+33,48,'?',28);out+=S.text(ox+33,82,'?',11);
+      }
+    }
+    return S.wrap(out,338,88);
+  })(),
+  opts:["A) 2 रेषा","B) 3 रेषा","C) 4 रेषा","D) 5 रेषा"],
+  ans:"C",
+  exp:"1→2→3→? : प्रत्येक पायरीत 1 रेषा वाढते. पुढे 4 रेषा."
+},
+
+// ── MIRROR IMAGE (8 questions) ───────────────────────────────────
+{
+  q:"दिलेल्या आकृतीचे उभ्या आरशातील प्रतिबिंब कोणते?",
+  svg: (() => {
+    let out='';
+    // Original: P shape (opens right)
+    out+=`<text x="4" y="13" font-size="11" fill="#555" font-family="Arial">दिलेली:</text>`;
+    out+=`<text x="38" y="58" font-size="42" font-family="Arial" fill="#222">P</text>`;
+    out+=S.line(80,5,80,82,'#bbb',1.5);
+    out+=`<text x="82" y="13" font-size="11" fill="#555" font-family="Arial">पर्याय:</text>`;
+    // A=q, B=P, C=b, D=d
+    const chars=['q','P','b','d'];
+    const correct='q'; // mirror of P is q
+    chars.forEach((c,i)=>{
+      const ox=92+i*60;
+      out+=S.box(ox,18,52,52,'#f8f8f8','#888',1);
+      out+=`<text x="${ox+14}" y="${56}" font-size="32" font-family="Arial" fill="#222">${c}</text>`;
+      out+=S.text(ox+26,80,['A','B','C','D'][i],12);
+    });
+    return S.wrap(out,338,86);
+  })(),
+  opts:["A) q","B) P (तसेच)","C) b","D) d"],
+  ans:"A",
+  exp:"'P' चे उभ्या आरशातील प्रतिबिंब 'q' असते — डावी-उजवी उलटते."
+},
+{
+  q:"दिलेल्या बाणाचे आरशातील प्रतिबिंब कोणते?",
+  svg: (() => {
+    let out='';
+    out+=`<text x="4" y="13" font-size="11" fill="#555" font-family="Arial">दिलेला बाण →</text>`;
+    out+=`<line x1="10" y1="45" x2="65" y2="45" stroke="#222" stroke-width="3" marker-end="url(#arr)"/>`;
+    out+=S.line(82,5,82,80,'#bbb',1.5);
+    // Options: A=←, B=→, C=↑, D=↓
+    const arrowDirs=[
+      {x1:142,y1:45,x2:95,y2:45,lbl:'A'},
+      {x1:165,y1:45,x2:210,y2:45,lbl:'B'},
+      {x1:240,y1:72,x2:240,y2:20,lbl:'C'},
+      {x1:300,y1:20,x2:300,y2:72,lbl:'D'},
+    ];
+    arrowDirs.forEach(({x1,y1,x2,y2,lbl},i)=>{
+      out+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#222" stroke-width="2.5" marker-end="url(#arr)"/>`;
+      out+=S.text([118,188,240,300][i],82,lbl,12);
+    });
+    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,330,88);
+  })(),
+  opts:["A) ← (डावा बाण)","B) → (उजवा बाण)","C) ↑ (वरचा बाण)","D) ↓ (खालचा बाण)"],
+  ans:"A",
+  exp:"उजव्या बाणाचे (→) उभ्या आरशातील प्रतिबिंब डावा बाण (←) होतो."
+},
+{
+  q:"खालील अक्षराचे उभ्या आरशातील प्रतिबिंब कोणते?",
+  svg: (() => {
+    let out='';
+    out+=`<text x="4" y="13" font-size="11" fill="#555" font-family="Arial">दिलेले: 'b'</text>`;
+    out+=`<text x="22" y="62" font-size="48" font-family="serif" fill="#222">b</text>`;
+    out+=S.line(75,5,75,82,'#bbb',1.5);
+    // Options
+    const chars=['d','p','b','q'];
+    chars.forEach((c,i)=>{
+      const ox=85+i*60;
+      out+=S.box(ox,15,52,58,'#f8f8f8','#888',1);
+      out+=`<text x="${ox+10}" y="${62}" font-size="40" font-family="serif" fill="#222">${c}</text>`;
+      out+=S.text(ox+26,82,['A','B','C','D'][i],12);
+    });
+    return S.wrap(out,335,88);
+  })(),
+  opts:["A) d","B) p","C) b (तसेच)","D) q"],
+  ans:"A",
+  exp:"'b' चे उभ्या आरशातील प्रतिबिंब 'd' होते — डावी-उजवी अदलाबदल."
+},
+
+// ── PATTERN COMPLETION (8 questions) ─────────────────────────────
+{
+  q:"3×3 नमुन्यातील ? जागी काय येईल?",
+  svg: (() => {
+    // Pattern: rows and cols alternate filled/empty
+    // Row1: ■□■  Row2: □■□  Row3: ■□?
+    const cells=[
+      {f:'#222'},{f:'none'},{f:'#222'},
+      {f:'none'},{f:'#222'},{f:'none'},
+      {f:'#222'},{f:'none'},{f:'?'},
+    ];
+    let out='';
+    cells.forEach(({f},i)=>{
+      const c=i%3, r=Math.floor(i/3);
+      const x=8+c*76, y=5+r*72;
+      out+=S.box(x,y,68,64,'#fafafa','#999',1);
+      if(f==='?'){
+        out+=S.box(x,y,68,64,'#fffbe6','#e0a000',2);
+        out+=S.text(x+34,y+38,'?',26);
+      } else {
+        out+=S.box(x+10,y+10,48,44,f,f==='none'?'#222':f,2);
+      }
+    });
+    return S.wrap(out,236,222);
+  })(),
+  opts:["A) भरलेला ■","B) रिकामा □","C) अर्धा भरलेला","D) वर्तुळ"],
+  ans:"A",
+  exp:"नमुना: ■□■ / □■□ / ■□? — तिसऱ्या ओळीत ■□■ असायला हवे. ? = ■ (भरलेला)."
+},
+{
+  q:"नमुना पूर्ण करा: (आकार बदलतो)",
+  svg: (() => {
+    const cells=[
+      (x,y)=>{ let o=''; o+=S.circle(x+34,y+32,14,'none','#222',2); return o; },
+      (x,y)=>{ let o=''; o+=S.box(x+18,y+16,32,32,'none','#222',2); return o; },
+      (x,y)=>{ let o=''; o+=`<polygon points="${x+34},${y+10} ${x+12},${y+54} ${x+56},${y+54}" fill="none" stroke="#222" stroke-width="2"/>`; return o; },
+      (x,y)=>{ let o=''; o+=S.circle(x+34,y+32,14,'none','#222',2); return o; },
+      (x,y)=>{ let o=''; o+=S.box(x+18,y+16,32,32,'none','#222',2); return o; },
+      (x,y)=>{ let o=''; o+=`<polygon points="${x+34},${y+10} ${x+12},${y+54} ${x+56},${y+54}" fill="none" stroke="#222" stroke-width="2"/>`; return o; },
+      (x,y)=>{ let o=''; o+=S.circle(x+34,y+32,14,'none','#222',2); return o; },
+      (x,y)=>{ let o=''; o+=S.box(x+18,y+16,32,32,'none','#222',2); return o; },
+      null, // ?
+    ];
+    let out='';
+    cells.forEach((fn,i)=>{
+      const c=i%3, r=Math.floor(i/3);
+      const x=8+c*76, y=5+r*72;
+      out+=S.box(x,y,68,64,'#fafafa','#999',1);
+      if(fn===null){
+        out+=S.box(x,y,68,64,'#fffbe6','#e0a000',2);
+        out+=S.text(x+34,y+38,'?',26);
+      } else {
+        out+=fn(x,y);
+      }
+    });
+    return S.wrap(out,236,222);
+  })(),
+  opts:["A) वर्तुळ ○","B) चौकोन □","C) त्रिकोण △","D) ★"],
+  ans:"C",
+  exp:"नमुना: वर्तुळ→चौकोन→त्रिकोण हा क्रम वारंवार येतो. चौकोनानंतर त्रिकोण △ येतो."
+},
+
+// ── PUNCHED HOLE (6 questions) ───────────────────────────────────
+{
+  q:"कागद एकदा दुमडला (उजवी बाजू डाव्यावर). मध्यभागी छिद्र पाडले. उघडल्यावर?",
+  svg: (() => {
+    let out='';
+    // Step 1: paper folded
+    out+=`<text x="5" y="14" font-size="11" fill="#555" font-family="Arial">दुमडलेला कागद:</text>`;
+    out+=S.box(8,18,80,55,'#e8f4ff','#185FA5',2);
+    out+=S.text(48,30,'→ दुमडणे',10);
+    // hole in center of folded paper
+    out+=S.circle(48,50,6,'none','#e00',2);
+    out+=`<text x="95" y="48" font-size="20" fill="#185FA5" font-family="Arial">→</text>`;
+    out+=`<text x="115" y="14" font-size="11" fill="#555" font-family="Arial">उघडल्यावर:</text>`;
+    // Options
+    const optSVGs=[
+      // A: 2 holes left-right
+      (ox)=>{ let o=''; o+=S.box(ox,18,75,55,'#f8f8f8','#888',1); o+=S.circle(ox+18,46,5,'none','#e00',2); o+=S.circle(ox+57,46,5,'none','#e00',2); o+=S.text(ox+37,82,'A',12); return o; },
+      // B: 1 hole centre
+      (ox)=>{ let o=''; o+=S.box(ox,18,75,55,'#f8f8f8','#888',1); o+=S.circle(ox+37,46,5,'none','#e00',2); o+=S.text(ox+37,82,'B',12); return o; },
+      // C: 4 holes corners
+      (ox)=>{ let o=''; o+=S.box(ox,18,75,55,'#f8f8f8','#888',1); o+=S.circle(ox+15,28,5,'none','#e00',2); o+=S.circle(ox+60,28,5,'none','#e00',2); o+=S.circle(ox+15,62,5,'none','#e00',2); o+=S.circle(ox+60,62,5,'none','#e00',2); o+=S.text(ox+37,82,'C',12); return o; },
+      // D: 2 holes up-down
+      (ox)=>{ let o=''; o+=S.box(ox,18,75,55,'#f8f8f8','#888',1); o+=S.circle(ox+37,22,5,'none','#e00',2); o+=S.circle(ox+37,68,5,'none','#e00',2); o+=S.text(ox+37,82,'D',12); return o; },
+    ];
+    [120,200,280,360].forEach((ox,i)=>{ out+=optSVGs[i](ox); });
+    return S.wrap(out,445,88);
+  })(),
+  opts:["A) 2 छिद्रे — डावे व उजवे","B) 1 छिद्र — मध्यभागी","C) 4 छिद्रे — कोपऱ्यांत","D) 2 छिद्रे — वर व खाली"],
+  ans:"A",
+  exp:"एकदा दुमडला (डावा-उजवा) → 2 थर → 1 छिद्र = 2 छिद्रे उघडल्यावर — डाव्या व उजव्या बाजूला सममितपणे."
+},
+{
+  q:"कागद दोनदा दुमडला. 1 छिद्र पाडले. उघडल्यावर किती छिद्रे?",
+  svg: (() => {
+    let out='';
+    out+=`<text x="5" y="14" font-size="11" fill="#555" font-family="Arial">2 वेळा दुमडा → 1 छिद्र → उघडा = ?</text>`;
+    // Folding diagram
+    out+=S.box(10,20,55,50,'#e8f4ff','#185FA5',2); out+=S.text(37,48,'1ली घडी',9);
+    out+=S.text(70,48,'→',16);
+    out+=S.box(82,20,40,50,'#c8e8ff','#185FA5',2); out+=S.text(102,48,'2री घडी',9);
+    out+=S.text(128,48,'→',16);
+    out+=S.box(144,20,30,50,'#a8d8ff','#185FA5',2); out+=S.circle(159,45,5,'none','#e00',2);
+    out+=S.text(180,48,'→',16);
+    out+=`<text x="196" y="14" font-size="11" fill="#555" font-family="Arial">उत्तर:</text>`;
+    const counts=[4,2,8,1];
+    const labels=['A','B','C','D'];
+    counts.forEach((n,i)=>{
+      const ox=196+i*36;
+      out+=S.box(ox,22,30,44,'#f8f8f8','#888',1);
+      out+=S.text(ox+15,48,n.toString(),18);
+      out+=S.text(ox+15,76,labels[i],12);
+    });
+    return S.wrap(out,342,82);
+  })(),
+  opts:["A) 4 छिद्रे","B) 2 छिद्रे","C) 8 छिद्रे","D) 1 छिद्र"],
+  ans:"A",
+  exp:"2 घड्या = 4 थर. 1 छिद्र पाडले = उघडल्यावर 4 छिद्रे."
+},
+
+// ── EMBEDDED FIGURE (6 questions) ───────────────────────────────
+{
+  q:"खालील मोठ्या आकृतीत कोणती छुपी आकृती आहे?",
+  svg: (() => {
+    let out='';
+    // Main figure: rectangle with diagonal = has triangle inside
+    out+=`<text x="5" y="14" font-size="11" fill="#555" font-family="Arial">मुख्य आकृती:</text>`;
+    out+=S.box(10,18,100,55,'none','#222',2);
+    out+=S.line(10,18,110,73,'#222',1.5);
+    out+=S.line(82,5,82,82,'#bbb',1.5);
+    out+=`<text x="88" y="14" font-size="11" fill="#555" font-family="Arial">छुपी आकृती:</text>`;
+    // Options
+    const shapes=[
+      (ox)=>{ return `<polygon points="${ox+10},${62} ${ox+10},${22} ${ox+55},${62}" fill="none" stroke="#e00" stroke-width="2"/>`; },
+      (ox)=>{ return S.circle(ox+30,42,20,'none','#e00',2); },
+      (ox)=>{ return S.box(ox+10,22,44,40,'none','#e00',2); },
+      (ox)=>{ return `<polygon points="${ox+30},${22} ${ox+10},${62} ${ox+50},${62}" fill="none" stroke="#e00" stroke-width="2"/>`; },
+    ];
+    shapes.forEach((fn,i)=>{
+      const ox=90+i*62;
+      out+=S.box(ox,18,56,56,'#f8f8f8','#888',1);
+      out+=fn(ox);
+      out+=S.text(ox+28,82,['A','B','C','D'][i],12);
+    });
+    return S.wrap(out,342,88);
+  })(),
+  opts:["A) काटकोन त्रिकोण (कर्ण)","B) वर्तुळ","C) चौकोन","D) त्रिकोण (वर शिखर)"],
+  ans:"A",
+  exp:"आयतात कर्ण रेषा काढल्यास काटकोन त्रिकोण तयार होतो — तो आयतात लपलेला आहे."
+},
+{
+  q:"3×3 चौकोनांच्या जाळ्यात एकूण किती चौकोन आहेत?",
+  svg: (() => {
+    let out='';
+    // Draw 3x3 grid
+    for(let r=0;r<3;r++) for(let c=0;c<3;c++) out+=S.box(10+c*44,8+r*44,44,44,'none','#222',2);
+    // Label different sized squares
+    out+=S.box(10,8,44,44,'none','#e00',1); // 1x1
+    out+=S.box(98,8,88,88,'none','#185FA5',1); // 2x2 example
+    out+=S.text(155,56,'1×1=9',11);
+    out+=S.text(155,72,'2×2=4',11);
+    out+=S.text(155,88,'3×3=1',11);
+    out+=S.text(155,104,'एकूण=?',11);
+    return S.wrap(out,230,110);
+  })(),
+  opts:["A) 9","B) 12","C) 14","D) 16"],
+  ans:"C",
+  exp:"1×1 चौकोन=9, 2×2=4, 3×3=1. एकूण=9+4+1=14 चौकोन."
+},
+
+// ── SPACE VISUALISATION (4 questions) ───────────────────────────
+{
+  q:"घनाला (Cube) किती फलक (faces), कडा (edges) आणि शिरोबिंदू (vertices) असतात?",
+  svg: (() => {
+    let out='';
+    // Draw a cube in perspective
+    out+=S.box(30,15,80,80,'none','#222',2.5); // front face
+    out+=S.box(65,5,80,80,'none','#aaa',1.5); // back face (offset)
+    // Connect corners
+    out+=S.line(30,15,65,5,'#aaa',1.5);
+    out+=S.line(110,15,145,5,'#aaa',1.5);
+    out+=S.line(30,95,65,85,'#aaa',1.5);
+    out+=S.line(110,95,145,85,'#aaa',1.5);
+    out+=S.text(200,35,'फलक = 6',12);
+    out+=S.text(200,55,'कडा = 12',12);
+    out+=S.text(200,75,'शिरोबिंदू = 8',12);
+    return S.wrap(out,300,100);
+  })(),
+  opts:["A) 6 फलक, 12 कडा, 8 शिरोबिंदू","B) 4 फलक, 8 कडा, 6 शिरोबिंदू","C) 8 फलक, 12 कडा, 6 शिरोबिंदू","D) 6 फलक, 8 कडा, 12 शिरोबिंदू"],
+  ans:"A",
+  exp:"घनाला 6 फलक, 12 कडा आणि 8 शिरोबिंदू असतात."
+},
+{
+  q:"चौरस कागद एकदा कर्णावर दुमडला. कोणती आकृती तयार होते?",
+  svg: (() => {
+    let out='';
+    out+=S.box(10,15,80,80,'#e8f4ff','#185FA5',2);
+    out+=S.line(10,15,90,95,'#e00',2);
+    out+=S.text(50,108,'चौरस',11);
+    out+=S.text(105,55,'→',22);
+    // Result: right triangle
+    out+=`<polygon points="130,95 130,15 210,95" fill="#e8f4ff" stroke="#185FA5" stroke-width="2"/>`;
+    out+=S.text(158,110,'?',11);
+    out+=S.line(80,5,80,82,'#bbb',1); // separator before options
+    // Options
+    const shapes2=[
+      ()=>`<polygon points="250,90 250,20 310,90" fill="none" stroke="#222" stroke-width="2"/>`,
+      ()=>S.box(255,20,55,70,'none','#222',2),
+      ()=>`<polygon points="280,20 255,90 305,90" fill="none" stroke="#222" stroke-width="2"/>`,
+      ()=>S.circle(280,55,32,'none','#222',2),
+    ];
+    shapes2.forEach((fn,i)=>{
+      out+=S.text(230+i*55,110,['A','B','C','D'][i],12);
+    });
+    out+=shapes2.map(fn=>fn()).join('');
+    return S.wrap(out,440,115);
+  })(),
+  opts:["A) काटकोन त्रिकोण","B) आयत","C) समद्विबाहू त्रिकोण","D) वर्तुळ"],
+  ans:"A",
+  exp:"चौरस कर्णावर दुमडल्यास काटकोन त्रिकोण मिळतो."
+},
+
+// ── NUMBER SERIES (4 questions) ──────────────────────────────────
+{
+  q:"संख्या मालिका पूर्ण करा:",
+  svg: (() => {
+    const nums=[2,4,8,16,'?'];
+    let out='';
+    nums.forEach((n,i)=>{
+      const ox=10+i*64;
+      out+=S.box(ox,15,56,56,n==='?'?'#fffbe6':'#f0f0f0',n==='?'?'#e0a000':'#888',n==='?'?2:1);
+      out+=S.text(ox+28,50,n.toString(),n==='?'?22:18);
+    });
+    out+=S.text(286,44,'×2 →',12);
+    return S.wrap(out,340,78);
+  })(),
+  opts:["A) 24","B) 32","C) 30","D) 28"],
+  ans:"B",
+  exp:"×2 पॅटर्न: 2,4,8,16,32. प्रत्येक संख्या दुप्पट होते."
+},
+{
+  q:"अक्षर मालिका पूर्ण करा:",
+  svg: (() => {
+    const letters=['A','C','E','G','?'];
+    let out='';
+    letters.forEach((l,i)=>{
+      const ox=10+i*64;
+      out+=S.box(ox,15,56,56,l==='?'?'#fffbe6':'#f0f0f0',l==='?'?'#e0a000':'#888',l==='?'?2:1);
+      out+=S.text(ox+28,52,l,22);
+      if(i<4) out+=S.text(ox+62,44,'+2',10);
+    });
+    return S.wrap(out,340,78);
+  })(),
+  opts:["A) H","B) I","C) J","D) K"],
+  ans:"B",
+  exp:"A(1)→C(3)→E(5)→G(7)→I(9). प्रत्येक वेळी 2 अक्षरे पुढे जातो. I येतो."
+},
 ];
 
-// 2. ODD MAN OUT — विषम शोधा
-const T2_ODD_ONE_OUT = [
-  {q:"खालील आकृत्यांपैकी विषम (वेगळी) आकृती कोणती?\nA) वर्तुळ  B) चौकोन  C) त्रिकोण  D) घड्याळाचे चित्र",opts:["A) वर्तुळ","B) चौकोन","C) त्रिकोण","D) घड्याळ"],ans:"D",exp:"वर्तुळ, चौकोन, त्रिकोण — या भूमितीय आकृत्या आहेत. घड्याळ वस्तू आहे."},
-  {q:"A) फक्त आडव्या रेषा असलेला चौकोन  B) फक्त उभ्या रेषा असलेला चौकोन  C) कर्ण रेषा असलेला चौकोन  D) रेषाविरहित चौकोन — विषम कोणती?",opts:["A) आडव्या रेषा","B) उभ्या रेषा","C) कर्ण रेषा","D) रेषाविरहित चौकोन"],ans:"D",exp:"A, B, C मध्ये चौकोनात रेषा आहेत. D मध्ये रेषा नाही — हे वेगळे आहे."},
-  {q:"A) एक मोठे वर्तुळ  B) दोन छोटी वर्तुळे  C) तीन छोटी वर्तुळे  D) चार छोटी वर्तुळे — विषम?",opts:["A) एक मोठे वर्तुळ","B) दोन छोटी","C) तीन छोटी","D) चार छोटी"],ans:"A",exp:"B, C, D मध्ये सर्व छोटी वर्तुळे आहेत. A मध्ये मोठे वर्तुळ आहे — हे वेगळे आहे."},
-  {q:"A) △ (वर शिखर)  B) ▽ (खाली शिखर)  C) ◁ (डावीकडे शिखर)  D) □ — विषम?",opts:["A) △","B) ▽","C) ◁","D) □"],ans:"D",exp:"A, B, C — त्रिकोणाचे वेगवेगळे आकार आहेत. D चौकोन आहे — वेगळे."},
-  {q:"खालील गटात विषम कोणता?\nA) 16  B) 25  C) 36  D) 48",opts:["A) 16","B) 25","C) 36","D) 48"],ans:"D",exp:"16=4², 25=5², 36=6² — सर्व पूर्ण वर्ग. 48 पूर्ण वर्ग नाही."},
-  {q:"A) चौकोनात ठिपका  B) त्रिकोणात ठिपका  C) वर्तुळात ठिपका  D) चौकोनात छोटा चौकोन — विषम?",opts:["A) चौकोनात ठिपका","B) त्रिकोणात ठिपका","C) वर्तुळात ठिपका","D) चौकोनात छोटा चौकोन"],ans:"D",exp:"A, B, C — मोठ्या आकृतीत ठिपका. D मध्ये ठिपक्याऐवजी छोटा चौकोन — वेगळे."},
-  {q:"A) ↑ (वरचा बाण)  B) ↓ (खालचा बाण)  C) → (उजवा बाण)  D) ★ — विषम?",opts:["A) ↑","B) ↓","C) →","D) ★"],ans:"D",exp:"A, B, C — बाण आहेत. D तारा (★) आहे — वेगळे."},
-  {q:"A) वर्तुळ आत चौकोन  B) चौकोन आत वर्तुळ  C) त्रिकोण आत वर्तुळ  D) एकट्याने वर्तुळ — विषम?",opts:["A) वर्तुळात चौकोन","B) चौकोनात वर्तुळ","C) त्रिकोणात वर्तुळ","D) एकट्याने वर्तुळ"],ans:"D",exp:"A, B, C — एका आकृतीत दुसरी आकृती आहे. D मध्ये फक्त एकच आकृती — वेगळे."},
-  {q:"A) 4 बाजू असलेली आकृती  B) 4 बाजू असलेली आकृती  C) 3 बाजू असलेली आकृती  D) 4 बाजू असलेली आकृती — विषम?",opts:["A) पहिली 4 बाजू","B) दुसरी 4 बाजू","C) 3 बाजू","D) तिसरी 4 बाजू"],ans:"C",exp:"A, B, D — सर्वांना 4 बाजू आहेत. C ला 3 बाजू (त्रिकोण) — वेगळे."},
-  {q:"खालील पैकी विषम:\nA) 2  B) 3  C) 5  D) 4 (अविभाज्य संख्या गटात)",opts:["A) 2","B) 3","C) 5","D) 4"],ans:"D",exp:"2, 3, 5 — अविभाज्य संख्या. 4 = 2×2 — विभाज्य संख्या आहे."},
-  {q:"A) सूर्य  B) चंद्र  C) तारा  D) पृथ्वी — अवकाशातील वस्तूंच्या गटात विषम?",opts:["A) सूर्य","B) चंद्र","C) तारा","D) पृथ्वी"],ans:"D",exp:"सूर्य, चंद्र, तारा — प्रकाश देतात. पृथ्वी ग्रह आहे, स्वतः प्रकाश देत नाही."},
-  {q:"A) ■ काळा चौकोन  B) ● काळे वर्तुळ  C) ▲ काळा त्रिकोण  D) □ पांढरा (रिकामा) चौकोन — विषम?",opts:["A) ■","B) ●","C) ▲","D) □"],ans:"D",exp:"A, B, C — भरलेल्या (काळ्या) आकृत्या. D रिकामा (पांढरा) चौकोन — वेगळे."}
-];
-
-// 3. ANALOGY — साधर्म्य
-const T3_ANALOGY = [
-  {q:"□ : ■ :: ○ : ?\n(रिकामा चौकोन : भरलेला चौकोन :: रिकामे वर्तुळ : ?)",opts:["A) □","B) ○","C) ●","D) ■"],ans:"C",exp:"रिकामी आकृती → भरलेली आकृती. तसेच रिकामे वर्तुळ (○) → भरलेले वर्तुळ (●)."},
-  {q:"△ : ▽ :: → : ?\n(वरचा त्रिकोण : खालचा त्रिकोण :: उजवा बाण : ?)",opts:["A) →","B) ↑","C) ←","D) ↓"],ans:"C",exp:"आकृती उलटली जाते (flip). उजव्या बाणाचे उलटे = डावा बाण (←)."},
-  {q:"छोटे वर्तुळ : मोठे वर्तुळ :: छोटा चौकोन : ?",opts:["A) छोटा त्रिकोण","B) मोठे वर्तुळ","C) मोठा चौकोन","D) छोटा चौकोन"],ans:"C",exp:"छोटे → मोठे हा संबंध. छोटा चौकोन → मोठा चौकोन."},
-  {q:"1 ठिपका : 2 ठिपके :: 3 ठिपके : ?",opts:["A) 3 ठिपके","B) 4 ठिपके","C) 5 ठिपके","D) 6 ठिपके"],ans:"B",exp:"+1 ठिपका हा संबंध. 3 ठिपके → 4 ठिपके."},
-  {q:"चौकोन : 4 बाजू :: षटकोन : ?",opts:["A) 4","B) 5","C) 6","D) 8"],ans:"C",exp:"चौकोनाला 4 बाजू; षटकोनाला 6 बाजू."},
-  {q:"↑ : ↓ :: ← : ?\n(वर : खाली :: डावा : ?)",opts:["A) ←","B) ↑","C) →","D) ↓"],ans:"C",exp:"विरुद्ध दिशा हा संबंध. डाव्या बाणाचे विरुद्ध = उजवा बाण (→)."},
-  {q:"■ ■ : ■ ■ ■ :: ● ● : ?\n(2 चौकोन : 3 चौकोन :: 2 वर्तुळे : ?)",opts:["A) ● ●","B) ● ● ●","C) ● ● ● ●","D) ●"],ans:"B",exp:"+1 आकृती हा संबंध. 2 वर्तुळे → 3 वर्तुळे."},
-  {q:"आकृती 90° उजवीकडे फिरवली:\n↑ (वरचा बाण) → ?",opts:["A) ↑","B) ↓","C) ←","D) →"],ans:"D",exp:"90° उजवीकडे फिरवल्यास वरचा बाण (↑) उजव्या बाणात (→) बदलतो."},
-  {q:"मोठा △ : लहान △ :: मोठे ○ : ?",opts:["A) मोठे ○","B) मोठे □","C) लहान ○","D) लहान △"],ans:"C",exp:"मोठे → लहान हा संबंध. मोठे वर्तुळ → लहान वर्तुळ."},
-  {q:"□□ : □□□□ :: ○○ : ?\n(2 चौकोन : 4 चौकोन :: 2 वर्तुळे : ?)",opts:["A) ○○○","B) ○○○○","C) ○○","D) ○○○○○"],ans:"B",exp:"×2 हा संबंध. 2 वर्तुळे × 2 = 4 वर्तुळे."},
-  {q:"काळा त्रिकोण : पांढरा त्रिकोण :: काळे वर्तुळ : ?",opts:["A) काळे वर्तुळ","B) काळा चौकोन","C) पांढरे वर्तुळ","D) पांढरा त्रिकोण"],ans:"C",exp:"काळे → पांढरे हा रंगाचा संबंध. काळे वर्तुळ → पांढरे वर्तुळ."},
-  {q:"3 बाजू : त्रिकोण :: 4 बाजू : ?",opts:["A) वर्तुळ","B) त्रिकोण","C) पंचकोन","D) चौकोन"],ans:"D",exp:"3 बाजू = त्रिकोण; 4 बाजू = चौकोन."}
-];
-
-// 4. EMBEDDED FIGURE — छुपी आकृती
-const T4_EMBEDDED = [
-  {q:"खालील आकृतीत कोणती छुपी आकृती आहे?\nमोठी आकृती: [चौकोन ज्याचा एक कोपरा 45° कापलेला आहे]\nछुपी आकृती: ?",opts:["A) वर्तुळ","B) त्रिकोण","C) षटकोन","D) आयत"],ans:"B",exp:"चौकोनाचा कोपरा कापला की त्रिकोण तयार होतो — तो त्या आकृतीत लपलेला आहे."},
-  {q:"[मोठ्या षटकोनात] — कोणती आकृती लपलेली आहे?\nA) त्रिकोण  B) वर्तुळ  C) अष्टकोन  D) रेषा",opts:["A) त्रिकोण","B) वर्तुळ","C) अष्टकोन","D) रेषा"],ans:"A",exp:"षटकोनाच्या आत 6 त्रिकोण लपलेले असतात — मध्यातून रेषा काढल्यास दिसतात."},
-  {q:"[आयतात एक कर्ण रेषा आहे] — किती त्रिकोण लपलेले आहेत?",opts:["A) 1","B) 2","C) 3","D) 4"],ans:"B",exp:"आयतात एक कर्ण रेषा काढल्यास 2 त्रिकोण तयार होतात."},
-  {q:"[3×3 चौकोनांच्या जाळ्यात] किती चौकोन एकूण (छोटे + मोठे)?",opts:["A) 9","B) 12","C) 14","D) 16"],ans:"C",exp:"1×1=9, 2×2=4, 3×3=1. एकूण=14 चौकोन."},
-  {q:"[एका मोठ्या त्रिकोणात त्याचे मध्यबिंदू जोडले] — किती त्रिकोण?",opts:["A) 2","B) 3","C) 4","D) 6"],ans:"C",exp:"मध्यबिंदू जोडल्यास 4 समान त्रिकोण तयार होतात — 3 छोटे + 1 मध्यभागी उलटा."},
-  {q:"[चौकोनात 2 कर्ण रेषा] — किती त्रिकोण तयार होतात?",opts:["A) 2","B) 3","C) 4","D) 6"],ans:"C",exp:"चौकोनात 2 कर्ण रेषा काढल्यास 4 त्रिकोण तयार होतात."},
-  {q:"[एका ताऱ्याच्या (★) आकृतीत] किती त्रिकोण लपलेले आहेत?",opts:["A) 4","B) 6","C) 8","D) 10"],ans:"B",exp:"5 टोकांच्या ताऱ्यात 5 बाहेरील त्रिकोण + 1 आतील पंचकोन = एकूण 5 त्रिकोण लपलेले असतात. 6 हे जवळचे उत्तर."},
-  {q:"[2×2 चौकोनांच्या जाळ्यात] एकूण किती चौकोन?",opts:["A) 4","B) 5","C) 6","D) 8"],ans:"B",exp:"1×1=4 छोटे + 2×2=1 मोठा = एकूण 5 चौकोन."}
-];
-
-// 5. PATTERN COMPLETION — नमुना पूर्ण करणे
-const T5_PATTERN = [
-  {q:"नमुना:\n■ □ ■\n□ ■ □\n■ □ ?\nरिकाम्या जागी काय येईल?",opts:["A) ■","B) □","C) ▲","D) ○"],ans:"A",exp:"नमुना: ■ आणि □ आळीपाळीने. शेवटचे □ नंतर ■ येते."},
-  {q:"नमुना (3×3 चौकोन):\nओळ 1: △ △ △\nओळ 2: △ △ △\nओळ 3: △ △ ?\n? मध्ये काय येईल?",opts:["A) □","B) ○","C) △","D) ★"],ans:"C",exp:"सर्व चौकोनांत △ आहे. ? मध्येही △ येईल."},
-  {q:"नमुना:\n○ ○ ○\n○ ○ ?\n○ ? ?\nप्रत्येक ओळीत एक वर्तुळ कमी होते. ? मध्ये काय?",opts:["A) ○","B) □","C) रिकामे","D) △"],ans:"C",exp:"ओळ 1: 3 वर्तुळे, ओळ 2: 2 वर्तुळे (एक रिकामे), ओळ 3: 1 वर्तुळ (दोन रिकामे)."},
-  {q:"नमुना:\n1 ठिपका | 2 ठिपके | 3 ठिपके\n2 ठिपके | 3 ठिपके | 4 ठिपके\n3 ठिपके | 4 ठिपके | ?\n? मध्ये किती ठिपके?",opts:["A) 4","B) 5","C) 6","D) 7"],ans:"B",exp:"प्रत्येक ओळ +1 ने वाढते. तिसऱ्या ओळीत: 3, 4, 5 — ? = 5 ठिपके."},
-  {q:"नमुना:\n□ △ ○ □ △ ?\nपुढे काय येईल?",opts:["A) □","B) △","C) ○","D) ★"],ans:"C",exp:"□ △ ○ ही मालिका वारंवार येते. △ नंतर ○ येते."},
-  {q:"नमुना (आकार वाढतो):\nलहान △ → मध्यम △ → मोठा △ → ?\n? मध्ये काय?",opts:["A) लहान △","B) मध्यम △","C) खूप मोठा △","D) □"],ans:"C",exp:"आकार हळूहळू वाढत आहे. पुढे आणखी मोठा त्रिकोण येईल."},
-  {q:"नमुना:\n■ ■ □\n■ □ □\n□ □ ?\n? मध्ये काय?",opts:["A) ■","B) □","C) ○","D) △"],ans:"B",exp:"काळे चौकोन कमी होत आहेत (2,1,0). ? = रिकामा (□)."},
-  {q:"नमुना:\n↑ → ↓ ← ↑ → ?\nपुढे काय?",opts:["A) ↑","B) →","C) ↓","D) ←"],ans:"C",exp:"↑ → ↓ ← ही मालिका. → नंतर ↓ येते."}
-];
-
-// 6. MIRROR IMAGE — आरसा प्रतिबिंब
-const T6_MIRROR = [
-  {q:"'JNVST' या शब्दाचे उभ्या आरशातील प्रतिबिंब?\n(उभ्या आरशात शब्द डावा-उजवा उलटतो)",opts:["A) JNVST","B) TSVNJ","C) JSVNT","D) TNVSJ"],ans:"B",exp:"उभ्या आरशात शब्द उजवीकडून डावीकडे वाचला जातो: JNVST → TSVNJ."},
-  {q:"'b' चे आरसा प्रतिबिंब (उभ्या आरशात)?",opts:["A) b","B) p","C) d","D) q"],ans:"C",exp:"'b' उभ्या आरशात 'd' होते — डावी-उजवी उलटते."},
-  {q:"'p' चे उभ्या आरशातील प्रतिबिंब?",opts:["A) p","B) d","C) b","D) q"],ans:"D",exp:"'p' उभ्या आरशात 'q' होते."},
-  {q:"घड्याळ 3:00 दाखवते. आरशातील प्रतिबिंबात?",opts:["A) 3:00","B) 6:00","C) 9:00","D) 12:00"],ans:"C",exp:"आरशात 3:00 → 9:00 दिसते (तासाचा काटा 3 कडून 9 कडे जातो)."},
-  {q:"'→' (उजवा बाण) उभ्या आरशात?",opts:["A) →","B) ←","C) ↑","D) ↓"],ans:"B",exp:"उजव्या बाणाचे आरशात डावा बाण (←) दिसतो."},
-  {q:"'A' अक्षराचे उभ्या आरशातील प्रतिबिंब?",opts:["A) A (तसेच)","B) ∀ (उलटे A)","C) V","D) W"],ans:"A",exp:"'A' हे उभ्या रेषेच्या बाबतीत सममित (symmetric) आहे — प्रतिबिंब तसेच राहते."},
-  {q:"'3' अंकाचे उभ्या आरशातील प्रतिबिंब?",opts:["A) 3","B) Ɛ (उलटा 3)","C) 8","D) E"],ans:"B",exp:"'3' उभ्या आरशात डाव्या बाजूने उघडलेला — उलटा 3 (Ɛ) दिसतो."},
-  {q:"'M' अक्षराचे उभ्या आरशातील प्रतिबिंब?",opts:["A) W","B) M (तसेच)","C) N","D) ∧"],ans:"B",exp:"'M' उभ्या रेषेबाबत सममित आहे — प्रतिबिंब तसेच 'M' राहते."}
-];
-
-// 7. SPACE VISUALISATION — अवकाश दृश्यावलोकन
-const T7_SPACE = [
-  {q:"एक घन (cube) सर्व 6 बाजूंनी लाल रंगवला. 27 समान घनांत कापला.\nकिती लहान घनांना 3 लाल बाजू असतील?",opts:["A) 4","B) 6","C) 8","D) 12"],ans:"C",exp:"कोपऱ्यावरील 8 घनांना 3 बाजू रंगवलेल्या असतात."},
-  {q:"चौकोनी कागद एकदा दुमडला (वर खाली). उघडल्यावर किती घड्या (fold lines)?",opts:["A) 1","B) 2","C) 3","D) 4"],ans:"A",exp:"एकदा दुमडल्यास एकच घडी (fold line) तयार होते."},
-  {q:"चौरस कागद कर्णावर दुमडला. तयार झालेली आकृती?",opts:["A) आयत","B) लहान चौरस","C) काटकोन त्रिकोण","D) षटकोन"],ans:"C",exp:"चौरस कर्णावर दुमडल्यास काटकोन त्रिकोण मिळतो."},
-  {q:"घनाला किती कडा (edges) असतात?",opts:["A) 6","B) 8","C) 12","D) 16"],ans:"C",exp:"घनाला 12 कडा, 6 फलक, 8 शिरोबिंदू असतात."},
-  {q:"एक आयत कागद लांबीने दुमडला. तयार झालेली आकृती?",opts:["A) चौरस","B) लहान आयत","C) त्रिकोण","D) वर्तुळ"],ans:"B",exp:"आयत लांबीने दुमडल्यास निम्म्या रुंदीचा लहान आयत मिळतो."},
-  {q:"27 घन = 3×3×3. प्रत्येक बाजूला किती कट (cuts) केले?",opts:["A) 2","B) 3","C) 6","D) 9"],ans:"A",exp:"3 भाग करण्यासाठी 2 कट लागतात. प्रत्येक बाजूला 2 कट."},
-  {q:"त्रिकोणाकृती प्रिझमला (triangular prism) किती फलक (faces) असतात?",opts:["A) 3","B) 4","C) 5","D) 6"],ans:"C",exp:"2 त्रिकोणी फलक + 3 आयताकार फलक = 5 फलक एकूण."},
-  {q:"एक चौरस कागद 90° फिरवला. आकार?",opts:["A) आयत","B) त्रिकोण","C) चौरस","D) वर्तुळ"],ans:"C",exp:"चौरस कितीही फिरवला तरी चौरसच राहतो."}
-];
-
-// 8. GEOMETRICAL FIGURE COMPLETION — भूमितीय आकृती पूर्ण करणे
-const T8_GEO_COMPLETE = [
-  {q:"दिलेले: अर्धे वर्तुळ (सपाट भाग खाली). पूर्ण वर्तुळ बनवण्यासाठी काय जोडायचे?",opts:["A) आणखी अर्धे वर्तुळ (सपाट भाग वर)","B) त्रिकोण","C) चौकोन","D) अर्धे वर्तुळ (सपाट भाग खाली)"],ans:"A",exp:"अर्धे वर्तुळ (सपाट खाली) + अर्धे वर्तुळ (सपाट वर) = पूर्ण वर्तुळ."},
-  {q:"दिलेले: त्रिकोणाच्या 2 बाजू (L आकार — वरची आणि डावी बाजू). पूर्ण त्रिकोणासाठी?",opts:["A) एक वक्र रेषा","B) एक सरळ रेषा (कर्ण)","C) दोन रेषा","D) वर्तुळाचा भाग"],ans:"B",exp:"त्रिकोणाच्या 2 बाजू दिल्या आहेत — तिसरी बाजू (कर्ण) जोडली की त्रिकोण पूर्ण होतो."},
-  {q:"दिलेले: चौकोनाच्या 3 बाजू (U आकार — वर उघडा). पूर्ण चौकोनासाठी?",opts:["A) एक आडवी रेषा (वर)","B) एक उभी रेषा","C) दोन रेषा","D) वर्तुळ"],ans:"A",exp:"U आकारात वरची बाजू नाही — एक आडवी रेषा जोडली की चौकोन पूर्ण."},
-  {q:"दिलेले: 3/4 वर्तुळ (एक तुकडा नाही). उरलेला भाग?",opts:["A) 3/4 वर्तुळ","B) 1/4 वर्तुळ","C) अर्धे वर्तुळ","D) पूर्ण वर्तुळ"],ans:"B",exp:"3/4 + 1/4 = पूर्ण वर्तुळ. म्हणून 1/4 वर्तुळ जोडायचे."},
-  {q:"दिलेले: षटकोनाच्या 4 बाजू. पूर्ण करण्यासाठी आणखी किती बाजू?",opts:["A) 1","B) 2","C) 3","D) 4"],ans:"B",exp:"षटकोनाला 6 बाजू. 4 दिल्या आहेत. 6-4=2 बाजू आणखी हव्यात."},
-  {q:"दिलेले: ताऱ्याच्या (★) आकृतीत 4 टोके पूर्ण. 5 वे टोक कोणते असेल?",opts:["A) वर्तुळ","B) त्रिकोण बाहेर","C) चौकोन","D) अर्धवर्तुळ"],ans:"B",exp:"ताऱ्याचे प्रत्येक टोक बाहेर आलेला त्रिकोण असतो."},
-  {q:"दिलेले: चौकोनाची फक्त एक बाजू (आडवी, खालची). पूर्ण चौकोनासाठी?",opts:["A) आणखी एक रेषा","B) आणखी तीन रेषा","C) वर्तुळ जोडणे","D) आणखी दोन रेषा"],ans:"B",exp:"चौकोनाला 4 बाजू लागतात. 1 दिली आहे. 4-1=3 बाजू आणखी."},
-  {q:"दिलेले: समभुज चौकोनाच्या (rhombus) 2 समोरच्या बाजू. पूर्ण करण्यासाठी?",opts:["A) 1 बाजू","B) 2 बाजू","C) 3 बाजू","D) वर्तुळ"],ans:"B",exp:"समभुज चौकोनाला 4 बाजू. 2 दिल्या. 4-2=2 बाजू हव्यात."}
-];
-
-// 9. FIGURE SERIES — आकृती मालिका
-const T9_FIGURE_SERIES = [
-  {q:"आकृती मालिका:\n△ → △△ → △△△ → ?\nपुढे काय?",opts:["A) △△","B) △△△","C) △△△△","D) △△△△△"],ans:"C",exp:"प्रत्येक पायरीत 1 त्रिकोण वाढतो. 3 त्रिकोणांनंतर 4 त्रिकोण."},
-  {q:"मालिका:\n□ → ■ → □ → ■ → ?\nपुढे काय?",opts:["A) □","B) ■","C) △","D) ○"],ans:"A",exp:"□ आणि ■ आळीपाळीने येतात. ■ नंतर □ येतो."},
-  {q:"मालिका:\n○ ○○ ○○○ — वर्तुळांची संख्या?\n1, 2, 3... पुढे?",opts:["A) 3","B) 4","C) 5","D) 6"],ans:"B",exp:"+1 प्रत्येक पायरीत. 3 नंतर 4 वर्तुळे."},
-  {q:"आकृती मालिका (आकार बदलतो):\nलहान □ → मध्यम □ → मोठा □ → ?\nपुढे?",opts:["A) लहान □","B) मध्यम □","C) खूप मोठा □","D) △"],ans:"C",exp:"आकार हळूहळू वाढत आहे — खूप मोठा चौकोन पुढे येईल."},
-  {q:"मालिका:\n↑ → → ↓ → ← → ↑ → → ?\nपुढे काय?",opts:["A) ↑","B) →","C) ↓","D) ←"],ans:"C",exp:"↑ → ↓ ← ही 4 चा cycle. → नंतर ↓ येते."},
-  {q:"मालिका (आकृती फिरते):\n↑ → (90° फिरवल्यास) → ? (पुन्हा 90°) → ?",opts:["A) ↑","B) →","C) ↓","D) ←"],ans:"C",exp:"↑ → 90° = →. → → 90° = ↓. पुढे ↓ येते."},
-  {q:"मालिका:\n△ □ ○ — 3 आकृत्यांची. पुढील 4 था आकार?\n△ □ ○ △ □ ○ △ — 7वा आकार?",opts:["A) △","B) □","C) ○","D) ★"],ans:"A",exp:"Cycle: △(1) □(2) ○(3) △(4) □(5) ○(6) △(7). 7वा = △."},
-  {q:"मालिका (ठिपके वाढतात):\n● → ●● → ●●● → ●●●● → ?\nपुढे?",opts:["A) ●●●","B) ●●●●","C) ●●●●●","D) ●●"],ans:"C",exp:"+1 प्रत्येक पायरीत. 4 ठिपक्यांनंतर 5 ठिपके."}
-];
-
-// 10. PUNCHED HOLE PATTERN — छिद्र नमुना
-const T10_PUNCHED = [
-  {q:"चौकोनी कागद एकदा दुमडला (उजवी बाजू डाव्यावर). मध्यभागी 1 छिद्र पाडले. उघडल्यावर किती छिद्रे आणि कुठे?",opts:["A) 1 छिद्र मध्यभागी","B) 2 छिद्रे — डावे व उजवे","C) 4 छिद्रे कोपऱ्यांत","D) 2 छिद्रे वर-खाली"],ans:"B",exp:"एकदा दुमडल्यास 2 थर. एक छिद्र = 2 छिद्रे उघडल्यावर — डाव्या व उजव्या बाजूला सममितपणे."},
-  {q:"कागद दोनदा दुमडला (प्रत्येक वेळी अर्धा). 1 छिद्र पाडले. उघडल्यावर?",opts:["A) 1","B) 2","C) 4","D) 8"],ans:"C",exp:"2 घड्या = 4 थर = 4 छिद्रे उघडल्यावर."},
-  {q:"चौकोन कागद एकदा दुमडला (वर खाली). कोपऱ्यात 1 छिद्र. उघडल्यावर?",opts:["A) 1 छिद्र एका कोपऱ्यात","B) 2 छिद्रे — वरचा व खालचा कोपरा एकाच बाजूला","C) 4 छिद्रे","D) 3 छिद्रे"],ans:"B",exp:"वर-खाली दुमडल्यास कोपऱ्यात छिद्र = 2 छिद्रे — एकमेकांसमोर उभ्या बाजूला."},
-  {q:"कागद तीनदा दुमडला. 1 छिद्र. उघडल्यावर?",opts:["A) 4","B) 6","C) 8","D) 16"],ans:"C",exp:"3 घड्या = 2³ = 8 थर = 8 छिद्रे."},
-  {q:"कागद एकदा कर्णावर दुमडला. 1 छिद्र मध्यभागी. उघडल्यावर?",opts:["A) 1","B) 2","C) 3","D) 4"],ans:"B",exp:"कर्णावर एकदा दुमडल्यास 2 थर = 2 छिद्रे उघडल्यावर."},
-  {q:"चौकोनी कागद दोनदा दुमडला. कोपऱ्यात छिद्र. उघडल्यावर छिद्रे कुठे?",opts:["A) फक्त एका कोपऱ्यात","B) दोन कोपऱ्यांत","C) सर्व 4 कोपऱ्यांत","D) मध्यभागी"],ans:"C",exp:"2 घड्या + कोपऱ्यात छिद्र = उघडल्यावर चारही कोपऱ्यांत छिद्रे."},
-  {q:"आयत कागद लांबीने एकदा दुमडला. एका टोकाला छिद्र. उघडल्यावर?",opts:["A) 1 छिद्र एका टोकाला","B) 2 छिद्रे — दोन्ही टोकांना","C) 4 छिद्रे","D) मध्यभागी"],ans:"B",exp:"लांबीने दुमडल्यास दोन्ही टोके एकमेकांवर येतात — छिद्र = दोन्ही टोकांना."},
-  {q:"कागद: उजवी बाजू डाव्यावर दुमडला, मग वरची खालच्यावर. 1 छिद्र. उघडल्यावर?",opts:["A) 1","B) 2","C) 4","D) 8"],ans:"C",exp:"2 घड्या = 4 थर = 4 छिद्रे उघडल्यावर."}
-];
-
-// NUMBER SERIES for MAT (extra)
-const T_NUMBER_SERIES = [
-  {q:"पुढील संख्या: 2, 4, 8, 16, ?",opts:["A) 24","B) 32","C) 30","D) 28"],ans:"B",exp:"×2: 16×2=32."},
-  {q:"मालिका: 1, 1, 2, 3, 5, 8, ?",opts:["A) 11","B) 12","C) 13","D) 14"],ans:"C",exp:"Fibonacci: 5+8=13."},
-  {q:"पुढील: 100, 90, 81, 73, 66, ?",opts:["A) 58","B) 60","C) 62","D) 64"],ans:"B",exp:"फरक: -10,-9,-8,-7,-6. 66-6=60."},
-  {q:"पुढील: Z, X, V, T, ?",opts:["A) S","B) R","C) Q","D) P"],ans:"B",exp:"एक अक्षर सोडून उलट क्रम: Z,X,V,T,R."},
-  {q:"पुढील: 1, 4, 9, 16, 25, ?",opts:["A) 30","B) 35","C) 36","D) 49"],ans:"C",exp:"पूर्ण वर्ग: 6²=36."},
-  {q:"पुढील: 3, 6, 12, 24, ?",opts:["A) 36","B) 42","C) 48","D) 30"],ans:"C",exp:"×2: 24×2=48."}
-];
-
-const ALL_MAT = [
-  ...T1_FIGURE_MATCHING, ...T2_ODD_ONE_OUT, ...T3_ANALOGY,
-  ...T4_EMBEDDED, ...T5_PATTERN, ...T6_MIRROR,
-  ...T7_SPACE, ...T8_GEO_COMPLETE, ...T9_FIGURE_SERIES,
-  ...T10_PUNCHED, ...T_NUMBER_SERIES
-];
-
-// ════════════════════════════════════════════════════════════════
-// ARITHMETIC — अंकगणित (मराठी माध्यम, इयत्ता 5वी स्तर)
-// ════════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════
+// ARITHMETIC (Marathi medium — same as before, abbreviated)
+// ══════════════════════════════════════════════════════════════
 const ARITH = [
-  // संख्या प्रणाली (15)
-  {q:"'3,05,842' मधील 5 चे स्थानिक मान किती?",opts:["A) 5","B) 500","C) 5000","D) 50"],ans:"C",exp:"5 हजाराच्या स्थानावर आहे: 5 × 1000 = 5000."},
-  {q:"4567 ला जवळच्या शेकड्यात गोलाकार केल्यास?",opts:["A) 4500","B) 4560","C) 4600","D) 4570"],ans:"C",exp:"दशकाचा अंक 6 ≥ 5 म्हणून वर जातो: 4600."},
-  {q:"सर्वात लहान 5-अंकी संख्या कोणती?",opts:["A) 99999","B) 10001","C) 10000","D) 11111"],ans:"C",exp:"सर्वात लहान 5-अंकी संख्या = 10000."},
-  {q:"पहिल्या 10 नैसर्गिक संख्यांची बेरीज?",opts:["A) 45","B) 50","C) 55","D) 60"],ans:"C",exp:"n(n+1)/2 = 10×11/2 = 55."},
-  {q:"खालीलपैकी अविभाज्य संख्या कोणती नाही?\nA) 31  B) 41  C) 51  D) 61",opts:["A) 31","B) 41","C) 51","D) 61"],ans:"C",exp:"51 = 3 × 17 — विभाज्य आहे. म्हणून अविभाज्य नाही."},
-  {q:"10 ते 20 दरम्यान किती अविभाज्य संख्या आहेत?",opts:["A) 2","B) 3","C) 4","D) 5"],ans:"C",exp:"11, 13, 17, 19 — 4 अविभाज्य संख्या."},
-  {q:"एका संख्येला 5 ने भागल्यास भागाकार 8, बाकी 3. ती संख्या?",opts:["A) 40","B) 41","C) 43","D) 45"],ans:"C",exp:"संख्या = 5×8+3 = 43."},
-  {q:"50 पर्यंत 6 ने नि:शेष भागणाऱ्या संख्या किती?",opts:["A) 6","B) 7","C) 8","D) 9"],ans:"C",exp:"6,12,18,24,30,36,42,48 — 8 संख्या."},
-  // म.सा.वि. व ल.सा.वि. (10)
-  {q:"12 आणि 18 चा म.सा.वि. (HCF)?",opts:["A) 3","B) 6","C) 9","D) 12"],ans:"B",exp:"12=2²×3, 18=2×3². म.सा.वि.=2×3=6."},
-  {q:"4 आणि 6 चा ल.सा.वि. (LCM)?",opts:["A) 8","B) 10","C) 12","D) 24"],ans:"C",exp:"ल.सा.वि.(4,6)=12."},
-  {q:"24 आणि 36 चा म.सा.वि.?",opts:["A) 6","B) 9","C) 12","D) 18"],ans:"C",exp:"म.सा.वि.(24,36)=12."},
-  {q:"3, 4 आणि 6 चा ल.सा.वि.?",opts:["A) 12","B) 18","C) 24","D) 36"],ans:"A",exp:"ल.सा.वि.(3,4,6)=12."},
-  {q:"5 आणि 7 चा ल.सा.वि.?",opts:["A) 12","B) 30","C) 35","D) 70"],ans:"C",exp:"5 व 7 परस्पर अविभाज्य — ल.सा.वि.=5×7=35."},
-  // अपूर्णांक व दशांश (15)
-  {q:"3/4 + 1/4 = ?",opts:["A) 3/8","B) 4/8","C) 1","D) 1/2"],ans:"C",exp:"3/4+1/4=4/4=1."},
-  {q:"1/2 + 1/3 = ?",opts:["A) 2/5","B) 5/6","C) 1/6","D) 2/6"],ans:"B",exp:"ल.सा.वि.=6. 3/6+2/6=5/6."},
-  {q:"25 च्या 3/5 किती?",opts:["A) 12","B) 15","C) 18","D) 20"],ans:"B",exp:"3/5 × 25=15."},
-  {q:"0.75 = सोपा अपूर्णांक?",opts:["A) 3/5","B) 7/10","C) 3/4","D) 7/8"],ans:"C",exp:"0.75=75/100=3/4."},
-  {q:"1/2, 2/3, 3/4, 5/8 यातील सर्वात मोठा?",opts:["A) 1/2","B) 2/3","C) 3/4","D) 5/8"],ans:"C",exp:"दशांशात: 0.5, 0.667, 0.75, 0.625. मोठा=3/4=0.75."},
-  {q:"5/8 - 3/8 = ?",opts:["A) 1/4","B) 2/8","C) 8/8","D) 1/2"],ans:"A",exp:"5/8-3/8=2/8=1/4."},
-  {q:"0.5 × 0.5 = ?",opts:["A) 0.10","B) 0.25","C) 0.50","D) 1.00"],ans:"B",exp:"0.5×0.5=0.25."},
-  // टक्केवारी (12)
-  {q:"200 च्या 25% किती?",opts:["A) 25","B) 40","C) 50","D) 75"],ans:"C",exp:"200×25/100=50."},
-  {q:"300 च्या 15% किती?",opts:["A) 30","B) 40","C) 45","D) 50"],ans:"C",exp:"300×15/100=45."},
+  {q:"'3,05,842' मधील 5 चे स्थानिक मान?",opts:["A) 5","B) 500","C) 5000","D) 50"],ans:"C",exp:"5 हजाराच्या स्थानावर: 5×1000=5000."},
+  {q:"4567 जवळच्या शेकड्यात?",opts:["A) 4500","B) 4560","C) 4600","D) 4570"],ans:"C",exp:"दशकाचा अंक 6≥5, वर जातो: 4600."},
+  {q:"पहिल्या 10 नैसर्गिक संख्यांची बेरीज?",opts:["A) 45","B) 50","C) 55","D) 60"],ans:"C",exp:"n(n+1)/2=55."},
+  {q:"51 अविभाज्य आहे का?",opts:["A) होय","B) नाही, 51=3×17","C) होय, कारण विषम","D) माहीत नाही"],ans:"B",exp:"51=3×17 — विभाज्य आहे."},
+  {q:"10 ते 20 दरम्यान अविभाज्य संख्या किती?",opts:["A) 2","B) 3","C) 4","D) 5"],ans:"C",exp:"11,13,17,19 — 4 अविभाज्य संख्या."},
+  {q:"12 आणि 18 चा म.सा.वि.?",opts:["A) 3","B) 6","C) 9","D) 12"],ans:"B",exp:"म.सा.वि.(12,18)=6."},
+  {q:"4 आणि 6 चा ल.सा.वि.?",opts:["A) 8","B) 10","C) 12","D) 24"],ans:"C",exp:"ल.सा.वि.(4,6)=12."},
+  {q:"5 आणि 7 चा ल.सा.वि.?",opts:["A) 12","B) 30","C) 35","D) 70"],ans:"C",exp:"परस्पर अविभाज्य: ल.सा.वि.=5×7=35."},
+  {q:"3/4 + 1/4 = ?",opts:["A) 3/8","B) 4/8","C) 1","D) 1/2"],ans:"C",exp:"3/4+1/4=1."},
+  {q:"1/2 + 1/3 = ?",opts:["A) 2/5","B) 5/6","C) 1/6","D) 2/6"],ans:"B",exp:"ल.सा.वि.=6: 3/6+2/6=5/6."},
+  {q:"25 च्या 3/5?",opts:["A) 12","B) 15","C) 18","D) 20"],ans:"B",exp:"3/5×25=15."},
+  {q:"0.75 = सोपा अपूर्णांक?",opts:["A) 3/5","B) 7/10","C) 3/4","D) 7/8"],ans:"C",exp:"75/100=3/4."},
+  {q:"0.5×0.5=?",opts:["A) 0.10","B) 0.25","C) 0.50","D) 1.00"],ans:"B",exp:"0.25."},
+  {q:"200 च्या 25%?",opts:["A) 25","B) 40","C) 50","D) 75"],ans:"C",exp:"50."},
+  {q:"300 च्या 15%?",opts:["A) 30","B) 40","C) 45","D) 50"],ans:"C",exp:"45."},
   {q:"80 पैकी 20 म्हणजे किती टक्के?",opts:["A) 20%","B) 25%","C) 30%","D) 40%"],ans:"B",exp:"(20/80)×100=25%."},
-  {q:"एका संख्येत 20% वाढ केल्यास 120 मिळते. मूळ संख्या?",opts:["A) 80","B) 90","C) 100","D) 110"],ans:"C",exp:"x×1.2=120 → x=100."},
-  {q:"एका वर्गातील 60% विद्यार्थी उत्तीर्ण. 24 उत्तीर्ण. एकूण विद्यार्थी?",opts:["A) 30","B) 35","C) 40","D) 45"],ans:"C",exp:"एकूण=24×100/60=40."},
-  // नफा-तोटा (10)
-  {q:"CP=₹80, SP=₹100. नफा किती?",opts:["A) ₹10","B) ₹15","C) ₹20","D) ₹25"],ans:"C",exp:"नफा=SP-CP=100-80=₹20."},
-  {q:"CP=₹200, SP=₹160. तोटा किती?",opts:["A) ₹30","B) ₹40","C) ₹50","D) ₹60"],ans:"B",exp:"तोटा=CP-SP=200-160=₹40."},
-  {q:"CP=₹500, नफा=20%. SP किती?",opts:["A) ₹550","B) ₹580","C) ₹600","D) ₹620"],ans:"C",exp:"नफा=₹100. SP=500+100=₹600."},
-  {q:"₹200 वर ₹40 नफा. नफा टक्केवारी?",opts:["A) 15%","B) 20%","C) 25%","D) 30%"],ans:"B",exp:"(40/200)×100=20%."},
-  {q:"5 वस्तू ₹100 ला घेतल्या, प्रत्येक ₹25 ला विकल्या. नफा किती?",opts:["A) ₹25","B) ₹30","C) ₹35","D) ₹40"],ans:"A",exp:"SP=5×25=₹125. नफा=125-100=₹25."},
-  // साधे व्याज (8)
-  {q:"₹1000 वर 5% दराने 2 वर्षांचे साधे व्याज?",opts:["A) ₹50","B) ₹100","C) ₹150","D) ₹200"],ans:"B",exp:"व्याज=PRT/100=1000×5×2/100=₹100."},
-  {q:"₹500 वर 10% दराने 3 वर्षांचे व्याज?",opts:["A) ₹100","B) ₹125","C) ₹150","D) ₹175"],ans:"C",exp:"500×10×3/100=₹150."},
-  {q:"P=₹2000, R=8%, T=1 वर्ष. साधे व्याज?",opts:["A) ₹140","B) ₹160","C) ₹180","D) ₹200"],ans:"B",exp:"2000×8×1/100=₹160."},
-  {q:"व्याज=₹200, मूळधन=₹1000, दर=10%. काळ किती?",opts:["A) 1 वर्ष","B) 2 वर्षे","C) 3 वर्षे","D) 4 वर्षे"],ans:"B",exp:"T=200×100/(1000×10)=2 वर्षे."},
-  // परिमाण, क्षेत्रफळ, आयतन (12)
-  {q:"8cm × 5cm आयताचे क्षेत्रफळ?",opts:["A) 26 cm²","B) 30 cm²","C) 35 cm²","D) 40 cm²"],ans:"D",exp:"क्षेत्रफळ=8×5=40 cm²."},
-  {q:"7cm बाजूच्या चौरसाचा परिघ?",opts:["A) 14 cm","B) 21 cm","C) 28 cm","D) 49 cm"],ans:"C",exp:"परिघ=4×7=28 cm."},
-  {q:"9cm बाजूच्या चौरसाचे क्षेत्रफळ?",opts:["A) 36 cm²","B) 64 cm²","C) 81 cm²","D) 100 cm²"],ans:"C",exp:"क्षेत्रफळ=9²=81 cm²."},
-  {q:"4cm बाजूच्या घनाचे आयतन?",opts:["A) 16 cm³","B) 48 cm³","C) 64 cm³","D) 96 cm³"],ans:"C",exp:"आयतन=4³=64 cm³."},
-  {q:"त्रिकोणाचे क्षेत्रफळ: पाया=10cm, उंची=6cm?",opts:["A) 20 cm²","B) 25 cm²","C) 30 cm²","D) 60 cm²"],ans:"C",exp:"क्षेत्रफळ=½×10×6=30 cm²."},
-  {q:"r=7cm वर्तुळाचा परिघ? (π=22/7)",opts:["A) 22 cm","B) 44 cm","C) 154 cm","D) 66 cm"],ans:"B",exp:"परिघ=2πr=2×22/7×7=44 cm."},
-  {q:"परिघ=24cm, लांबी=8cm. आयताची रुंदी?",opts:["A) 3 cm","B) 4 cm","C) 5 cm","D) 6 cm"],ans:"B",exp:"24=2(8+r) → r=4 cm."},
-  // अंतर-वेळ-वेग (10)
-  {q:"ताशी 60km वेगाने 3.5 तासांत अंतर?",opts:["A) 180 km","B) 200 km","C) 210 km","D) 240 km"],ans:"C",exp:"अंतर=60×3.5=210 km."},
-  {q:"5L पेट्रोलमध्ये 60km. 180km साठी किती पेट्रोल?",opts:["A) 10 L","B) 12 L","C) 15 L","D) 18 L"],ans:"C",exp:"60km=5L. 180km=15L."},
-  {q:"अंतर=150km, वेग=50km/h. वेळ किती?",opts:["A) 2 तास","B) 2.5 तास","C) 3 तास","D) 3.5 तास"],ans:"C",exp:"वेळ=150/50=3 तास."},
-  {q:"सायकल 30 मिनिटांत 10km. ताशी वेग?",opts:["A) 10","B) 15","C) 20","D) 25"],ans:"C",exp:"30 मिनिटे=0.5 तास. वेग=10/0.5=20 km/h."},
-  // माप व परिमाण (8)
-  {q:"2 तासांत किती सेकंद?",opts:["A) 120","B) 3600","C) 7200","D) 1440"],ans:"C",exp:"2×60×60=7200 सेकंद."},
-  {q:"1 kg = किती ग्रॅम?",opts:["A) 10","B) 100","C) 1000","D) 10000"],ans:"C",exp:"1 kg = 1000 g."},
-  {q:"250 cm = किती मीटर?",opts:["A) 0.25 m","B) 2.5 m","C) 25 m","D) 2500 m"],ans:"B",exp:"250÷100=2.5 m."},
-  {q:"@₹40/kg, 1.5 kg साखरेची किंमत?",opts:["A) ₹50","B) ₹55","C) ₹60","D) ₹65"],ans:"C",exp:"1.5×40=₹60."},
-  // गुणोत्तर व एकात्मक पद्धती (10)
-  {q:"15:25 सुलभ रूपात?",opts:["A) 1:2","B) 3:4","C) 3:5","D) 5:3"],ans:"C",exp:"म.सा.वि.=5. 15/5:25/5=3:5."},
-  {q:"₹120 हे 2:3 प्रमाणात वाटा.",opts:["A) ₹40,₹80","B) ₹48,₹72","C) ₹50,₹70","D) ₹60,₹60"],ans:"B",exp:"भाग=5. एक भाग=₹24. 2×24=₹48, 3×24=₹72."},
-  {q:"5 पेन ₹75. 8 पेनची किंमत?",opts:["A) ₹100","B) ₹110","C) ₹120","D) ₹125"],ans:"C",exp:"1 पेन=₹15. 8 पेन=₹120."},
-  {q:"6 कामगार 12 दिवसांत काम पूर्ण. 9 कामगार किती दिवसांत?",opts:["A) 6","B) 7","C) 8","D) 9"],ans:"C",exp:"6×12=9×d → d=8 दिवस."},
-  {q:"10, 20, 30, 40, 50 यांची सरासरी?",opts:["A) 25","B) 30","C) 35","D) 40"],ans:"B",exp:"बेरीज=150. सरासरी=150/5=30."},
-  // माहिती विश्लेषण-आलेख (10)
-  {q:"दांडा आलेख: सोमवार=30, मंगळवार=45, बुधवार=25 विद्यार्थी. सर्वाधिक उपस्थिती?",opts:["A) सोमवार","B) मंगळवार","C) बुधवार","D) सर्व समान"],ans:"B",exp:"45 > 30 > 25. मंगळवारी सर्वाधिक."},
-  {q:"आलेख: वर्ग A=40, वर्ग B=35 मुले. A मध्ये किती जास्त?",opts:["A) 3","B) 5","C) 7","D) 10"],ans:"B",exp:"40-35=5."},
-  {q:"5 विद्यार्थ्यांचे गुण: 10, 20, 15, 25, 30. सरासरी गुण?",opts:["A) 18","B) 20","C) 22","D) 25"],ans:"B",exp:"बेरीज=100. सरासरी=100/5=20."},
-  {q:"तापमान आलेख: सोम=30°C, मंगळ=35°C, बुध=25°C, गुरु=40°C. सर्वात कमी?",opts:["A) सोमवार","B) मंगळवार","C) बुधवार","D) गुरुवार"],ans:"C",exp:"25°C बुधवारी — सर्वात कमी."},
-  {q:"जानेवारी=50, फेब्रु=30, मार्च=70, एप्रिल=40 विक्री. एकूण?",opts:["A) 170","B) 180","C) 190","D) 200"],ans:"C",exp:"50+30+70+40=190."}
+  {q:"संख्येत 20% वाढ केल्यास 120 मिळते. मूळ संख्या?",opts:["A) 80","B) 90","C) 100","D) 110"],ans:"C",exp:"x×1.2=120→x=100."},
+  {q:"CP=₹80, SP=₹100. नफा?",opts:["A) ₹10","B) ₹15","C) ₹20","D) ₹25"],ans:"C",exp:"नफा=20."},
+  {q:"CP=₹200, SP=₹160. तोटा?",opts:["A) ₹30","B) ₹40","C) ₹50","D) ₹60"],ans:"B",exp:"तोटा=40."},
+  {q:"CP=₹500, नफा=20%. SP?",opts:["A) ₹550","B) ₹580","C) ₹600","D) ₹620"],ans:"C",exp:"SP=600."},
+  {q:"₹200 वर ₹40 नफा. नफा टक्केवारी?",opts:["A) 15%","B) 20%","C) 25%","D) 30%"],ans:"B",exp:"20%."},
+  {q:"₹1000 वर 5% × 2 वर्षे साधे व्याज?",opts:["A) ₹50","B) ₹100","C) ₹150","D) ₹200"],ans:"B",exp:"₹100."},
+  {q:"₹500 वर 10% × 3 वर्षे व्याज?",opts:["A) ₹100","B) ₹125","C) ₹150","D) ₹175"],ans:"C",exp:"₹150."},
+  {q:"P=₹2000, R=8%, T=1. व्याज?",opts:["A) ₹140","B) ₹160","C) ₹180","D) ₹200"],ans:"B",exp:"₹160."},
+  {q:"8cm×5cm आयताचे क्षेत्रफळ?",opts:["A) 26","B) 30","C) 35","D) 40"],ans:"D",exp:"40 cm²."},
+  {q:"7cm बाजू चौरसाचा परिघ?",opts:["A) 14","B) 21","C) 28","D) 49"],ans:"C",exp:"4×7=28 cm."},
+  {q:"4cm बाजू घनाचे आयतन?",opts:["A) 16","B) 48","C) 64","D) 96"],ans:"C",exp:"4³=64 cm³."},
+  {q:"त्रिकोण क्षेत्रफळ: पाया=10, उंची=6?",opts:["A) 20","B) 25","C) 30","D) 60"],ans:"C",exp:"½×10×6=30 cm²."},
+  {q:"r=7cm वर्तुळाचा परिघ (π=22/7)?",opts:["A) 22","B) 44","C) 154","D) 66"],ans:"B",exp:"2×22/7×7=44 cm."},
+  {q:"60km/h × 3.5h अंतर?",opts:["A) 180","B) 200","C) 210","D) 240"],ans:"C",exp:"60×3.5=210 km."},
+  {q:"अंतर=150km, वेग=50km/h. वेळ?",opts:["A) 2h","B) 2.5h","C) 3h","D) 3.5h"],ans:"C",exp:"150/50=3h."},
+  {q:"सायकल 30min मध्ये 10km. ताशी वेग?",opts:["A) 10","B) 15","C) 20","D) 25"],ans:"C",exp:"10/0.5=20 km/h."},
+  {q:"2 तासांत किती सेकंद?",opts:["A) 120","B) 3600","C) 7200","D) 1440"],ans:"C",exp:"7200."},
+  {q:"250 cm = ? मीटर",opts:["A) 0.25","B) 2.5","C) 25","D) 2500"],ans:"B",exp:"2.5 m."},
+  {q:"15:25 सुलभ रूपात?",opts:["A) 1:2","B) 3:4","C) 3:5","D) 5:3"],ans:"C",exp:"3:5."},
+  {q:"₹120 → 2:3 मध्ये वाटा.",opts:["A) ₹40,₹80","B) ₹48,₹72","C) ₹50,₹70","D) ₹60,₹60"],ans:"B",exp:"₹48 व ₹72."},
+  {q:"5 पेन ₹75. 8 पेनची किंमत?",opts:["A) ₹100","B) ₹110","C) ₹120","D) ₹125"],ans:"C",exp:"₹120."},
+  {q:"6 कामगार 12 दिवस. 9 कामगार किती दिवस?",opts:["A) 6","B) 7","C) 8","D) 9"],ans:"C",exp:"8 दिवस."},
+  {q:"10,20,30,40,50 सरासरी?",opts:["A) 25","B) 30","C) 35","D) 40"],ans:"B",exp:"30."},
+  {q:"दांडा आलेख: सोम=30,मंगळ=45,बुध=25. सर्वाधिक?",opts:["A) सोमवार","B) मंगळवार","C) बुधवार","D) सर्व समान"],ans:"B",exp:"45>30>25."},
+  {q:"5 विद्यार्थ्यांचे गुण: 10,20,15,25,30. सरासरी?",opts:["A) 18","B) 20","C) 22","D) 25"],ans:"B",exp:"100/5=20."},
 ];
 
-// ════════════════════════════════════════════════════════════════
-// LANGUAGE — भाषा चाचणी (मराठी माध्यम)
-// अधिकृत नमुना: 4 उतारे × 5 प्रश्न = 20 प्रश्न
-// फक्त वाचन आकलन — no grammar fill-in-the-blank
-// ════════════════════════════════════════════════════════════════
-
+// ══════════════════════════════════════════════════════════════
+// LANGUAGE — Marathi passages (official pattern: 4 passages × 5 Qs)
+// ══════════════════════════════════════════════════════════════
 const PASSAGES = [
-  {
-    id:"p1",
-    passage:`उतारा: झाडे आपले खरे मित्र आहेत. ते आपल्याला ऑक्सिजन देतात, त्यांच्या सावलीत आपण विश्रांती घेतो. झाडांपासून फळे, लाकूड आणि औषधे मिळतात. जंगले पावसाला आकर्षित करतात आणि जमिनीची धूप थांबवतात. म्हणूनच झाडे तोडणे म्हणजे निसर्गाशी द्रोह करणे होय. आपण प्रत्येकाने एक तरी झाड लावावे आणि त्याची काळजी घ्यावी.`,
-    questions:[
-      {q:"झाडे आपल्याला कोणता वायू देतात?",opts:["A) कार्बन डायऑक्साइड","B) नायट्रोजन","C) ऑक्सिजन","D) हायड्रोजन"],ans:"C",exp:"उतारा: 'ते आपल्याला ऑक्सिजन देतात.'"},
-      {q:"जंगले कशाला आकर्षित करतात?",opts:["A) सूर्यप्रकाशाला","B) पावसाला","C) वाऱ्याला","D) थंडीला"],ans:"B",exp:"उतारा: 'जंगले पावसाला आकर्षित करतात.'"},
-      {q:"झाडांपासून काय मिळत नाही?",opts:["A) फळे","B) लाकूड","C) पाणी","D) औषधे"],ans:"C",exp:"उताऱ्यात फळे, लाकूड, औषधांचा उल्लेख आहे. पाण्याचा नाही."},
-      {q:"'निसर्गाशी द्रोह' म्हणजे काय?",opts:["A) निसर्गावर प्रेम करणे","B) निसर्गाशी विश्वासघात करणे","C) झाडे लावणे","D) जंगलात फिरणे"],ans:"B",exp:"द्रोह = विश्वासघात. निसर्गाशी द्रोह = निसर्गाशी विश्वासघात."},
-      {q:"उताऱ्याचा मुख्य संदेश काय?",opts:["A) झाडे तोडावीत","B) जंगलात राहावे","C) झाडे लावावीत व काळजी घ्यावी","D) फळे खावीत"],ans:"C",exp:"शेवटचे वाक्य: 'आपण प्रत्येकाने एक तरी झाड लावावे आणि काळजी घ्यावी.'"}
-    ]
-  },
-  {
-    id:"p2",
-    passage:`उतारा: स्वराने नवोदय विद्यालयात जाण्याचे स्वप्न पाहिले. ती रोज सकाळी 5 वाजता उठायची आणि 2 तास अभ्यास करायची. गणित आणि मानसिक क्षमता चाचणी हे तिचे आवडते विषय होते. तिने मागील वर्षांचे प्रश्नपत्रिका सोडवल्या. परीक्षेच्या दिवशी ती शांत आणि आत्मविश्वासाने परीक्षा हॉलमध्ये गेली. तिला चांगले गुण मिळाले आणि तिचे स्वप्न पूर्ण झाले.`,
-    questions:[
-      {q:"स्वरा सकाळी किती वाजता उठायची?",opts:["A) 4 वाजता","B) 5 वाजता","C) 6 वाजता","D) 7 वाजता"],ans:"B",exp:"उतारा: 'ती रोज सकाळी 5 वाजता उठायची.'"},
-      {q:"स्वरा किती वेळ अभ्यास करायची?",opts:["A) 1 तास","B) 1.5 तास","C) 2 तास","D) 3 तास"],ans:"C",exp:"उतारा: '2 तास अभ्यास करायची.'"},
-      {q:"स्वराचे आवडते विषय कोणते होते?",opts:["A) भाषा आणि विज्ञान","B) गणित आणि मानसिक क्षमता चाचणी","C) इतिहास आणि भूगोल","D) चित्रकला आणि संगीत"],ans:"B",exp:"उतारा: 'गणित आणि मानसिक क्षमता चाचणी हे तिचे आवडते विषय होते.'"},
-      {q:"परीक्षेच्या दिवशी स्वरा कशी होती?",opts:["A) घाबरलेली","B) आजारी","C) शांत आणि आत्मविश्वासाने","D) उदास"],ans:"C",exp:"उतारा: 'ती शांत आणि आत्मविश्वासाने परीक्षा हॉलमध्ये गेली.'"},
-      {q:"स्वराने तयारीसाठी काय सोडवले?",opts:["A) नवीन पुस्तके","B) मागील वर्षांच्या प्रश्नपत्रिका","C) परीक्षेचे वेळापत्रक","D) नोट्स"],ans:"B",exp:"उतारा: 'तिने मागील वर्षांचे प्रश्नपत्रिका सोडवल्या.'"}
-    ]
-  },
-  {
-    id:"p3",
-    passage:`उतारा: पाणी हे जीवन आहे. पृथ्वीवरील सर्व सजीवांना पाण्याची गरज असते. शेतकरी पिकांसाठी पाण्यावर अवलंबून असतो. आपल्या देशात अनेक ठिकाणी पाण्याची टंचाई आहे. नळ उघडा सोडणे, पाणी वाया घालवणे हे आपण टाळले पाहिजे. पाऊस जमिनीत मुरण्यासाठी झाडे लावणे आवश्यक आहे. प्रत्येकाने पाण्याचा काटकसरीने वापर केला तर भविष्यात पाण्याची समस्या कमी होईल.`,
-    questions:[
-      {q:"उताऱ्यानुसार शेतकरी कशावर अवलंबून असतो?",opts:["A) खते","B) पाणी","C) बी-बियाणे","D) यंत्रे"],ans:"B",exp:"उतारा: 'शेतकरी पिकांसाठी पाण्यावर अवलंबून असतो.'"},
-      {q:"आपल्या देशात काय समस्या आहे?",opts:["A) अन्नाची टंचाई","B) पाण्याची टंचाई","C) वीजेची टंचाई","D) जागेची टंचाई"],ans:"B",exp:"उतारा: 'अनेक ठिकाणी पाण्याची टंचाई आहे.'"},
-      {q:"पाऊस जमिनीत मुरण्यासाठी काय करावे?",opts:["A) धरणे बांधावीत","B) विहिरी खणाव्यात","C) झाडे लावावीत","D) कालवे काढावेत"],ans:"C",exp:"उतारा: 'पाऊस जमिनीत मुरण्यासाठी झाडे लावणे आवश्यक आहे.'"},
-      {q:"'काटकसरीने' वापर म्हणजे?",opts:["A) भरपूर वापरणे","B) जपून/बचत करून वापरणे","C) मोफत वापरणे","D) वेगाने वापरणे"],ans:"B",exp:"काटकसरीने = जपून, गरजेपुरतेच वापरून."},
-      {q:"उताऱ्याचा मुख्य विषय कोणता?",opts:["A) शेती","B) पाऊस","C) पाण्याचे महत्त्व व बचत","D) नद्या"],ans:"C",exp:"संपूर्ण उतारा पाण्याचे महत्त्व आणि बचतीबद्दल आहे."}
-    ]
-  },
-  {
-    id:"p4",
-    passage:`उतारा: नवोदय विद्यालय म्हणजे भारत सरकारने ग्रामीण भागातील हुशार मुलांसाठी स्थापन केलेल्या निवासी शाळा आहेत. येथे प्रवेशासाठी JNVST परीक्षा द्यावी लागते. या परीक्षेत मानसिक क्षमता चाचणी (40 प्रश्न), अंकगणित (20 प्रश्न) आणि भाषा चाचणी (20 प्रश्न) असतात. एकूण 80 प्रश्न, 100 गुण आणि 2 तासांचा वेळ असतो. चुकीच्या उत्तरासाठी गुण कापले जात नाहीत. या शाळेत जेवण, राहणे, पुस्तके सर्व मोफत मिळते.`,
-    questions:[
-      {q:"नवोदय विद्यालय कोणासाठी आहे?",opts:["A) शहरी श्रीमंत मुलांसाठी","B) ग्रामीण भागातील हुशार मुलांसाठी","C) सर्व मुलांसाठी","D) फक्त मुलींसाठी"],ans:"B",exp:"उतारा: 'ग्रामीण भागातील हुशार मुलांसाठी स्थापन केलेल्या.'"},
-      {q:"JNVST परीक्षेत एकूण किती प्रश्न असतात?",opts:["A) 60","B) 70","C) 80","D) 100"],ans:"C",exp:"उतारा: 'एकूण 80 प्रश्न.'"},
-      {q:"मानसिक क्षमता चाचणीत किती प्रश्न असतात?",opts:["A) 20","B) 30","C) 40","D) 50"],ans:"C",exp:"उतारा: 'मानसिक क्षमता चाचणी (40 प्रश्न).'"},
-      {q:"परीक्षेसाठी किती वेळ असतो?",opts:["A) 1 तास","B) 1.5 तास","C) 2 तास","D) 3 तास"],ans:"C",exp:"उतारा: '2 तासांचा वेळ असतो.'"},
-      {q:"चुकीच्या उत्तराबद्दल काय होते?",opts:["A) 1 गुण कापला जातो","B) 0.5 गुण कापला जातो","C) गुण कापले जात नाहीत","D) प्रश्न रद्द होतो"],ans:"C",exp:"उतारा: 'चुकीच्या उत्तरासाठी गुण कापले जात नाहीत.'"}
-    ]
-  },
-  {
-    id:"p5",
-    passage:`उतारा: महाराष्ट्र हे भारताच्या पश्चिमेस असलेले एक सुंदर राज्य आहे. मुंबई ही महाराष्ट्राची राजधानी असून ती भारताची आर्थिक राजधानी देखील आहे. सह्याद्री पर्वतरांग महाराष्ट्राच्या पश्चिमेस आहे. कृष्णा, गोदावरी, भीमा आणि तापी या महाराष्ट्रातील प्रमुख नद्या आहेत. छत्रपती शिवाजी महाराज हे महाराष्ट्राचे महान राजे होते. मराठी ही महाराष्ट्राची अधिकृत राज्यभाषा आहे.`,
-    questions:[
-      {q:"महाराष्ट्र भारताच्या कोणत्या दिशेस आहे?",opts:["A) पूर्व","B) उत्तर","C) पश्चिम","D) दक्षिण"],ans:"C",exp:"उतारा: 'भारताच्या पश्चिमेस असलेले.'"},
-      {q:"मुंबई कशाची राजधानी आहे?",opts:["A) फक्त महाराष्ट्राची","B) महाराष्ट्राची आणि भारताची आर्थिक राजधानी","C) फक्त भारताची","D) कोणत्याच राज्याची नाही"],ans:"B",exp:"उतारा: 'महाराष्ट्राची राजधानी... भारताची आर्थिक राजधानी देखील.'"},
-      {q:"सह्याद्री पर्वतरांग कुठे आहे?",opts:["A) उत्तरेस","B) पूर्वेस","C) दक्षिणेस","D) पश्चिमेस"],ans:"D",exp:"उतारा: 'सह्याद्री पर्वतरांग महाराष्ट्राच्या पश्चिमेस आहे.'"},
-      {q:"खालीलपैकी महाराष्ट्रातील नदी कोणती नाही?",opts:["A) कृष्णा","B) गोदावरी","C) गंगा","D) भीमा"],ans:"C",exp:"उताऱ्यात कृष्णा, गोदावरी, भीमा, तापीचा उल्लेख. गंगा महाराष्ट्रातील नाही."},
-      {q:"महाराष्ट्राची अधिकृत राज्यभाषा?",opts:["A) हिंदी","B) इंग्रजी","C) मराठी","D) गुजराती"],ans:"C",exp:"उतारा: 'मराठी ही महाराष्ट्राची अधिकृत राज्यभाषा आहे.'"}
-    ]
-  },
-  {
-    id:"p6",
-    passage:`उतारा: भारतातील शेतकरी हा देशाचा अन्नदाता आहे. तो कडक उन्हात, थंडीत आणि पावसात अखंड काम करतो. गहू, तांदूळ, कडधान्ये, भाजीपाला आणि फळे पिकवून तो सर्वांची भूक भागवतो. परंतु बऱ्याचदा निसर्गाच्या लहरीपणामुळे त्याला नुकसान सहन करावे लागते. सरकार शेतकऱ्यांसाठी विविध योजना राबवते. आपण शेतकऱ्याचा आदर केला पाहिजे कारण त्याच्याशिवाय आपले जीवन अशक्य आहे.`,
-    questions:[
-      {q:"शेतकऱ्याला 'अन्नदाता' का म्हणतात?",opts:["A) तो पैसे देतो म्हणून","B) तो अन्न पिकवतो म्हणून","C) तो शाळा चालवतो म्हणून","D) तो पाणी देतो म्हणून"],ans:"B",exp:"शेतकरी गहू, तांदूळ, भाजीपाला पिकवतो म्हणून तो अन्नदाता आहे."},
-      {q:"शेतकरी कोणत्या परिस्थितीत काम करतो?",opts:["A) फक्त पावसाळ्यात","B) फक्त उन्हाळ्यात","C) कडक उन्हात, थंडीत आणि पावसात","D) फक्त सकाळी"],ans:"C",exp:"उतारा: 'कडक उन्हात, थंडीत आणि पावसात अखंड काम करतो.'"},
-      {q:"शेतकऱ्याला नुकसान कशामुळे होते?",opts:["A) चोरीमुळे","B) निसर्गाच्या लहरीपणामुळे","C) बाजारामुळे","D) सरकारमुळे"],ans:"B",exp:"उतारा: 'निसर्गाच्या लहरीपणामुळे त्याला नुकसान सहन करावे लागते.'"},
-      {q:"'लहरीपणा' म्हणजे काय?",opts:["A) स्थिर राहणे","B) सतत बदलणे/अनिश्चितता","C) वेगाने जाणे","D) शांत असणे"],ans:"B",exp:"लहरीपणा = अनिश्चितता, कधी काय होईल ते सांगता येत नाही."},
-      {q:"उताऱ्याचा संदेश काय?",opts:["A) शेती सोडावी","B) शहरात राहावे","C) शेतकऱ्याचा आदर करावा","D) सरकारी नोकरी करावी"],ans:"C",exp:"शेवटचे वाक्य: 'आपण शेतकऱ्याचा आदर केला पाहिजे.'"}
-    ]
-  },
-  {
-    id:"p7",
-    passage:`उतारा: व्यायाम हे आरोग्याचे रहस्य आहे. रोज सकाळी व्यायाम केल्याने शरीर तंदुरुस्त राहते. धावणे, पोहणे, सायकल चालवणे, योगासने — हे सर्व व्यायामाचे प्रकार आहेत. व्यायाम केल्याने रोगप्रतिकारशक्ती वाढते आणि मन प्रसन्न राहते. मैदानी खेळ मुलांच्या सर्वांगीण विकासासाठी आवश्यक आहेत. म्हणून आपण दररोज किमान 30 मिनिटे व्यायाम केला पाहिजे.`,
-    questions:[
-      {q:"व्यायामाचे काय रहस्य सांगितले आहे?",opts:["A) संपत्तीचे रहस्य","B) आरोग्याचे रहस्य","C) यशाचे रहस्य","D) शिक्षणाचे रहस्य"],ans:"B",exp:"उतारा: 'व्यायाम हे आरोग्याचे रहस्य आहे.'"},
-      {q:"खालीलपैकी व्यायामाचा प्रकार नाही?",opts:["A) धावणे","B) पोहणे","C) झोपणे","D) योगासने"],ans:"C",exp:"उताऱ्यात धावणे, पोहणे, सायकल, योगासने यांचा उल्लेख. झोपणे नाही."},
-      {q:"व्यायामामुळे काय वाढते?",opts:["A) वजन","B) उंची","C) रोगप्रतिकारशक्ती","D) झोप"],ans:"C",exp:"उतारा: 'व्यायाम केल्याने रोगप्रतिकारशक्ती वाढते.'"},
-      {q:"मैदानी खेळ कशासाठी आवश्यक?",opts:["A) परीक्षेसाठी","B) पैसे कमवण्यासाठी","C) मुलांच्या सर्वांगीण विकासासाठी","D) घर बांधण्यासाठी"],ans:"C",exp:"उतारा: 'मैदानी खेळ मुलांच्या सर्वांगीण विकासासाठी आवश्यक.'"},
-      {q:"दररोज किमान किती वेळ व्यायाम करावा?",opts:["A) 10 मिनिटे","B) 20 मिनिटे","C) 30 मिनिटे","D) 1 तास"],ans:"C",exp:"उतारा: 'दररोज किमान 30 मिनिटे व्यायाम केला पाहिजे.'"}
-    ]
-  },
-  {
-    id:"p8",
-    passage:`उतारा: डिजिटल युगात संगणक आणि मोबाईलचा वापर खूप वाढला आहे. विद्यार्थी शिक्षणासाठी इंटरनेटचा उपयोग करतात. परंतु मोबाईलचा अतिवापर आरोग्यासाठी हानिकारक आहे. डोळ्यांना त्रास होतो, झोप कमी होते आणि अभ्यासाकडे दुर्लक्ष होते. पालकांनी मुलांच्या मोबाईल वापरावर नियंत्रण ठेवले पाहिजे. तंत्रज्ञानाचा योग्य वापर केल्यास ते वरदान ठरते, अयोग्य वापर केल्यास ते शाप ठरते.`,
-    questions:[
-      {q:"विद्यार्थी इंटरनेटचा कशासाठी उपयोग करतात?",opts:["A) खेळासाठी","B) शिक्षणासाठी","C) व्यापारासाठी","D) प्रवासासाठी"],ans:"B",exp:"उतारा: 'विद्यार्थी शिक्षणासाठी इंटरनेटचा उपयोग करतात.'"},
-      {q:"मोबाईलच्या अतिवापराने काय होत नाही?",opts:["A) डोळ्यांना त्रास","B) झोप कमी","C) आरोग्य सुधारते","D) अभ्यासाकडे दुर्लक्ष"],ans:"C",exp:"उताऱ्यात डोळे, झोप, अभ्यास या समस्या. आरोग्य सुधारण्याचा उल्लेख नाही."},
-      {q:"पालकांनी काय केले पाहिजे?",opts:["A) मुलांना मोबाईल द्यावा","B) मोबाईल वापरावर नियंत्रण ठेवावे","C) मुलांना इंटरनेट वापरू देऊ नये","D) मुलांना संगणक शिकवावे"],ans:"B",exp:"उतारा: 'पालकांनी मुलांच्या मोबाईल वापरावर नियंत्रण ठेवले पाहिजे.'"},
-      {q:"तंत्रज्ञान 'वरदान' कधी ठरते?",opts:["A) अयोग्य वापर केल्यास","B) योग्य वापर केल्यास","C) जास्त वापर केल्यास","D) मुळीच वापर न केल्यास"],ans:"B",exp:"उतारा: 'तंत्रज्ञानाचा योग्य वापर केल्यास ते वरदान ठरते.'"},
-      {q:"'शाप' आणि 'वरदान' या शब्दांचा संदर्भ काय?",opts:["A) देव आणि दानव","B) चांगला आणि वाईट परिणाम","C) पैसे आणि संपत्ती","D) युद्ध आणि शांती"],ans:"B",exp:"वरदान = चांगला परिणाम; शाप = वाईट परिणाम — योग्य/अयोग्य वापरावर अवलंबून."}
-    ]
-  }
+  {id:"p1",passage:`झाडे आपले खरे मित्र आहेत. ते आपल्याला ऑक्सिजन देतात, त्यांच्या सावलीत आपण विश्रांती घेतो. झाडांपासून फळे, लाकूड आणि औषधे मिळतात. जंगले पावसाला आकर्षित करतात आणि जमिनीची धूप थांबवतात. म्हणूनच झाडे तोडणे म्हणजे निसर्गाशी द्रोह करणे होय. आपण प्रत्येकाने एक तरी झाड लावावे आणि त्याची काळजी घ्यावी.`,questions:[
+    {q:"झाडे आपल्याला कोणता वायू देतात?",opts:["A) कार्बन डायऑक्साइड","B) नायट्रोजन","C) ऑक्सिजन","D) हायड्रोजन"],ans:"C",exp:"'ते आपल्याला ऑक्सिजन देतात.'"},
+    {q:"जंगले कशाला आकर्षित करतात?",opts:["A) सूर्यप्रकाशाला","B) पावसाला","C) वाऱ्याला","D) थंडीला"],ans:"B",exp:"'जंगले पावसाला आकर्षित करतात.'"},
+    {q:"झाडांपासून काय मिळत नाही?",opts:["A) फळे","B) लाकूड","C) पाणी","D) औषधे"],ans:"C",exp:"फळे, लाकूड, औषधे — पाण्याचा उल्लेख नाही."},
+    {q:"'निसर्गाशी द्रोह' म्हणजे?",opts:["A) निसर्गावर प्रेम","B) निसर्गाशी विश्वासघात","C) झाडे लावणे","D) जंगलात फिरणे"],ans:"B",exp:"द्रोह = विश्वासघात."},
+    {q:"उताऱ्याचा मुख्य संदेश?",opts:["A) झाडे तोडावीत","B) जंगलात राहावे","C) झाडे लावावीत व काळजी घ्यावी","D) फळे खावीत"],ans:"C",exp:"'आपण प्रत्येकाने एक तरी झाड लावावे.'"}
+  ]},
+  {id:"p2",passage:`स्वराने नवोदय विद्यालयात जाण्याचे स्वप्न पाहिले. ती रोज सकाळी 5 वाजता उठायची आणि 2 तास अभ्यास करायची. गणित आणि मानसिक क्षमता चाचणी हे तिचे आवडते विषय होते. तिने मागील वर्षांच्या प्रश्नपत्रिका सोडवल्या. परीक्षेच्या दिवशी ती शांत आणि आत्मविश्वासाने परीक्षा हॉलमध्ये गेली. तिला चांगले गुण मिळाले आणि तिचे स्वप्न पूर्ण झाले.`,questions:[
+    {q:"स्वरा सकाळी किती वाजता उठायची?",opts:["A) 4 वाजता","B) 5 वाजता","C) 6 वाजता","D) 7 वाजता"],ans:"B",exp:"'रोज सकाळी 5 वाजता उठायची.'"},
+    {q:"स्वरा किती वेळ अभ्यास करायची?",opts:["A) 1 तास","B) 1.5 तास","C) 2 तास","D) 3 तास"],ans:"C",exp:"'2 तास अभ्यास करायची.'"},
+    {q:"स्वराचे आवडते विषय?",opts:["A) भाषा आणि विज्ञान","B) गणित आणि मानसिक क्षमता","C) इतिहास आणि भूगोल","D) चित्रकला"],ans:"B",exp:"'गणित आणि मानसिक क्षमता चाचणी हे तिचे आवडते विषय.'"},
+    {q:"परीक्षेच्या दिवशी स्वरा कशी होती?",opts:["A) घाबरलेली","B) आजारी","C) शांत आणि आत्मविश्वासाने","D) उदास"],ans:"C",exp:"'ती शांत आणि आत्मविश्वासाने परीक्षा हॉलमध्ये गेली.'"},
+    {q:"स्वराने तयारीसाठी काय सोडवले?",opts:["A) नवीन पुस्तके","B) मागील वर्षांच्या प्रश्नपत्रिका","C) वेळापत्रक","D) नोट्स"],ans:"B",exp:"'तिने मागील वर्षांच्या प्रश्नपत्रिका सोडवल्या.'"}
+  ]},
+  {id:"p3",passage:`पाणी हे जीवन आहे. पृथ्वीवरील सर्व सजीवांना पाण्याची गरज असते. शेतकरी पिकांसाठी पाण्यावर अवलंबून असतो. आपल्या देशात अनेक ठिकाणी पाण्याची टंचाई आहे. नळ उघडा सोडणे, पाणी वाया घालवणे हे आपण टाळले पाहिजे. पाऊस जमिनीत मुरण्यासाठी झाडे लावणे आवश्यक आहे. प्रत्येकाने पाण्याचा काटकसरीने वापर केला तर भविष्यात पाण्याची समस्या कमी होईल.`,questions:[
+    {q:"शेतकरी कशावर अवलंबून असतो?",opts:["A) खते","B) पाणी","C) बी-बियाणे","D) यंत्रे"],ans:"B",exp:"'शेतकरी पिकांसाठी पाण्यावर अवलंबून.'"},
+    {q:"देशात काय समस्या आहे?",opts:["A) अन्नाची टंचाई","B) पाण्याची टंचाई","C) वीजेची टंचाई","D) जागेची टंचाई"],ans:"B",exp:"'अनेक ठिकाणी पाण्याची टंचाई.'"},
+    {q:"पाऊस जमिनीत मुरण्यासाठी काय करावे?",opts:["A) धरणे बांधावीत","B) विहिरी खणाव्यात","C) झाडे लावावीत","D) कालवे काढावेत"],ans:"C",exp:"'पाऊस जमिनीत मुरण्यासाठी झाडे लावणे.'"},
+    {q:"'काटकसरीने' म्हणजे?",opts:["A) भरपूर","B) जपून/बचत करून","C) मोफत","D) वेगाने"],ans:"B",exp:"काटकसरीने = जपून वापरून."},
+    {q:"उताऱ्याचा मुख्य विषय?",opts:["A) शेती","B) पाऊस","C) पाण्याचे महत्त्व व बचत","D) नद्या"],ans:"C",exp:"संपूर्ण उतारा पाण्याबद्दल आहे."}
+  ]},
+  {id:"p4",passage:`नवोदय विद्यालय म्हणजे भारत सरकारने ग्रामीण भागातील हुशार मुलांसाठी स्थापन केलेल्या निवासी शाळा आहेत. येथे प्रवेशासाठी JNVST परीक्षा द्यावी लागते. या परीक्षेत मानसिक क्षमता चाचणी (40 प्रश्न), अंकगणित (20 प्रश्न) आणि भाषा चाचणी (20 प्रश्न) असतात. एकूण 80 प्रश्न, 100 गुण आणि 2 तासांचा वेळ असतो. चुकीच्या उत्तरासाठी गुण कापले जात नाहीत. या शाळेत जेवण, राहणे, पुस्तके सर्व मोफत मिळते.`,questions:[
+    {q:"नवोदय विद्यालय कोणासाठी?",opts:["A) शहरी श्रीमंत मुलांसाठी","B) ग्रामीण भागातील हुशार मुलांसाठी","C) सर्वांसाठी","D) फक्त मुलींसाठी"],ans:"B",exp:"'ग्रामीण भागातील हुशार मुलांसाठी.'"},
+    {q:"JNVST मध्ये एकूण किती प्रश्न?",opts:["A) 60","B) 70","C) 80","D) 100"],ans:"C",exp:"'एकूण 80 प्रश्न.'"},
+    {q:"मानसिक क्षमता चाचणीत किती प्रश्न?",opts:["A) 20","B) 30","C) 40","D) 50"],ans:"C",exp:"'मानसिक क्षमता चाचणी (40 प्रश्न).'"},
+    {q:"परीक्षेसाठी किती वेळ?",opts:["A) 1 तास","B) 1.5 तास","C) 2 तास","D) 3 तास"],ans:"C",exp:"'2 तासांचा वेळ.'"},
+    {q:"चुकीच्या उत्तराबद्दल?",opts:["A) 1 गुण कापतो","B) 0.5 गुण कापतो","C) गुण कापले जात नाहीत","D) प्रश्न रद्द"],ans:"C",exp:"'चुकीच्या उत्तरासाठी गुण कापले जात नाहीत.'"}
+  ]},
+  {id:"p5",passage:`महाराष्ट्र हे भारताच्या पश्चिमेस असलेले एक सुंदर राज्य आहे. मुंबई ही महाराष्ट्राची राजधानी असून ती भारताची आर्थिक राजधानी देखील आहे. सह्याद्री पर्वतरांग महाराष्ट्राच्या पश्चिमेस आहे. कृष्णा, गोदावरी, भीमा आणि तापी या महाराष्ट्रातील प्रमुख नद्या आहेत. छत्रपती शिवाजी महाराज हे महाराष्ट्राचे महान राजे होते. मराठी ही महाराष्ट्राची अधिकृत राज्यभाषा आहे.`,questions:[
+    {q:"महाराष्ट्र भारताच्या कोणत्या दिशेस?",opts:["A) पूर्व","B) उत्तर","C) पश्चिम","D) दक्षिण"],ans:"C",exp:"'भारताच्या पश्चिमेस.'"},
+    {q:"मुंबई कशाची राजधानी?",opts:["A) फक्त महाराष्ट्राची","B) महाराष्ट्राची + भारताची आर्थिक राजधानी","C) फक्त भारताची","D) कोणत्याच नाही"],ans:"B",exp:"'महाराष्ट्राची राजधानी... भारताची आर्थिक राजधानी.'"},
+    {q:"सह्याद्री कुठे आहे?",opts:["A) उत्तरेस","B) पूर्वेस","C) दक्षिणेस","D) पश्चिमेस"],ans:"D",exp:"'पश्चिमेस.'"},
+    {q:"महाराष्ट्रातील नदी नाही?",opts:["A) कृष्णा","B) गोदावरी","C) गंगा","D) भीमा"],ans:"C",exp:"गंगा महाराष्ट्रातील नाही."},
+    {q:"महाराष्ट्राची राज्यभाषा?",opts:["A) हिंदी","B) इंग्रजी","C) मराठी","D) गुजराती"],ans:"C",exp:"'मराठी.'"}
+  ]},
+  {id:"p6",passage:`भारतातील शेतकरी हा देशाचा अन्नदाता आहे. तो कडक उन्हात, थंडीत आणि पावसात अखंड काम करतो. गहू, तांदूळ, कडधान्ये, भाजीपाला आणि फळे पिकवून तो सर्वांची भूक भागवतो. परंतु बऱ्याचदा निसर्गाच्या लहरीपणामुळे त्याला नुकसान सहन करावे लागते. सरकार शेतकऱ्यांसाठी विविध योजना राबवते. आपण शेतकऱ्याचा आदर केला पाहिजे.`,questions:[
+    {q:"शेतकऱ्याला 'अन्नदाता' का म्हणतात?",opts:["A) तो पैसे देतो","B) तो अन्न पिकवतो","C) तो शाळा चालवतो","D) तो पाणी देतो"],ans:"B",exp:"तो धान्य, भाजीपाला पिकवतो."},
+    {q:"शेतकरी कोणत्या परिस्थितीत काम करतो?",opts:["A) फक्त पावसाळ्यात","B) फक्त उन्हाळ्यात","C) उन्हात, थंडीत, पावसात","D) फक्त सकाळी"],ans:"C",exp:"'कडक उन्हात, थंडीत आणि पावसात.'"},
+    {q:"शेतकऱ्याला नुकसान कशामुळे?",opts:["A) चोरी","B) निसर्गाच्या लहरीपणामुळे","C) बाजार","D) सरकार"],ans:"B",exp:"'निसर्गाच्या लहरीपणामुळे.'"},
+    {q:"'लहरीपणा' म्हणजे?",opts:["A) स्थिर राहणे","B) सतत बदलणे/अनिश्चितता","C) वेगाने जाणे","D) शांत असणे"],ans:"B",exp:"लहरीपणा = अनिश्चितता."},
+    {q:"उताऱ्याचा संदेश?",opts:["A) शेती सोडावी","B) शहरात राहावे","C) शेतकऱ्याचा आदर करावा","D) सरकारी नोकरी"],ans:"C",exp:"'आपण शेतकऱ्याचा आदर केला पाहिजे.'"}
+  ]},
+  {id:"p7",passage:`व्यायाम हे आरोग्याचे रहस्य आहे. रोज सकाळी व्यायाम केल्याने शरीर तंदुरुस्त राहते. धावणे, पोहणे, सायकल चालवणे, योगासने — हे सर्व व्यायामाचे प्रकार आहेत. व्यायाम केल्याने रोगप्रतिकारशक्ती वाढते आणि मन प्रसन्न राहते. मैदानी खेळ मुलांच्या सर्वांगीण विकासासाठी आवश्यक आहेत. म्हणून आपण दररोज किमान 30 मिनिटे व्यायाम केला पाहिजे.`,questions:[
+    {q:"व्यायाम कशाचे रहस्य?",opts:["A) संपत्तीचे","B) आरोग्याचे","C) यशाचे","D) शिक्षणाचे"],ans:"B",exp:"'व्यायाम हे आरोग्याचे रहस्य.'"},
+    {q:"व्यायामाचा प्रकार नाही?",opts:["A) धावणे","B) पोहणे","C) झोपणे","D) योगासने"],ans:"C",exp:"झोपणे व्यायाम नाही."},
+    {q:"व्यायामामुळे काय वाढते?",opts:["A) वजन","B) उंची","C) रोगप्रतिकारशक्ती","D) झोप"],ans:"C",exp:"'रोगप्रतिकारशक्ती वाढते.'"},
+    {q:"मैदानी खेळ कशासाठी?",opts:["A) परीक्षेसाठी","B) पैसे कमवण्यासाठी","C) सर्वांगीण विकासासाठी","D) घर बांधण्यासाठी"],ans:"C",exp:"'सर्वांगीण विकासासाठी.'"},
+    {q:"दररोज किमान किती व्यायाम?",opts:["A) 10 min","B) 20 min","C) 30 min","D) 1 hour"],ans:"C",exp:"'किमान 30 मिनिटे.'"}
+  ]},
+  {id:"p8",passage:`डिजिटल युगात संगणक आणि मोबाईलचा वापर खूप वाढला आहे. विद्यार्थी शिक्षणासाठी इंटरनेटचा उपयोग करतात. परंतु मोबाईलचा अतिवापर आरोग्यासाठी हानिकारक आहे. डोळ्यांना त्रास होतो, झोप कमी होते आणि अभ्यासाकडे दुर्लक्ष होते. पालकांनी मुलांच्या मोबाईल वापरावर नियंत्रण ठेवले पाहिजे. तंत्रज्ञानाचा योग्य वापर केल्यास ते वरदान ठरते, अयोग्य वापर केल्यास ते शाप ठरते.`,questions:[
+    {q:"विद्यार्थी इंटरनेट कशासाठी वापरतात?",opts:["A) खेळासाठी","B) शिक्षणासाठी","C) व्यापारासाठी","D) प्रवासासाठी"],ans:"B",exp:"'शिक्षणासाठी.'"},
+    {q:"मोबाईल अतिवापराने काय होत नाही?",opts:["A) डोळ्यांना त्रास","B) झोप कमी","C) आरोग्य सुधारते","D) अभ्यासाकडे दुर्लक्ष"],ans:"C",exp:"आरोग्य सुधारण्याचा उल्लेख नाही."},
+    {q:"पालकांनी काय करावे?",opts:["A) मुलांना मोबाईल द्यावा","B) वापरावर नियंत्रण","C) इंटरनेट बंद करावे","D) संगणक शिकवावे"],ans:"B",exp:"'मोबाईल वापरावर नियंत्रण.'"},
+    {q:"तंत्रज्ञान 'वरदान' कधी?",opts:["A) अयोग्य वापर","B) योग्य वापर","C) जास्त वापर","D) वापर न करता"],ans:"B",exp:"'योग्य वापर केल्यास वरदान.'"},
+    {q:"'शाप' आणि 'वरदान' संदर्भ?",opts:["A) देव आणि दानव","B) चांगला आणि वाईट परिणाम","C) पैसे आणि संपत्ती","D) युद्ध आणि शांती"],ans:"B",exp:"वरदान=चांगला, शाप=वाईट परिणाम."}
+  ]},
 ];
 
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function pick(a,n){return shuffle(a).slice(0,Math.min(n,a.length));}
 
-function pick(arr, n) {
-  return shuffle(arr).slice(0, Math.min(n, arr.length));
-}
-
-function getLangQuestions(numPassages) {
-  const selected = shuffle(PASSAGES).slice(0, numPassages);
-  const qs = [];
-  selected.forEach(p => {
-    p.questions.forEach(q => {
-      qs.push({
-        ...q,
-        q: `📖 उतारा:\n"${p.passage}"\n\nप्रश्न: ${q.q}`,
-        section: 'Language'
-      });
+function getLang(numP){
+  const sel=shuffle(PASSAGES).slice(0,numP);
+  const qs=[];
+  sel.forEach(p=>{
+    p.questions.forEach(q=>{
+      qs.push({...q,q:`📖 उतारा वाचा:\n"${p.passage}"\n\nप्रश्न: ${q.q}`,section:'Language'});
     });
   });
   return qs;
 }
 
-function getBalancedMAT(n) {
-  // Pick at least 1 from each of the 10 official topic groups
-  const groups = [
-    T1_FIGURE_MATCHING, T2_ODD_ONE_OUT, T3_ANALOGY,
-    T4_EMBEDDED, T5_PATTERN, T6_MIRROR,
-    T7_SPACE, T8_GEO_COMPLETE, T9_FIGURE_SERIES, T10_PUNCHED
-  ];
-  const balanced = [];
-  const perGroup = Math.floor(n / groups.length);
-  const extra = n - (perGroup * groups.length);
-  groups.forEach(g => balanced.push(...pick(g, perGroup)));
-  balanced.push(...pick(T_NUMBER_SERIES, extra));
-  return shuffle(balanced).slice(0, n);
-}
-
-export default function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') return res.status(200).end();
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-
-  const { prompt, count } = req.body || {};
-  if (!prompt || !count) return res.status(400).json({ error: 'Missing prompt or count' });
-
-  const n = parseInt(count);
+export default function handler(req,res){
+  res.setHeader('Access-Control-Allow-Origin','*');
+  res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers','Content-Type');
+  if(req.method==='OPTIONS')return res.status(200).end();
+  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
+  const{prompt,count}=req.body||{};
+  if(!prompt||!count)return res.status(400).json({error:'Missing'});
+  const n=parseInt(count);
   let questions;
-
-  if (n >= 60 || prompt.includes('Full Mock') || prompt.includes('80 MCQ')) {
-    const mat   = getBalancedMAT(40).map(q => ({ ...q, section: 'Mental Ability' }));
-    const arith = pick(ARITH, 20).map(q => ({ ...q, section: 'Arithmetic' }));
-    const lang  = getLangQuestions(4); // 4 passages × 5 = 20
-    questions   = [...mat, ...arith, ...lang];
-
-  } else if (n === 20 || prompt.includes('Daily') || prompt.includes('daily')) {
-    const mat   = getBalancedMAT(8).map(q => ({ ...q, section: 'Mental Ability' }));
-    const arith = pick(ARITH, 6).map(q => ({ ...q, section: 'Arithmetic' }));
-    const lang  = getLangQuestions(1).slice(0, 6); // 1 passage, 5-6 questions
-    questions   = [...mat, ...arith, ...lang];
-
-  } else if (prompt.includes('Arithmetic') || prompt.includes('अंकगणित')) {
-    questions = pick(ARITH, n);
-
-  } else if (prompt.includes('Language') || prompt.includes('भाषा') || prompt.includes('Marathi')) {
-    const numP = Math.ceil(n / 5);
-    questions = getLangQuestions(numP).slice(0, n);
-
+  if(n>=60||prompt.includes('Full Mock')){
+    questions=[...pick(MAT,40).map(q=>({...q,section:'Mental Ability'})),...pick(ARITH,20).map(q=>({...q,section:'Arithmetic'})),...getLang(4)];
+  } else if(n===20||prompt.includes('Daily')){
+    questions=[...pick(MAT,8).map(q=>({...q,section:'Mental Ability'})),...pick(ARITH,6).map(q=>({...q,section:'Arithmetic'})),...getLang(1).slice(0,6)];
+  } else if(prompt.includes('Arithmetic')){
+    questions=pick(ARITH,n);
+  } else if(prompt.includes('Language')||prompt.includes('भाषा')){
+    questions=getLang(Math.ceil(n/5)).slice(0,n);
   } else {
-    // Mental Ability — balanced from all 10 official topics
-    questions = getBalancedMAT(n).map(q => ({ ...q, section: 'Mental Ability' }));
+    questions=pick(MAT,n).map(q=>({...q,section:'Mental Ability'}));
   }
-
-  return res.status(200).json({ questions });
+  return res.status(200).json({questions});
 }

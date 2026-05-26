@@ -1,636 +1,1073 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#185FA5">
-<meta name="description" content="Free JNVST Class 6 Practice App — AI-powered mock tests for Navodaya Vidyalaya entrance exam">
+<meta name="theme-color" content="#1a56a4">
+<meta name="description" content="JNVST इयत्ता 6वी मोफत सराव — नवोदय विद्यालय प्रवेश परीक्षा">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="JNVST Prep">
 <link rel="manifest" href="/manifest.json">
-<title>JNVST Prep — Navodaya Vidyalaya Class 6</title>
+<title>JNVST Prep — नवोदय विद्यालय इयत्ता 6वी</title>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --primary: #185FA5;
-    --primary-light: #E6F1FB;
-    --primary-dark: #0C447C;
-    --green: #3B6D11;
-    --green-light: #EAF3DE;
-    --red: #A32D2D;
-    --red-light: #FCEBEB;
-    --amber: #BA7517;
-    --amber-light: #FAEEDA;
-    --text: #1a1a1a;
-    --muted: #666;
-    --border: rgba(0,0,0,0.12);
-    --bg: #ffffff;
-    --bg2: #f5f5f3;
-    --radius: 10px;
-    --radius-lg: 14px;
-    --shadow: 0 1px 4px rgba(0,0,0,0.08);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --text: #f0f0f0; --muted: #999; --border: rgba(255,255,255,0.12);
-      --bg: #1c1c1e; --bg2: #2c2c2e; --primary-light: #0c2a45; --green-light: #1a2e0a;
-      --red-light: #2e0a0a; --amber-light: #2e1e0a;
-    }
-  }
-  html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg2); color: var(--text); font-size: 16px; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a56a4;--blue-dk:#0f3a75;--blue-lt:#e8f0fb;
+  --green:#2d6a1f;--green-lt:#e6f4e0;
+  --red:#9b2020;--red-lt:#fbeaea;
+  --amber:#8a5a00;--amber-lt:#fdf3dc;
+  --text:#1a1a1a;--muted:#555;--border:rgba(0,0,0,0.12);
+  --bg:#fff;--bg2:#f4f6f9;--radius:10px;--radius-lg:14px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--text:#f0f0f0;--muted:#aaa;--border:rgba(255,255,255,0.12);
+    --bg:#1c1c1e;--bg2:#2c2c2e;--blue-lt:#0d2a50;--green-lt:#1a3010;
+    --red-lt:#300a0a;--amber-lt:#2e1e00}
+}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bg2);color:var(--text);font-size:16px;-webkit-tap-highlight-color:transparent}
+.app{max-width:480px;margin:0 auto;background:var(--bg2);min-height:100vh}
 
-  .app { max-width: 480px; margin: 0 auto; background: var(--bg2); min-height: 100vh; position: relative; }
+/* HEADER */
+.hdr{background:var(--blue);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:10}
+.hdr-top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:17px;font-weight:700;display:flex;align-items:center;gap:7px}
+.hdr-sub{font-size:11px;opacity:.85;margin-top:2px}
 
-  /* Header */
-  .header { background: var(--primary); color: #fff; padding: 16px 16px 12px; position: sticky; top: 0; z-index: 10; }
-  .header-top { display: flex; justify-content: space-between; align-items: center; }
-  .logo { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-  .logo svg { width: 24px; height: 24px; }
-  .header-sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+/* BOTTOM NAV */
+.bot-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;
+  max-width:480px;background:var(--bg);border-top:.5px solid var(--border);
+  display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;padding:9px 4px 7px;text-align:center;border:none;background:transparent;
+  cursor:pointer;color:var(--muted);font-size:10px;font-weight:600;transition:color .15s}
+.nav-btn svg{width:21px;height:21px;display:block;margin:0 auto 3px;stroke:currentColor;
+  fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn.active{color:var(--blue)}
 
-  /* Bottom nav */
-  .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--bg); border-top: 0.5px solid var(--border); display: flex; z-index: 10; padding-bottom: env(safe-area-inset-bottom); }
-  .nav-btn { flex: 1; padding: 10px 4px 8px; text-align: center; border: none; background: transparent; cursor: pointer; color: var(--muted); font-size: 11px; font-weight: 500; transition: color 0.15s; }
-  .nav-btn svg { width: 22px; height: 22px; display: block; margin: 0 auto 3px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .nav-btn.active { color: var(--primary); }
+/* SCROLL */
+.scroll{overflow-y:auto;padding:12px 12px 80px}
 
-  /* Scroll area */
-  .scroll { overflow-y: auto; padding: 12px 12px 80px; }
+/* STATS */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--bg);border-radius:var(--radius);padding:11px 8px;text-align:center;
+  border:.5px solid var(--border)}
+.stat-num{font-size:21px;font-weight:700;color:var(--blue)}
+.stat-lbl{font-size:10px;color:var(--muted);margin-top:2px}
 
-  /* Stat cards */
-  .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 14px; }
-  .stat { background: var(--bg); border-radius: var(--radius); padding: 12px 8px; text-align: center; border: 0.5px solid var(--border); }
-  .stat-num { font-size: 22px; font-weight: 600; color: var(--primary); }
-  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+/* STREAK */
+.streak{background:var(--amber-lt);border:.5px solid rgba(138,90,0,.25);border-radius:var(--radius);
+  padding:9px 13px;display:flex;align-items:center;gap:7px;margin-bottom:12px;
+  font-size:12px;color:var(--amber);font-weight:600}
 
-  /* Streak banner */
-  .streak { background: var(--amber-light); border: 0.5px solid rgba(186,117,23,0.3); border-radius: var(--radius); padding: 10px 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: #633806; font-weight: 500; }
-  @media (prefers-color-scheme: dark) { .streak { color: #f0c070; } }
+/* DIVIDER */
+.divider{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;margin:12px 0 7px}
 
-  /* Section divider */
-  .divider { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; margin: 14px 0 8px; }
+/* PAPER CARD */
+.pc{background:var(--bg);border:.5px solid var(--border);border-radius:var(--radius-lg);
+  padding:13px;margin-bottom:8px;cursor:pointer;transition:box-shadow .15s}
+.pc:active{transform:scale(.99)}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pc-title{font-size:14px;font-weight:600;color:var(--text)}
+.pc-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px}
+.b-blue{background:var(--blue-lt);color:var(--blue-dk)}
+.b-green{background:var(--green-lt);color:var(--green)}
+.b-amber{background:var(--amber-lt);color:var(--amber)}
+.b-done{background:var(--green-lt);color:var(--green)}
+.prog-w{height:4px;background:var(--bg2);border-radius:20px;margin-top:8px;overflow:hidden}
+.prog-b{height:100%;border-radius:20px;background:var(--blue)}
 
-  /* Paper card */
-  .paper-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 8px; cursor: pointer; transition: box-shadow 0.15s; active:scale(0.98); }
-  .paper-card:active { transform: scale(0.99); box-shadow: var(--shadow); }
-  .pc-top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .pc-title { font-size: 15px; font-weight: 500; color: var(--text); }
-  .pc-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
-  .badge-blue { background: var(--primary-light); color: var(--primary-dark); }
-  .badge-green { background: var(--green-light); color: var(--green); }
-  .badge-amber { background: var(--amber-light); color: #633806; }
-  .badge-done { background: var(--green-light); color: var(--green); }
-  .pc-meta { display: flex; gap: 14px; margin-top: 10px; }
-  .pc-meta span { font-size: 12px; color: var(--muted); }
-  .prog-wrap { height: 4px; background: var(--bg2); border-radius: 20px; margin-top: 8px; overflow: hidden; }
-  .prog-bar { height: 100%; border-radius: 20px; background: var(--primary); }
+/* TEST SCREEN */
+.test-top{background:var(--blue);color:#fff;padding:11px 14px}
+.test-tr{display:flex;justify-content:space-between;align-items:center}
+.test-nm{font-size:13px;font-weight:700}
+.exit-btn{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:11px;
+  padding:5px 11px;border-radius:20px;cursor:pointer}
+.timer-row{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.timer{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer.warn{color:#fca5a5}
+.qcount{font-size:12px;opacity:.85}
+.tp-w{height:3px;background:rgba(255,255,255,.3);margin-top:7px;border-radius:20px;overflow:hidden}
+.tp-b{height:100%;background:#fff;border-radius:20px;transition:width .3s}
 
-  /* Test screen */
-  .test-top { background: var(--primary); color: #fff; padding: 12px 14px; }
-  .test-title-row { display: flex; justify-content: space-between; align-items: center; }
-  .test-name { font-size: 14px; font-weight: 600; }
-  .exit-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; font-size: 12px; padding: 5px 12px; border-radius: 20px; cursor: pointer; }
-  .timer-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
-  .timer { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .timer.warn { color: #fca5a5; }
-  .q-count { font-size: 13px; opacity: 0.85; }
-  .test-prog-wrap { height: 3px; background: rgba(255,255,255,0.3); margin-top: 8px; border-radius: 20px; overflow: hidden; }
-  .test-prog { height: 100%; background: #fff; border-radius: 20px; transition: width 0.3s; }
+/* DOT NAV */
+.dot-sc{overflow-x:auto;padding:9px 13px;background:var(--bg);
+  border-bottom:.5px solid var(--border)}
+.dot-row{display:flex;gap:5px;width:max-content}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border);
+  font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--muted);background:var(--bg);flex-shrink:0}
+.dot.answered{background:var(--blue-lt);color:var(--blue);border-color:var(--blue)}
+.dot.current{border:2px solid var(--blue);color:var(--blue)}
+.dot.correct{background:var(--green-lt);color:var(--green);border-color:var(--green)}
+.dot.wrong{background:var(--red-lt);color:var(--red);border-color:var(--red)}
 
-  /* Dot nav */
-  .dot-scroll { overflow-x: auto; padding: 10px 14px; background: var(--bg); border-bottom: 0.5px solid var(--border); }
-  .dot-row { display: flex; gap: 6px; width: max-content; }
-  .dot { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--border); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--muted); background: var(--bg); flex-shrink: 0; transition: all 0.15s; }
-  .dot.answered { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
-  .dot.current { border: 2px solid var(--primary); color: var(--primary); }
-  .dot.correct { background: var(--green-light); color: var(--green); border-color: var(--green); }
-  .dot.wrong { background: var(--red-light); color: var(--red); border-color: var(--red); }
+/* QUESTION */
+.q-area{padding:13px;padding-bottom:20px}
+.sec-tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;
+  border-radius:20px;margin-bottom:9px}
+.q-text{font-size:14px;font-weight:600;line-height:1.6;color:var(--text);margin-bottom:4px}
 
-  /* Question area */
-  .q-area { padding: 14px; }
-  .sec-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px; }
-  .q-text { font-size: 15px; font-weight: 500; line-height: 1.65; color: var(--text); margin-bottom: 16px; }
-  .options { display: flex; flex-direction: column; gap: 9px; }
-  .opt { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; background: var(--bg); transition: all 0.12s; }
-  .opt:active { transform: scale(0.99); }
-  .opt.selected { border-color: var(--primary); background: var(--primary-light); }
-  .opt.correct { border-color: var(--green); background: var(--green-light); }
-  .opt.wrong { border-color: var(--red); background: var(--red-light); }
-  .opt-key { font-size: 13px; font-weight: 700; min-width: 20px; color: var(--muted); }
-  .opt.selected .opt-key { color: var(--primary); }
-  .opt.correct .opt-key { color: var(--green); }
-  .opt.wrong .opt-key { color: var(--red); }
-  .opt-text { font-size: 14px; color: var(--text); line-height: 1.5; }
+/* SVG FIGURE DISPLAY */
+.fig-wrap{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px;
+  justify-content:center;align-items:flex-end}
+.fig-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fig-lbl{font-size:11px;font-weight:700;color:var(--muted)}
+.fig-item svg{border:1px solid var(--border);border-radius:6px;background:var(--bg);
+  display:block}
 
-  .explain { background: var(--bg2); border-left: 3px solid var(--primary); padding: 10px 12px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 12px; }
-  .explain strong { color: var(--text); }
+/* OPTIONS */
+.options{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;
+  border:1px solid var(--border);border-radius:var(--radius);
+  cursor:pointer;background:var(--bg);transition:all .12s}
+.opt:active{transform:scale(.99)}
+.opt.selected{border-color:var(--blue);background:var(--blue-lt)}
+.opt.correct{border-color:var(--green);background:var(--green-lt)}
+.opt.wrong{border-color:var(--red);background:var(--red-lt)}
+.opt-key{font-size:12px;font-weight:700;min-width:18px;color:var(--muted)}
+.opt.selected .opt-key{color:var(--blue)}
+.opt.correct .opt-key{color:var(--green)}
+.opt.wrong .opt-key{color:var(--red)}
+.opt-inner{display:flex;flex-direction:column;gap:4px;flex:1}
+.opt-text{font-size:13px;color:var(--text);line-height:1.5}
+/* SVG inside option */
+.opt-inner svg{border:1px solid var(--border);border-radius:5px;background:var(--bg)}
 
-  .nav-row { display: flex; gap: 8px; padding: 12px 14px; background: var(--bg); border-top: 0.5px solid var(--border); position: sticky; bottom: 0; }
-  .nav-row button { flex: 1; padding: 12px; border-radius: var(--radius); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--text); transition: all 0.12s; }
-  .nav-row button:active { transform: scale(0.98); }
-  .btn-primary { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+.explain{background:var(--bg2);border-left:3px solid var(--blue);padding:9px 11px;
+  border-radius:0 var(--radius) var(--radius) 0;font-size:12px;color:var(--muted);
+  line-height:1.6;margin-top:10px}
+.explain strong{color:var(--text)}
 
-  /* Results */
-  .result-hero { background: var(--primary); color: #fff; padding: 28px 20px; text-align: center; }
-  .score-big { font-size: 52px; font-weight: 700; }
-  .score-of { font-size: 16px; opacity: 0.85; margin-top: 2px; }
-  .verdict { font-size: 14px; opacity: 0.9; margin-top: 8px; }
-  .result-body { padding: 14px; }
-  .sec-score-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; }
-  .sec-score-name { font-size: 14px; font-weight: 500; color: var(--text); }
-  .sec-score-val { font-size: 14px; color: var(--muted); }
-  .sec-score-pct { font-size: 13px; font-weight: 600; }
-  .pct-good { color: var(--green); }
-  .pct-ok { color: var(--amber); }
-  .pct-bad { color: var(--red); }
+/* NAV ROW */
+.nav-row{display:flex;gap:8px;padding:11px 13px;background:var(--bg);
+  border-top:.5px solid var(--border);position:sticky;bottom:0}
+.nav-row button{flex:1;padding:11px;border-radius:var(--radius);font-size:13px;
+  font-weight:700;cursor:pointer;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);transition:all .12s}
+.nav-row button:active{transform:scale(.98)}
+.btn-p{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
 
-  /* Generating overlay */
-  .generating { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; padding: 32px; text-align: center; }
-  .spinner { width: 44px; height: 44px; border: 4px solid var(--bg2); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .gen-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-  .gen-sub { font-size: 14px; color: var(--muted); line-height: 1.5; }
+/* RESULT */
+.res-hero{background:var(--blue);color:#fff;padding:26px 20px;text-align:center}
+.sc-big{font-size:50px;font-weight:800}
+.sc-of{font-size:15px;opacity:.85;margin-top:2px}
+.verdict{font-size:13px;opacity:.9;margin-top:7px}
+.res-body{padding:13px}
+.ss-row{display:flex;justify-content:space-between;align-items:center;
+  padding:11px 13px;background:var(--bg);border:.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:7px}
+.ss-nm{font-size:13px;font-weight:600;color:var(--text)}
+.pct-g{color:var(--green)}
+.pct-o{color:var(--amber)}
+.pct-b{color:var(--red)}
 
-  /* Pages */
-  .page { display: none; }
-  .page.active { display: block; }
+/* GENERATING */
+.generating{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:60vh;padding:32px;text-align:center}
+.spinner{width:42px;height:42px;border:4px solid var(--bg2);
+  border-top-color:var(--blue);border-radius:50%;
+  animation:spin .8s linear infinite;margin-bottom:15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gen-t{font-size:16px;font-weight:700;color:var(--text);margin-bottom:5px}
+.gen-s{font-size:13px;color:var(--muted);line-height:1.5}
 
-  /* Info page */
-  .info-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 10px; }
-  .info-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
-  .info-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 6px; }
-  .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
-  .info-row:last-child { border-bottom: none; }
-  .info-row .label { color: var(--muted); }
-  .info-row .val { font-weight: 500; color: var(--text); }
+/* INFO */
+.info-card{background:var(--bg);border:.5px solid var(--border);
+  border-radius:var(--radius-lg);padding:14px;margin-bottom:9px}
+.info-card h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:7px}
+.info-row{display:flex;justify-content:space-between;padding:7px 0;
+  border-bottom:.5px solid var(--border);font-size:12px}
+.info-row:last-child{border-bottom:none}
+.info-row .lbl{color:var(--muted)}
+.info-row .val{font-weight:600;color:var(--text)}
 
-  /* Empty state */
-  .empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+.page{display:none}
+.page.active{display:block}
+.passage-box{background:var(--blue-lt);border-left:3px solid var(--blue);
+  border-radius:0 var(--radius) var(--radius) 0;padding:10px 12px;
+  font-size:12px;color:var(--text);line-height:1.7;margin-bottom:12px}
+
+/* DAILY CARD */
+.daily-card{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dk) 100%);
+  color:#fff;border:none;border-radius:var(--radius-lg);padding:14px;
+  margin-bottom:12px;cursor:pointer}
+.daily-card:active{transform:scale(.99)}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- HOME PAGE -->
-  <div id="page-home" class="page active">
-    <div class="header">
-      <div class="header-top">
-        <div class="logo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M2 17l10 6 10-6"/><path d="M2 13l10 6 10-6"/></svg>
-          JNVST Prep
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hdr">
+    <div class="hdr-top">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M2 17l10 6 10-6"/><path d="M2 13l10 6 10-6"/></svg>
+        JNVST Prep
+      </div>
+      <span style="font-size:11px;opacity:.85">इयत्ता 6वी · मोफत</span>
+    </div>
+    <div class="hdr-sub">नवोदय विद्यालय प्रवेश परीक्षा सराव — मराठी माध्यम</div>
+  </div>
+  <div class="scroll" id="home-scroll">
+    <div class="streak"><span style="font-size:18px">🔥</span><span id="streak-txt">आजची सराव सुरू करा!</span></div>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num" id="s-done">0</div><div class="stat-lbl">चाचण्या</div></div>
+      <div class="stat"><div class="stat-num" id="s-avg">—</div><div class="stat-lbl">सरासरी</div></div>
+      <div class="stat"><div class="stat-num" id="s-best">—</div><div class="stat-lbl">सर्वोत्तम</div></div>
+    </div>
+    <div class="daily-card" onclick="startDailyTest()">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-size:15px;font-weight:700">📅 आजची दैनंदिन चाचणी</div>
+          <div style="font-size:11px;opacity:.85;margin-top:3px">20 मिश्र प्रश्न · 24 मिनिटे · AI निर्मित</div>
         </div>
-        <div style="font-size:12px;opacity:0.85">Class 6 · Free</div>
+        <span class="badge" style="background:rgba(255,255,255,.2);color:#fff">सुरू करा</span>
       </div>
-      <div class="header-sub">Navodaya Vidyalaya Entrance Exam Practice</div>
     </div>
-    <div class="scroll">
-      <div class="streak" id="streak-banner">
-        <span style="font-size:20px">🔥</span>
-        <span id="streak-text">Start your streak today!</span>
-      </div>
-      <div class="stat-row">
-        <div class="stat"><div class="stat-num" id="stat-done">0</div><div class="stat-lbl">Tests done</div></div>
-        <div class="stat"><div class="stat-num" id="stat-avg">—</div><div class="stat-lbl">Avg score</div></div>
-        <div class="stat"><div class="stat-num" id="stat-best">—</div><div class="stat-lbl">Best score</div></div>
-      </div>
-
-      <!-- Daily test card -->
-      <div class="paper-card" onclick="startDailyTest()" style="background: linear-gradient(135deg, #185FA5 0%, #0C447C 100%); color:#fff; border:none;">
-        <div class="pc-top">
-          <div>
-            <div class="pc-title" style="color:#fff; font-size:16px">📅 Today's Daily Test</div>
-            <div class="pc-sub" style="color:rgba(255,255,255,0.8)">20 mixed questions · 24 minutes · AI generated</div>
-          </div>
-          <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff">Start</span>
-        </div>
-      </div>
-
-      <!-- Sectional -->
-      <div class="divider">🧠 Mental Ability — 20 papers</div>
-      <div id="mat-list"></div>
-      <div class="divider">🔢 Arithmetic — 20 papers</div>
-      <div id="arith-list"></div>
-      <div class="divider">📖 Language (English) — 20 papers</div>
-      <div id="lang-list"></div>
-      <div class="divider">📝 Full Mock Tests — 50 papers</div>
-      <div id="mock-list"></div>
-    </div>
-    <nav class="bottom-nav">
-      <button class="nav-btn active" onclick="showBottomTab('home',this)">
-        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home
-      </button>
-      <button class="nav-btn" onclick="showBottomTab('progress',this)">
-        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Progress
-      </button>
-      <button class="nav-btn" onclick="showBottomTab('info',this)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>About
-      </button>
-    </nav>
+    <div class="divider">🧠 मानसिक क्षमता चाचणी — 20 पेपर</div>
+    <div id="mat-list"></div>
+    <div class="divider">🔢 अंकगणित — 20 पेपर</div>
+    <div id="arith-list"></div>
+    <div class="divider">📖 भाषा चाचणी (मराठी) — 20 पेपर</div>
+    <div id="lang-list"></div>
+    <div class="divider">📝 संपूर्ण सराव चाचणी — 50 पेपर</div>
+    <div id="mock-list"></div>
   </div>
-
-  <!-- PROGRESS PAGE (shown in same scroll area via tab) -->
-  <div id="tab-progress" style="display:none; padding: 12px 12px 80px;">
-    <div class="divider">Your performance by section</div>
-    <div id="progress-content"></div>
+  <nav class="bot-nav">
+    <button class="nav-btn active" onclick="showTab('home',this)">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>मुख्यपृष्ठ
+    </button>
+    <button class="nav-btn" onclick="showTab('progress',this)">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>प्रगती
+    </button>
+    <button class="nav-btn" onclick="showTab('info',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>माहिती
+    </button>
+  </nav>
+</div>
+<div id="tab-progress" style="display:none;padding:12px 12px 80px"><div id="prog-content"></div></div>
+<div id="tab-info" style="display:none;padding:12px 12px 80px">
+  <div class="info-card"><h3>📋 JNVST इयत्ता 6वी परीक्षा 2026</h3>
+    <div class="info-row"><span class="lbl">एकूण प्रश्न</span><span class="val">80</span></div>
+    <div class="info-row"><span class="lbl">एकूण गुण</span><span class="val">100</span></div>
+    <div class="info-row"><span class="lbl">वेळ</span><span class="val">2 तास</span></div>
+    <div class="info-row"><span class="lbl">नकारात्मक गुण</span><span class="val">नाही ✅</span></div>
+    <div class="info-row"><span class="lbl">मानसिक क्षमता</span><span class="val">40 प्र · 50 गुण · 60 मि</span></div>
+    <div class="info-row"><span class="lbl">अंकगणित</span><span class="val">20 प्र · 25 गुण · 30 मि</span></div>
+    <div class="info-row"><span class="lbl">भाषा चाचणी</span><span class="val">20 प्र · 25 गुण · 30 मि</span></div>
   </div>
-
-  <!-- INFO PAGE -->
-  <div id="tab-info" style="display:none; padding: 12px 12px 80px;">
-    <div class="info-card">
-      <h3>📋 About JNVST Class 6</h3>
-      <p>Jawahar Navodaya Vidyalaya Selection Test (JNVST) is conducted by NVS for admission to Class 6. Free residential education is provided to selected students across India.</p>
-    </div>
-    <div class="info-card">
-      <h3>📊 Exam Pattern 2026</h3>
-      <div class="info-row"><span class="label">Total questions</span><span class="val">80</span></div>
-      <div class="info-row"><span class="label">Total marks</span><span class="val">100</span></div>
-      <div class="info-row"><span class="label">Duration</span><span class="val">2 hours</span></div>
-      <div class="info-row"><span class="label">Negative marking</span><span class="val">None ✅</span></div>
-      <div class="info-row"><span class="label">Mental Ability</span><span class="val">40 Qs · 50 marks · 60 min</span></div>
-      <div class="info-row"><span class="label">Arithmetic</span><span class="val">20 Qs · 25 marks · 30 min</span></div>
-      <div class="info-row"><span class="label">Language</span><span class="val">20 Qs · 25 marks · 30 min</span></div>
-      <div class="info-row"><span class="label">Phase 1 exam</span><span class="val">13 Dec 2025</span></div>
-      <div class="info-row"><span class="label">Phase 2 exam</span><span class="val">11 Apr 2026</span></div>
-    </div>
-    <div class="info-card">
-      <h3>🎯 Minimum qualifying marks</h3>
-      <div class="info-row"><span class="label">Mental Ability</span><span class="val">14 / 50</span></div>
-      <div class="info-row"><span class="label">Arithmetic</span><span class="val">7 / 25</span></div>
-      <div class="info-row"><span class="label">Language</span><span class="val">7 / 25</span></div>
-    </div>
-    <div class="info-card">
-      <h3>💡 Tips to crack JNVST</h3>
-      <p>• Practice Mental Ability daily — it carries 50% marks</p>
-      <p>• No negative marking — always attempt every question</p>
-      <p>• Target 90+ marks for safe selection in General category</p>
-      <p>• Use full mock tests to build exam speed and accuracy</p>
-    </div>
-    <div class="info-card" style="text-align:center; padding: 20px;">
-      <div style="font-size:13px; color: var(--muted)">Built with ❤️ for Swara and every student who dreams of Navodaya</div>
-      <div style="font-size:12px; color: var(--muted); margin-top:6px">Completely free · AI-powered · No login needed</div>
-    </div>
+  <div class="info-card"><h3>🎯 टिप्स</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.7">• मानसिक क्षमता 50% गुण — रोज सराव करा<br>• नकारात्मक गुण नाहीत — सर्व प्रश्न सोडवा<br>• 90+ गुण मिळवण्याचे लक्ष्य ठेवा<br>• आकृती प्रश्न नीट पाहून सोडवा</p>
   </div>
-
-  <!-- GENERATING PAGE -->
-  <div id="page-generating" class="page">
-    <div class="generating">
-      <div class="spinner"></div>
-      <div class="gen-title" id="gen-title">Generating your test...</div>
-      <div class="gen-sub" id="gen-sub">AI is creating fresh questions just for you.<br>This takes about 15–20 seconds.</div>
-    </div>
+  <div class="info-card" style="text-align:center;padding:18px">
+    <div style="font-size:12px;color:var(--muted)">स्वरासाठी आणि प्रत्येक नवोदय स्वप्न पाहणाऱ्या विद्यार्थ्यासाठी ❤️</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:5px">संपूर्णपणे मोफत · लॉगिन नाही</div>
   </div>
-
-  <!-- TEST PAGE -->
-  <div id="page-test" class="page">
-    <div class="test-top">
-      <div class="test-title-row">
-        <div class="test-name" id="test-name">Paper 1</div>
-        <button class="exit-btn" onclick="confirmExit()">✕ Exit</button>
-      </div>
-      <div class="timer-row">
-        <div class="timer" id="timer">00:00</div>
-        <div class="q-count" id="q-count">Q 1 / 10</div>
-      </div>
-      <div class="test-prog-wrap"><div class="test-prog" id="test-prog" style="width:0%"></div></div>
-    </div>
-    <div class="dot-scroll"><div class="dot-row" id="dot-row"></div></div>
-    <div id="q-area" class="q-area" style="padding-bottom: 20px;"></div>
-    <div class="nav-row">
-      <button id="btn-prev" onclick="prevQ()" style="flex:0.7">← Prev</button>
-      <button id="btn-next" onclick="nextQ()" class="btn-primary">Next →</button>
-    </div>
-  </div>
-
-  <!-- RESULT PAGE -->
-  <div id="page-result" class="page">
-    <div class="result-hero">
-      <div style="font-size:14px; opacity:0.85; margin-bottom:4px" id="result-paper-name">Full Mock Test 1</div>
-      <div class="score-big" id="score-big">72</div>
-      <div class="score-of">out of <span id="score-max">100</span> marks</div>
-      <div class="verdict" id="verdict"></div>
-    </div>
-    <div class="result-body">
-      <div class="divider">Section-wise breakdown</div>
-      <div id="sec-breakdown"></div>
-      <div style="display:flex;gap:8px;margin-top:16px">
-        <button onclick="reviewAnswers()" style="flex:1;padding:12px;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text)">Review Answers</button>
-        <button onclick="goHome()" style="flex:1;padding:12px;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;border:none;background:var(--primary);color:#fff">Home</button>
-      </div>
-    </div>
-  </div>
-
 </div>
 
+<!-- GENERATING -->
+<div id="page-generating" class="page">
+  <div class="generating">
+    <div class="spinner"></div>
+    <div class="gen-t" id="gen-t">चाचणी तयार होत आहे...</div>
+    <div class="gen-s" id="gen-s">AI नवीन प्रश्न तयार करत आहे.<br>15-20 सेकंद प्रतीक्षा करा.</div>
+  </div>
+</div>
+
+<!-- TEST -->
+<div id="page-test" class="page">
+  <div class="test-top">
+    <div class="test-tr">
+      <div class="test-nm" id="test-nm">पेपर 1</div>
+      <button class="exit-btn" onclick="confirmExit()">✕ बाहेर</button>
+    </div>
+    <div class="timer-row">
+      <div class="timer" id="timer">00:00</div>
+      <div class="qcount" id="qcount">प्र 1 / 10</div>
+    </div>
+    <div class="tp-w"><div class="tp-b" id="tp-b" style="width:0%"></div></div>
+  </div>
+  <div class="dot-sc"><div class="dot-row" id="dot-row"></div></div>
+  <div id="q-area" class="q-area"></div>
+  <div class="nav-row">
+    <button id="btn-prev" onclick="prevQ()" style="flex:.7">← मागे</button>
+    <button id="btn-next" onclick="nextQ()" class="btn-p">पुढे →</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="page-result" class="page">
+  <div class="res-hero">
+    <div style="font-size:13px;opacity:.85" id="res-nm"></div>
+    <div class="sc-big" id="sc-big">0</div>
+    <div class="sc-of">पैकी <span id="sc-max">100</span> गुण</div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+  <div class="res-body">
+    <div class="divider">विभागनिहाय कामगिरी</div>
+    <div id="sec-bd"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button onclick="reviewAns()" style="flex:1;padding:11px;border-radius:var(--radius);font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text)">उत्तरे तपासा</button>
+      <button onclick="goHome()" style="flex:1;padding:11px;border-radius:var(--radius);font-size:13px;font-weight:700;cursor:pointer;border:none;background:var(--blue);color:#fff">मुख्यपृष्ठ</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- .app -->
+
 <script>
-const PAPERS = {
-  mat: Array.from({length:20},(_,i)=>({id:`mat_${i+1}`,title:`Mental Ability — Paper ${i+1}`,section:'mat',qs:10,marks:12.5,mins:15})),
-  arith: Array.from({length:20},(_,i)=>({id:`arith_${i+1}`,title:`Arithmetic — Paper ${i+1}`,section:'arith',qs:10,marks:12.5,mins:15})),
-  lang: Array.from({length:20},(_,i)=>({id:`lang_${i+1}`,title:`Language — Paper ${i+1}`,section:'lang',qs:10,marks:12.5,mins:15})),
-  mock: Array.from({length:50},(_,i)=>({id:`mock_${i+1}`,title:`Full Mock Test ${i+1}`,section:'full',qs:80,marks:100,mins:120}))
+// ════════════════════════════════════════════════════════════
+// SVG FIGURE HELPERS — build actual visual figures like real exam
+// ════════════════════════════════════════════════════════════
+const S = (w,h,content,extra='')=>
+  `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" ${extra}>${content}</svg>`;
+const rect=(x,y,w,h,fill='none',stroke='#333',sw=2,rx=0)=>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" rx="${rx}"/>`;
+const circle=(cx,cy,r,fill='none',stroke='#333',sw=2)=>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const poly=(pts,fill='none',stroke='#333',sw=2)=>
+  `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const line=(x1,y1,x2,y2,stroke='#333',sw=2)=>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const txt=(x,y,t,size=11,fill='#333',anchor='middle')=>
+  `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-family="sans-serif">${t}</text>`;
+const dot=(cx,cy,r=4,fill='#333')=>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/>`;
+const arrow=(x1,y1,x2,y2,col='#333')=>{
+  const dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy);
+  const ux=dx/len,uy=dy/len;
+  const px=-uy*6,py=ux*6;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2"/>
+    <polygon points="${x2},${y2} ${x2-ux*10+px},${y2-uy*10+py} ${x2-ux*10-px},${y2-uy*10-py}" fill="${col}"/>`;
+};
+const cross=(cx,cy,s=8,col='#333')=>
+  `<line x1="${cx-s}" y1="${cy-s}" x2="${cx+s}" y2="${cy+s}" stroke="${col}" stroke-width="2"/>
+   <line x1="${cx+s}" y1="${cy-s}" x2="${cx-s}" y2="${cy+s}" stroke="${col}" stroke-width="2"/>`;
+const star=(cx,cy,r1,r2,pts=5,col='#333',fill='none')=>{
+  const a=[]; for(let i=0;i<pts*2;i++){
+    const r=i%2===0?r1:r2; const ang=(i*Math.PI/pts)-Math.PI/2;
+    a.push(`${cx+r*Math.cos(ang)},${cy+r*Math.sin(ang)}`);
+  } return `<polygon points="${a.join(' ')}" fill="${fill}" stroke="${col}" stroke-width="2"/>`;
+};
+const hex=(cx,cy,r,fill='none',stroke='#333',sw=2)=>{
+  const pts=[]; for(let i=0;i<6;i++){
+    const a=(i*60-30)*Math.PI/180;
+    pts.push(`${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`);
+  } return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+};
+const pent=(cx,cy,r,fill='none',stroke='#333',sw=2)=>{
+  const pts=[]; for(let i=0;i<5;i++){
+    const a=(i*72-90)*Math.PI/180;
+    pts.push(`${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`);
+  } return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
 };
 
-const ALL_PAPERS = [...PAPERS.mat,...PAPERS.arith,...PAPERS.lang,...PAPERS.mock];
+// Build a small figure box with label
+const fig=(label,svgContent,w=70,h=70)=>
+  `<div class="fig-item"><div class="fig-lbl">${label}</div>${S(w,h,svgContent)}</div>`;
 
-const SEC_PROMPTS = {
-  mat:`Generate 10 MCQ questions for JNVST Class 6 Mental Ability Test. Topics: odd-one-out, pattern completion, mirror image, figure series (described in text), space visualisation (described in text), classification, analogy. All questions must be text-only — describe any visual patterns with words (e.g. "A B C _ E" or "Triangle, Square, Circle, _"). Format: JSON array [{q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"explanation"}]. Pure JSON only.`,
-  arith:`Generate 10 MCQ questions for JNVST Class 6 Arithmetic Test (Class 5 level). Topics: place value, fractions, decimals, HCF/LCM, ratio/proportion, percentage, simple interest, profit/loss, time/distance/speed, perimeter, area, volume, unitary method. Format: JSON array [{q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"step-by-step solution"}]. Pure JSON only.`,
-  lang:`Generate 10 MCQ questions for JNVST Class 6 English Language Test (Class 5 level). Mix: one short passage with 3 comprehension questions, fill-in-the-blank grammar (tense, preposition, article), synonyms/antonyms, one-word substitution, sentence correction. Format: JSON array [{q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"explanation"}]. Pure JSON only.`,
-  full:`Generate 80 MCQ questions for JNVST Class 6 Full Mock Test. Exactly: 40 Mental Ability, 20 Arithmetic, 20 Language (Class 5 level). Format: JSON array [{section:"Mental Ability",q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"..."}]. Vary difficulty appropriately. Pure JSON only.`,
-  daily:`Generate 20 MCQ questions for JNVST Class 6 Daily Practice Test. Mix: 8 Mental Ability, 6 Arithmetic, 6 Language (Class 5 level). Format: JSON array [{section:"Mental Ability"|"Arithmetic"|"Language",q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"..."}]. Pure JSON only.`
+// Option with SVG figure
+const optFig=(key,svgContent,w=70,h=70)=>
+  `<div class="opt-inner"><span class="opt-text">(${key})</span>${S(w,h,svgContent)}</div>`;
+
+// ════════════════════════════════════════════════════════════
+// PAPER DEFINITIONS
+// ════════════════════════════════════════════════════════════
+const PAPERS={
+  mat: Array.from({length:20},(_,i)=>({id:`mat_${i+1}`,title:`मानसिक क्षमता — पेपर ${i+1}`,section:'mat',qs:10,marks:12.5,mins:15})),
+  arith: Array.from({length:20},(_,i)=>({id:`arith_${i+1}`,title:`अंकगणित — पेपर ${i+1}`,section:'arith',qs:10,marks:12.5,mins:15})),
+  lang: Array.from({length:20},(_,i)=>({id:`lang_${i+1}`,title:`भाषा चाचणी — पेपर ${i+1}`,section:'lang',qs:10,marks:12.5,mins:15})),
+  mock: Array.from({length:50},(_,i)=>({id:`mock_${i+1}`,title:`संपूर्ण सराव चाचणी ${i+1}`,section:'full',qs:80,marks:100,mins:120}))
 };
+const ALL_PAPERS=[...PAPERS.mat,...PAPERS.arith,...PAPERS.lang,...PAPERS.mock];
+const PROMPTS={
+  mat:`Generate 10 MCQ questions for JNVST Class 6 Mental Ability Test. All questions must be about non-verbal reasoning patterns — figure series, odd-one-out, mirror image, analogy, embedded figures. Questions in Marathi. Format: JSON array [{q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"मराठीत स्पष्टीकरण"}]. Pure JSON only.`,
+  arith:`Generate 10 MCQ questions for JNVST Class 6 Arithmetic in Marathi (Class 5 level). Topics: percentage, profit/loss, fractions, HCF/LCM, area, simple interest, ratio, time-speed-distance. All in Marathi. Format: JSON array [{q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"step-by-step in Marathi"}]. Pure JSON only.`,
+  lang:`Generate 10 Marathi reading comprehension questions based on 2 short Marathi passages (5 questions each). Real JNVST pattern — only comprehension, no grammar fill-in-blank. Format: JSON array [{q,opts:["A) ..","B) ..","C) ..","D) .."],ans:"A",exp:"मराठीत स्पष्टीकरण"}]. Pure JSON only.`,
+  full:`Generate 80 JNVST Class 6 MCQ in Marathi: 40 Mental Ability non-verbal, 20 Arithmetic, 20 Language comprehension. Format: JSON [{section:"Mental Ability"|"Arithmetic"|"Language",q,opts:["A)..","B)..","C)..","D).."],ans:"A",exp:"..."}]. Pure JSON only.`,
+  daily:`Generate 20 JNVST Class 6 mixed MCQ in Marathi: 8 Mental Ability non-verbal, 6 Arithmetic, 6 Language comprehension. Format: JSON [{section:"Mental Ability"|"Arithmetic"|"Language",q,opts:["A)..","B)..","C)..","D).."],ans:"A",exp:"..."}]. Pure JSON only.`
+};
+const SEC_NAMES={mat:'मानसिक क्षमता',arith:'अंकगणित',lang:'भाषा',full:'संपूर्ण',daily:'दैनंदिन'};
 
-const SEC_NAMES = { mat:'Mental Ability', arith:'Arithmetic', lang:'Language', full:'Full Mock', daily:'Daily Test' };
-const SEC_BADGE = { mat:'badge-blue', arith:'badge-green', lang:'badge-amber', full:'badge-blue', daily:'badge-amber' };
+// ════════════════════════════════════════════════════════════
+// VISUAL QUESTION BANK — SVG FIGURES (like real JNVST paper)
+// ════════════════════════════════════════════════════════════
+function makeVisualQs(){
+// Each question has svgQuestion (figures shown in question)
+// and svgOptions (figures shown in options A/B/C/D)
+// rendered via renderQuestion()
 
-// State
-let S = { testId:null, paper:null, questions:[], current:0, answers:{}, timerInterval:null, reviewMode:false };
-let results = {};
-let streak = 0;
+return [
 
-// Load saved data
-try { results = JSON.parse(localStorage.getItem('jnvst_results') || '{}'); } catch(e){}
-try { streak = parseInt(localStorage.getItem('jnvst_streak') || '0'); } catch(e){}
+// ── FIGURE SERIES ──────────────────────────────────────────
+{
+  qText:"आकृती मालिका पाहा. ? च्या जागी कोणती आकृती येईल?",
+  svgQuestion: `<div class="fig-wrap">
+    ${fig('1', rect(15,15,40,40) + rect(25,25,20,20,'#333','#333'))}
+    ${fig('2', rect(15,15,40,40) + rect(20,20,30,30,'#555','#555'))}
+    ${fig('3', rect(15,15,40,40) + rect(15,15,40,40,'#333','#333'))}
+    ${fig('?', txt(35,42,'?',22,'#999'))}
+  </div>`,
+  svgOptions:[
+    rect(15,15,40,40,'#111','#111'),
+    rect(15,15,40,40) + rect(5,5,60,60,'#333','#333'),
+    rect(15,15,40,40,'none','#333') + rect(25,25,20,20,'none','#333'),
+    circle(35,35,25,'#333','#333')
+  ],
+  ans:"A", exp:"आतील चौकोन हळूहळू मोठा होतो — शेवटी पूर्ण भरलेला (काळा) चौकोन."
+},
+{
+  qText:"मालिका पाहून ? शोधा:",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('1', circle(35,35,20) + dot(35,35,5))}
+    ${fig('2', circle(35,35,20) + dot(25,35,5) + dot(45,35,5))}
+    ${fig('3', circle(35,35,20) + dot(25,28,5) + dot(45,28,5) + dot(35,45,5))}
+    ${fig('?', txt(35,42,'?',22,'#999'))}
+  </div>`,
+  svgOptions:[
+    circle(35,35,20) + dot(22,28,5) + dot(48,28,5) + dot(22,45,5) + dot(48,45,5),
+    circle(35,35,20) + dot(35,35,5),
+    circle(35,35,20) + dot(25,35,5) + dot(45,35,5),
+    circle(35,35,20) + dot(25,28,5) + dot(45,28,5) + dot(35,45,5)
+  ],
+  ans:"A", exp:"प्रत्येक वेळी एक ठिपका वाढतो — 1, 2, 3 नंतर 4 ठिपके."
+},
+{
+  qText:"आकृती मालिका — ? मध्ये काय येईल?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('1', poly('35,10 60,60 10,60') )}
+    ${fig('2', poly('35,10 60,60 10,60') + line(10,60,60,60) )}
+    ${fig('3', poly('35,10 60,60 10,60') + line(35,10,35,60) )}
+    ${fig('?', txt(35,42,'?',22,'#999') )}
+  </div>`,
+  svgOptions:[
+    poly('35,10 60,60 10,60') + line(10,60,60,60) + line(35,10,35,60),
+    poly('35,10 60,60 10,60'),
+    rect(10,10,50,50),
+    poly('35,10 60,60 10,60') + line(10,35,60,35)
+  ],
+  ans:"A", exp:"त्रिकोणात रेषा जोडल्या जात आहेत — आडवी आणि उभी — पुढे दोन्ही रेषा."
+},
+{
+  qText:"बाण मालिका पाहा — ? मध्ये काय?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('1', arrow(15,35,55,35))}
+    ${fig('2', arrow(35,55,35,15))}
+    ${fig('3', arrow(55,35,15,35))}
+    ${fig('?', txt(35,42,'?',22,'#999'))}
+  </div>`,
+  svgOptions:[
+    arrow(35,15,35,55),
+    arrow(15,35,55,35),
+    arrow(55,35,15,35),
+    arrow(15,15,55,55)
+  ],
+  ans:"A", exp:"बाण 90° फिरतो: उजवा → वर → डावा → खाली. पुढे खालचा (↓) बाण."
+},
 
-function save() { try { localStorage.setItem('jnvst_results', JSON.stringify(results)); } catch(e){} }
+// ── ODD ONE OUT ──────────────────────────────────────────
+{
+  qText:"खालीलपैकी वेगळी आकृती कोणती? (विषम शोधा)",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('A', circle(35,35,25))}
+    ${fig('B', rect(10,10,50,50))}
+    ${fig('C', poly('35,10 60,60 10,60'))}
+    ${fig('D', circle(35,35,25,'#333','#333'))}
+  </div>`,
+  svgOptions:null,
+  opts:["A) वर्तुळ (रिकामे)","B) चौकोन (रिकामा)","C) त्रिकोण (रिकामा)","D) वर्तुळ (भरलेले)"],
+  ans:"D", exp:"A, B, C — रिकाम्या (outline) आकृत्या. D भरलेले वर्तुळ — वेगळे."
+},
+{
+  qText:"विषम आकृती शोधा:",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('A', rect(10,20,50,30))}
+    ${fig('B', rect(10,10,50,50))}
+    ${fig('C', circle(35,35,25))}
+    ${fig('D', poly('10,60 35,10 60,60'))}
+  </div>`,
+  svgOptions:null,
+  opts:["A) आयत","B) चौकोन","C) वर्तुळ","D) त्रिकोण"],
+  ans:"C", exp:"A, B, D — सरळ रेषांनी बनलेल्या (rectilinear) आकृत्या. C वर्तुळ — वक्र रेषा — वेगळे."
+},
+{
+  qText:"खालीलपैकी विषम आकृती:",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('A', dot(35,35,8,'#333') + dot(20,20,8,'#333'))}
+    ${fig('B', dot(35,35,8,'#333') + dot(50,20,8,'#333') + dot(20,20,8,'#333'))}
+    ${fig('C', dot(35,35,8,'#333') + dot(50,20,8,'#333'))}
+    ${fig('D', dot(35,35,8,'#333') + dot(20,20,8,'#333') + dot(50,50,8,'#333') + dot(20,50,8,'#333'))}
+  </div>`,
+  svgOptions:null,
+  opts:["A) 2 ठिपके","B) 3 ठिपके","C) 2 ठिपके","D) 4 ठिपके"],
+  ans:"D", exp:"A, B, C — 2 किंवा 3 ठिपके. D ला 4 ठिपके — वेगळे."
+},
 
-function renderHome() {
-  document.getElementById('stat-done').textContent = Object.keys(results).length;
-  const vals = Object.values(results);
-  if (vals.length) {
-    const pcts = vals.map(r => Math.round((r.score/r.max)*100));
-    document.getElementById('stat-avg').textContent = Math.round(pcts.reduce((a,b)=>a+b)/pcts.length) + '%';
-    document.getElementById('stat-best').textContent = Math.max(...pcts) + '%';
-  }
-  document.getElementById('streak-text').textContent = streak > 0 ? `${streak}-day streak — keep going! 🎯` : 'Complete a test to start your streak!';
-  ['mat','arith','lang'].forEach(sec => {
-    document.getElementById(sec+'-list').innerHTML = PAPERS[sec].map(p => paperCardHTML(p)).join('');
-  });
-  document.getElementById('mock-list').innerHTML = PAPERS.mock.map(p => paperCardHTML(p)).join('');
+// ── MIRROR IMAGE ─────────────────────────────────────────
+{
+  qText:"दिलेल्या आकृतीचे आरसा प्रतिबिंब (उभ्या आरशात) कोणते?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('आकृती', poly('10,60 10,10 60,35') + line(10,35,60,35,'#333',1.5))}
+  </div>`,
+  svgOptions:[
+    poly('60,60 60,10 10,35') + line(60,35,10,35,'#333',1.5),
+    poly('10,60 10,10 60,35'),
+    poly('10,10 60,10 35,60') + line(35,10,35,60,'#333',1.5),
+    poly('60,10 60,60 10,35') + line(10,35,60,35,'#333',1.5)
+  ],
+  ans:"A", exp:"उभ्या आरशात आकृती डावी-उजवी उलटते — बाण उजवीकडे होतो."
+},
+{
+  qText:"खालील अक्षराचे आरसा प्रतिबिंब?",
+  svgQuestion:`<div class="fig-wrap">${fig('', txt(35,50,'b',45,'#333'))}</div>`,
+  svgOptions:[
+    txt(35,50,'d',45,'#333'),
+    txt(35,50,'p',45,'#333'),
+    txt(35,50,'b',45,'#333'),
+    txt(35,50,'q',45,'#333')
+  ],
+  ans:"A", exp:"'b' उभ्या आरशात 'd' होते — डावी-उजवी उलटते."
+},
+
+// ── ANALOGY ──────────────────────────────────────────────
+{
+  qText:"साधर्म्य पूर्ण करा:\nपहिली जोडी: रिकामा → भरलेला\nत्याच प्रमाणे दुसरी जोडी: ?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('', rect(10,10,50,50) + txt(35,75,'रिकामा',10,'#555'))}
+    <div class="fig-lbl" style="align-self:center;font-size:18px;margin:0 4px">→</div>
+    ${fig('', rect(10,10,50,50,'#333','#333') + txt(35,75,'भरलेला',10,'#555'))}
+    <div class="fig-lbl" style="align-self:center;font-size:16px;margin:0 8px">::</div>
+    ${fig('', circle(35,35,25) + txt(35,75,'रिकामे',10,'#555'))}
+    <div class="fig-lbl" style="align-self:center;font-size:18px;margin:0 4px">→</div>
+    ${fig('?', txt(35,42,'?',22,'#999'))}
+  </div>`,
+  svgOptions:[
+    circle(35,35,25,'#333','#333'),
+    circle(35,35,25),
+    rect(10,10,50,50,'#333','#333'),
+    poly('35,10 60,60 10,60','#333','#333')
+  ],
+  ans:"A", exp:"रिकामा चौकोन → भरलेला चौकोन. त्याच प्रमाणे रिकामे वर्तुळ → भरलेले वर्तुळ."
+},
+{
+  qText:"साधर्म्य पूर्ण करा — ? मध्ये काय येईल?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('',rect(15,15,40,40)+txt(35,75,'मोठा',10,'#555'))}
+    <div class="fig-lbl" style="align-self:center;font-size:14px;margin:0 4px">::</div>
+    ${fig('',rect(22,22,26,26)+txt(35,75,'लहान',10,'#555'))}
+    <div class="fig-lbl" style="align-self:center;font-size:16px;margin:0 8px">→</div>
+    ${fig('',circle(35,35,28)+txt(35,75,'मोठे',10,'#555'))}
+    <div class="fig-lbl" style="align-self:center;font-size:18px;margin:0 4px">→</div>
+    ${fig('?',txt(35,42,'?',22,'#999'))}
+  </div>`,
+  svgOptions:[
+    circle(35,35,15),
+    circle(35,35,28),
+    rect(22,22,26,26),
+    poly('35,15 55,55 15,55')
+  ],
+  ans:"A", exp:"मोठा → लहान हा संबंध. मोठे वर्तुळ → लहान वर्तुळ."
+},
+
+// ── EMBEDDED FIGURE ───────────────────────────────────────
+{
+  qText:"दिलेल्या मोठ्या आकृतीत कोणती छुपी आकृती आहे?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('मोठी आकृती', rect(5,5,60,60) + line(5,5,65,65) + line(65,5,5,65), 80, 80)}
+  </div>`,
+  svgOptions:[
+    circle(35,35,25),
+    poly('35,5 65,65 5,65'),
+    rect(20,20,30,30),
+    hex(35,35,28)
+  ],
+  ans:"B", exp:"चौकोनात कर्ण रेषा काढल्यास त्रिकोण तयार होतो — तो आकृतीत लपलेला आहे."
+},
+{
+  qText:"खालील आकृतीत किती त्रिकोण आहेत (छुपे + उघड)?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('', poly('35,5 65,65 5,65') + line(5,65,65,65) + line(35,5,35,65) + line(5,65,65,65)+ line(20,35,50,35), 80,80)}
+  </div>`,
+  svgOptions:[
+    txt(35,45,'2',30,'#333'),
+    txt(35,45,'3',30,'#333'),
+    txt(35,45,'4',30,'#333'),
+    txt(35,45,'6',30,'#333')
+  ],
+  ans:"C", exp:"मोठा 1 + आतील 2 लहान + 1 उलटा = 4 त्रिकोण एकूण."
+},
+
+// ── PATTERN COMPLETION ────────────────────────────────────
+{
+  qText:"3×3 नमुना पूर्ण करा — ? मध्ये काय?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('', (() => {
+      let s='';
+      const items=[[0,0,'■'],[1,0,'□'],[2,0,'■'],
+                   [0,1,'□'],[1,1,'■'],[2,1,'□'],
+                   [0,2,'■'],[1,2,'□'],[2,2,'?']];
+      items.forEach(([c,r,sym])=>{
+        const x=5+c*23, y=5+r*23;
+        if(sym==='■') s+=rect(x,y,20,20,'#333','#333');
+        else if(sym==='□') s+=rect(x,y,20,20,'none','#333');
+        else s+=txt(x+10,y+15,'?',14,'#999');
+      }); return s;
+    })(), 75, 75)}
+  </div>`,
+  svgOptions:[
+    rect(15,15,40,40,'#333','#333'),
+    rect(15,15,40,40,'none','#333'),
+    circle(35,35,22,'#333','#333'),
+    poly('35,10 60,60 10,60','#333','#333')
+  ],
+  ans:"A", exp:"■ आणि □ आळीपाळीने. शेवटच्या स्थानी ■ (भरलेला) येतो."
+},
+{
+  qText:"नमुना पूर्ण करा — ? मध्ये काय येईल?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('ओळ 1', dot(20,35,6) + dot(35,35,6) + dot(50,35,6))}
+    ${fig('ओळ 2', dot(20,35,6) + dot(50,35,6))}
+    ${fig('ओळ 3', dot(35,35,6))}
+    ${fig('?', txt(35,42,'?',22,'#999'))}
+  </div>`,
+  svgOptions:[
+    txt(35,45,'(रिकामे)',10,'#555'),
+    dot(35,35,6),
+    dot(20,35,6)+dot(50,35,6),
+    dot(20,35,6)+dot(35,35,6)+dot(50,35,6)
+  ],
+  ans:"A", exp:"ठिपके कमी होत आहेत: 3→2→1→0 (रिकामे). ? = रिकामे."
+},
+
+// ── PUNCHED HOLE ─────────────────────────────────────────
+{
+  qText:"चौकोनी कागद खालीलप्रमाणे एकदा दुमडला (उजवी बाजू डाव्यावर) आणि मध्यभागी छिद्र पाडले. उघडल्यावर कसे दिसेल?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('दुमडलेला', (() => {
+      let s = rect(5,5,35,60) + txt(22,35,'✕',14,'#e44');
+      s += line(40,5,40,65,'#aaa',1.5);
+      return s;
+    })(), 80, 75)}
+    <div style="align-self:center;font-size:20px;margin:0 6px">→</div>
+    ${fig('उघडल्यावर?', txt(35,42,'?',22,'#999'))}
+  </div>`,
+  svgOptions:[
+    rect(5,5,60,60) + cross(35,35,5),
+    rect(5,5,60,60) + cross(18,35,5) + cross(52,35,5),
+    rect(5,5,60,60) + cross(35,18,5) + cross(35,52,5),
+    rect(5,5,60,60) + cross(18,18,5) + cross(52,18,5) + cross(18,52,5) + cross(52,52,5)
+  ],
+  ans:"B", exp:"एकदा उजवी बाजू डाव्यावर दुमडली — मध्यभागी छिद्र = उघडल्यावर 2 छिद्रे डाव्या व उजव्या बाजूला."
+},
+{
+  qText:"कागद दोनदा दुमडला (खाली दाखवल्याप्रमाणे) आणि कोपऱ्यात छिद्र पाडले. उघडल्यावर?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('पायरी 1', rect(5,5,60,30) + line(5,35,65,35,'#aaa',1.5) + txt(35,60,'↕ दुमडा',9,'#555'))}
+    ${fig('पायरी 2', rect(5,5,30,30) + line(35,5,35,35,'#aaa',1.5) + txt(35,50,'↔ दुमडा',9,'#555'))}
+    ${fig('छिद्र', rect(5,5,30,30) + cross(12,12,5,'#e44') + txt(35,50,'✕ = छिद्र',9,'#e44'))}
+  </div>`,
+  svgOptions:[
+    rect(5,5,60,60) + cross(12,12,5) + cross(52,12,5) + cross(12,52,5) + cross(52,52,5),
+    rect(5,5,60,60) + cross(12,12,5) + cross(52,12,5),
+    rect(5,5,60,60) + cross(35,35,5),
+    rect(5,5,60,60) + cross(12,12,5)
+  ],
+  ans:"A", exp:"2 घड्या = 4 थर. कोपऱ्यात छिद्र = उघडल्यावर चारही कोपऱ्यांत छिद्रे."
+},
+
+// ── SPACE VISUALISATION ───────────────────────────────────
+{
+  qText:"घन (cube) सर्व बाजूंनी रंगवला आणि 8 समान घनांत कापला. किती लहान घनांना 3 रंगीत बाजू असतील?",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('', (() => {
+      // draw simple 3D cube
+      return `<polygon points="10,40 10,10 50,10 50,40" fill="#dde" stroke="#333" stroke-width="1.5"/>
+        <polygon points="10,40 50,40 60,50 20,50" fill="#bbc" stroke="#333" stroke-width="1.5"/>
+        <polygon points="50,10 60,20 60,50 50,40" fill="#99a" stroke="#333" stroke-width="1.5"/>
+        <line x1="10" y1="10" x2="20" y2="20" stroke="#333" stroke-width="1.5"/>
+        <line x1="50" y1="10" x2="60" y2="20" stroke="#333" stroke-width="1.5"/>
+        <line x1="20" y1="20" x2="60" y2="20" stroke="#333" stroke-width="1.5"/>
+        <line x1="20" y1="20" x2="20" y2="50" stroke="#333" stroke-width="1.5"/>`;
+    })(), 80, 70)}
+  </div>`,
+  svgOptions:[
+    txt(35,45,'4',32,'#333'),
+    txt(35,45,'6',32,'#333'),
+    txt(35,45,'8',32,'#333'),
+    txt(35,45,'12',28,'#333')
+  ],
+  ans:"C", exp:"8 कोपऱ्यावरील घनांना 3 रंगीत बाजू असतात — म्हणून उत्तर 8."
+},
+
+// ── GEOMETRICAL COMPLETION ────────────────────────────────
+{
+  qText:"दिलेल्या आकृतीत ? चा तुकडा जोडून आकृती पूर्ण होईल. योग्य तुकडा निवडा:",
+  svgQuestion:`<div class="fig-wrap">
+    ${fig('अपूर्ण', (() => {
+      // 3/4 circle (missing top-right quadrant)
+      return `<path d="M35,35 L35,10 A25,25 0 0,0 10,35 A25,25 0 0,0 35,60 A25,25 0 0,0 60,35 L35,35" fill="none" stroke="#333" stroke-width="2"/>`;
+    })(), 80, 80)}
+  </div>`,
+  svgOptions:[
+    `<path d="M35,35 L35,10 A25,25 0 0,1 60,35 L35,35" fill="#dde" stroke="#333" stroke-width="2"/>`,
+    `<path d="M35,35 L35,10 A25,25 0 0,0 10,35 L35,35" fill="#dde" stroke="#333" stroke-width="2"/>`,
+    rect(10,10,25,25,'#dde','#333'),
+    poly('35,35 60,35 35,10','#dde','#333')
+  ],
+  ans:"A", exp:"3/4 वर्तुळाला 1/4 वर्तुळ (वरचा उजवा भाग) जोडला की पूर्ण वर्तुळ होते."
 }
 
-function paperCardHTML(p) {
-  const r = results[p.id];
-  const pct = r ? Math.round((r.score/r.max)*100) : 0;
-  const badge = r
-    ? `<span class="badge badge-done">✓ ${r.score}/${Math.round(r.max)}</span>`
-    : `<span class="badge ${SEC_BADGE[p.section]}">Start</span>`;
-  const qs = p.section === 'full' ? '80 questions' : '10 questions';
-  return `<div class="paper-card" onclick="launchPaper('${p.id}')">
-    <div class="pc-top">
-      <div>
-        <div class="pc-title">${p.title}</div>
-        <div class="pc-sub">${qs} · ${p.mins} min · No negative marking</div>
-      </div>${badge}
-    </div>
-    ${r ? `<div class="prog-wrap"><div class="prog-bar" style="width:${pct}%"></div></div>` : ''}
+]; // end makeVisualQs
+}
+
+// ════════════════════════════════════════════════════════════
+// APP STATE
+// ════════════════════════════════════════════════════════════
+let state={testId:null,paper:null,questions:[],current:0,answers:{},timerInt:null,reviewMode:false};
+let results={};
+let streak=0;
+
+try{results=JSON.parse(localStorage.getItem('jnvst_r')||'{}');}catch(e){}
+try{streak=parseInt(localStorage.getItem('jnvst_streak')||'0');}catch(e){}
+
+function saveR(){try{localStorage.setItem('jnvst_r',JSON.stringify(results));}catch(e){}}
+
+// ════════════════════════════════════════════════════════════
+// RENDER HOME
+// ════════════════════════════════════════════════════════════
+function renderHome(){
+  const vals=Object.values(results);
+  document.getElementById('s-done').textContent=vals.length;
+  if(vals.length){
+    const pcts=vals.map(r=>Math.round((r.score/r.max)*100));
+    document.getElementById('s-avg').textContent=Math.round(pcts.reduce((a,b)=>a+b)/pcts.length)+'%';
+    document.getElementById('s-best').textContent=Math.max(...pcts)+'%';
+  }
+  document.getElementById('streak-txt').textContent=
+    streak>0?`${streak} दिवसांची streak — छान!`:'आजची सराव सुरू करा!';
+  ['mat','arith','lang'].forEach(sec=>{
+    document.getElementById(sec+'-list').innerHTML=PAPERS[sec].map(pcHTML).join('');
+  });
+  document.getElementById('mock-list').innerHTML=PAPERS.mock.map(pcHTML).join('');
+}
+
+function pcHTML(p){
+  const r=results[p.id];
+  const pct=r?Math.round((r.score/r.max)*100):0;
+  const qLabel=p.section==='full'?'80 प्रश्न':'10 प्रश्न';
+  const badge=r?`<span class="badge b-done">✓ ${r.score}/${Math.round(r.max)}</span>`
+    :`<span class="badge ${p.section==='arith'?'b-green':p.section==='lang'?'b-amber':'b-blue'}">सुरू करा</span>`;
+  return `<div class="pc" onclick="launchPaper('${p.id}')">
+    <div class="pc-top"><div>
+      <div class="pc-title">${p.title}</div>
+      <div class="pc-sub">${qLabel} · ${p.mins} मिनिटे · नकारात्मक गुण नाहीत</div>
+    </div>${badge}</div>
+    ${r?`<div class="prog-w"><div class="prog-b" style="width:${pct}%"></div></div>`:''}
   </div>`;
 }
 
-async function launchPaper(id) {
-  const paper = ALL_PAPERS.find(p => p.id === id);
-  if (!paper) return;
+// ════════════════════════════════════════════════════════════
+// LAUNCH TEST
+// ════════════════════════════════════════════════════════════
+async function launchPaper(id){
+  const paper=ALL_PAPERS.find(p=>p.id===id);
+  if(!paper)return;
   showPage('page-generating');
-  document.getElementById('gen-title').textContent = `Generating ${paper.title}...`;
-  document.getElementById('gen-sub').textContent = 'AI is creating fresh questions just for you.\nThis takes about 15–20 seconds.';
-  try {
-    const qs = await fetchQuestions(SEC_PROMPTS[paper.section], paper.qs);
-    startTest(paper, qs);
-  } catch(e) {
-    alert('Could not generate test: ' + e.message + '\nPlease check your internet and try again.');
+  document.getElementById('gen-t').textContent=`${paper.title} तयार होत आहे...`;
+  document.getElementById('gen-s').textContent='नवीन प्रश्न तयार होत आहेत.\n15-20 सेकंद प्रतीक्षा करा.';
+  try{
+    let qs;
+    // For MAT papers: mix visual + server questions
+    if(paper.section==='mat'){
+      const visual=makeVisualQs();
+      const shuffled=[...visual].sort(()=>Math.random()-.5);
+      const vCount=Math.min(5,shuffled.length); // 5 visual from bank
+      const vQs=shuffled.slice(0,vCount).map(q=>({...q,isVisual:true,section:'Mental Ability'}));
+      const remaining=paper.qs-vCount;
+      const serverQs=await fetchQs(PROMPTS[paper.section],remaining);
+      qs=[...vQs,...serverQs].sort(()=>Math.random()-.5).slice(0,paper.qs);
+    } else {
+      qs=await fetchQs(PROMPTS[paper.section],paper.qs);
+    }
+    beginTest(paper,qs);
+  }catch(e){
+    alert('चाचणी सुरू करता आली नाही: '+e.message+'\nकृपया पुन्हा प्रयत्न करा.');
     goHome();
   }
 }
 
-async function startDailyTest() {
-  const paper = { id:'daily_'+new Date().toISOString().slice(0,10), title:`Daily Test — ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}`, section:'daily', qs:20, marks:20, mins:24 };
+async function startDailyTest(){
+  const paper={id:'daily_'+new Date().toISOString().slice(0,10),
+    title:`दैनंदिन चाचणी — ${new Date().toLocaleDateString('mr-IN',{day:'numeric',month:'short'})}`,
+    section:'daily',qs:20,marks:20,mins:24};
   showPage('page-generating');
-  document.getElementById('gen-title').textContent = 'Generating Daily Test...';
-  document.getElementById('gen-sub').textContent = '20 fresh mixed questions for today.\nThis takes about 15–20 seconds.';
-  try {
-    const qs = await fetchQuestions(SEC_PROMPTS.daily, 20);
-    startTest(paper, qs);
-  } catch(e) {
-    alert('Could not generate test: ' + e.message);
+  document.getElementById('gen-t').textContent='दैनंदिन चाचणी तयार होत आहे...';
+  try{
+    const visual=makeVisualQs();
+    const vQs=[...visual].sort(()=>Math.random()-.5).slice(0,4)
+      .map(q=>({...q,isVisual:true,section:'Mental Ability'}));
+    const serverQs=await fetchQs(PROMPTS.daily,16);
+    const qs=[...vQs,...serverQs].sort(()=>Math.random()-.5).slice(0,20);
+    beginTest(paper,qs);
+  }catch(e){
+    alert('चाचणी सुरू करता आली नाही: '+e.message);
     goHome();
   }
 }
 
-async function fetchQuestions(prompt, count) {
-  const res = await fetch('/api/generate', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt, count })
+async function fetchQs(prompt,count){
+  const r=await fetch('/api/generate',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({prompt,count})
   });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: res.statusText }));
-    throw new Error(err.error || 'Server error');
-  }
-  const data = await res.json();
-  if (!data.questions || !data.questions.length) throw new Error('Empty response from server');
-  return data.questions;
+  if(!r.ok){const e=await r.json().catch(()=>({error:r.statusText}));throw new Error(e.error||'Server error');}
+  const d=await r.json();
+  if(!d.questions||!d.questions.length)throw new Error('रिकामे उत्तर');
+  return d.questions;
 }
 
-function startTest(paper, questions) {
-  S = { testId: paper.id, paper, questions, current: 0, answers: {}, timerInterval: null, reviewMode: false };
+function beginTest(paper,questions){
+  state={testId:paper.id,paper,questions,current:0,answers:{},timerInt:null,reviewMode:false};
   showPage('page-test');
-  document.getElementById('test-name').textContent = paper.title;
-  renderQuestion();
-  startTimer(paper.mins * 60);
+  document.getElementById('test-nm').textContent=paper.title;
+  renderQ();
+  startTimer(paper.mins*60);
 }
 
-function renderQuestion() {
-  const { questions, current, answers, reviewMode } = S;
-  const q = questions[current];
-  const ans = answers[current];
-  const answered = ans !== undefined;
+// ════════════════════════════════════════════════════════════
+// RENDER QUESTION — with SVG figure support
+// ════════════════════════════════════════════════════════════
+function renderQ(){
+  const {questions,current,answers,reviewMode}=state;
+  const q=questions[current];
+  const ans=answers[current];
+  const answered=ans!==undefined;
 
-  document.getElementById('q-count').textContent = `Q ${current+1} / ${questions.length}`;
-  document.getElementById('test-prog').style.width = Math.round(((current+1)/questions.length)*100) + '%';
-  document.getElementById('btn-prev').style.opacity = current === 0 ? '0.4' : '1';
-  document.getElementById('btn-next').textContent = current === questions.length-1 ? (reviewMode ? 'Done' : 'Finish ✓') : 'Next →';
+  document.getElementById('qcount').textContent=`प्र ${current+1} / ${questions.length}`;
+  document.getElementById('tp-b').style.width=Math.round(((current+1)/questions.length)*100)+'%';
+  document.getElementById('btn-prev').style.opacity=current===0?'0.4':'1';
+  document.getElementById('btn-next').textContent=
+    current===questions.length-1?(reviewMode?'पूर्ण':'समाप्त ✓'):'पुढे →';
 
-  const sec = q.section || SEC_NAMES[S.paper.section] || 'Mental Ability';
-  const badgeCls = sec.includes('Arith') ? 'badge-green' : sec.includes('Lang') ? 'badge-amber' : 'badge-blue';
+  const sec=q.section||'Mental Ability';
+  const badgeCls=sec.includes('Arith')||sec==='अंकगणित'?'b-green':
+    sec.includes('Lang')||sec==='भाषा'?'b-amber':'b-blue';
+  const secLabel=sec.includes('Arith')||sec==='अंकगणित'?'अंकगणित':
+    sec.includes('Lang')||sec==='भाषा'?'भाषा':'मानसिक क्षमता';
 
-  const opts = (q.opts || q.options || []);
-  const correctKey = (q.ans || '').charAt(0).toUpperCase();
+  const correctKey=(q.ans||'').charAt(0).toUpperCase();
 
-  const optsHTML = opts.map((o, i) => {
-    const key = String.fromCharCode(65+i);
-    let cls = 'opt';
-    if (answered || reviewMode) {
-      if (i === ans) cls += key === correctKey ? ' correct' : ' wrong';
-      else if (key === correctKey) cls += ' correct';
-    } else if (i === ans) cls += ' selected';
-    const clickable = !answered && !reviewMode;
-    return `<div class="${cls}" onclick="${clickable ? 'selectOpt('+i+')' : ''}" style="${!clickable?'cursor:default':''}">
-      <span class="opt-key">${key}</span>
-      <span class="opt-text">${o.replace(/^[A-D][.)]\s*/,'')}</span>
-    </div>`;
-  }).join('');
+  // Build options HTML
+  let optsHTML='';
+  if(q.isVisual && q.svgOptions){
+    // Visual options with SVG figures
+    const optKeys=['A','B','C','D'];
+    optsHTML=q.svgOptions.map((svgContent,i)=>{
+      const key=optKeys[i];
+      let cls='opt';
+      if(answered||reviewMode){
+        if(i===ans) cls+=key===correctKey?' correct':' wrong';
+        else if(key===correctKey) cls+=' correct';
+      } else if(i===ans) cls+=' selected';
+      const clickable=!answered&&!reviewMode;
+      return `<div class="${cls}" onclick="${clickable?`selectOpt(${i})`:''}" style="${!clickable?'cursor:default':''}">
+        <span class="opt-key">${key}</span>
+        <div class="opt-inner">${S(70,70,svgContent)}</div>
+      </div>`;
+    }).join('');
+  } else {
+    // Text options
+    const opts=q.opts||q.options||[];
+    optsHTML=opts.map((o,i)=>{
+      const key=String.fromCharCode(65+i);
+      let cls='opt';
+      if(answered||reviewMode){
+        if(i===ans) cls+=key===correctKey?' correct':' wrong';
+        else if(key===correctKey) cls+=' correct';
+      } else if(i===ans) cls+=' selected';
+      const clickable=!answered&&!reviewMode;
+      return `<div class="${cls}" onclick="${clickable?`selectOpt(${i})`:''}" style="${!clickable?'cursor:default':''}">
+        <span class="opt-key">${key}</span>
+        <div class="opt-inner"><span class="opt-text">${o.replace(/^[A-D][.)]\s*/,'')}</span></div>
+      </div>`;
+    }).join('');
+  }
 
-  const expHTML = (answered || reviewMode) && q.exp
-    ? `<div class="explain"><strong>Explanation:</strong> ${q.exp}</div>` : '';
+  const expHTML=(answered||reviewMode)&&q.exp
+    ?`<div class="explain"><strong>स्पष्टीकरण:</strong> ${q.exp}</div>`:'';
 
-  document.getElementById('q-area').innerHTML = `
-    <span class="sec-tag ${badgeCls}">${sec}</span>
-    <div class="q-text">Q${current+1}. ${q.q || q.question}</div>
-    <div class="options">${optsHTML}</div>
-    ${expHTML}
-  `;
+  // Passage for language questions
+  let passageHTML='';
+  const qText=q.q||q.question||q.qText||'';
+  if(qText.includes('📖 उतारा:')&&qText.includes('प्रश्न:')){
+    const parts=qText.split('प्रश्न:');
+    const passageText=parts[0].replace('📖 उतारा:','').replace(/"/g,'').trim();
+    const questionText=parts[1].trim();
+    passageHTML=`<div class="passage-box">📖 <strong>उतारा वाचा:</strong><br><br>${passageText}</div>`;
+    document.getElementById('q-area').innerHTML=`
+      <span class="sec-tag ${badgeCls}">${secLabel}</span>
+      ${passageHTML}
+      <div class="q-text">प्र${current+1}. ${questionText}</div>
+      ${q.isVisual&&q.svgQuestion?q.svgQuestion:''}
+      <div class="options">${optsHTML}</div>
+      ${expHTML}`;
+  } else {
+    document.getElementById('q-area').innerHTML=`
+      <span class="sec-tag ${badgeCls}">${secLabel}</span>
+      <div class="q-text">प्र${current+1}. ${q.qText||qText}</div>
+      ${q.isVisual&&q.svgQuestion?q.svgQuestion:''}
+      <div class="options">${optsHTML}</div>
+      ${expHTML}`;
+  }
   renderDots();
 }
 
-function renderDots() {
-  const { questions, current, answers, reviewMode } = S;
-  const correctKey = q => (q.ans || '').charAt(0).toUpperCase();
-  document.getElementById('dot-row').innerHTML = questions.map((q,i) => {
-    let cls = 'dot';
-    if (i === current) cls += ' current';
-    if (answers[i] !== undefined) {
-      if (reviewMode) {
-        const k = String.fromCharCode(65+answers[i]);
-        cls += k === correctKey(q) ? ' correct' : ' wrong';
-      } else cls += ' answered';
+function renderDots(){
+  const {questions,current,answers,reviewMode}=state;
+  document.getElementById('dot-row').innerHTML=questions.map((q,i)=>{
+    let cls='dot';
+    if(i===current)cls+=' current';
+    if(answers[i]!==undefined){
+      if(reviewMode){
+        const ck=(q.ans||'').charAt(0).toUpperCase();
+        const k=String.fromCharCode(65+answers[i]);
+        cls+=k===ck?' correct':' wrong';
+      }else cls+=' answered';
     }
     return `<div class="${cls}" onclick="jumpQ(${i})">${i+1}</div>`;
   }).join('');
 }
 
-function selectOpt(i) { S.answers[S.current] = i; renderQuestion(); }
-function nextQ() {
-  if (S.current < S.questions.length-1) { S.current++; renderQuestion(); }
-  else if (S.reviewMode) goHome();
+function selectOpt(i){state.answers[state.current]=i;renderQ();}
+function nextQ(){
+  if(state.current<state.questions.length-1){state.current++;renderQ();}
+  else if(state.reviewMode)goHome();
   else finishTest();
 }
-function prevQ() { if (S.current > 0) { S.current--; renderQuestion(); } }
-function jumpQ(i) { S.current = i; renderQuestion(); }
+function prevQ(){if(state.current>0){state.current--;renderQ();}}
+function jumpQ(i){state.current=i;renderQ();}
 
-function finishTest() {
-  clearInterval(S.timerInterval);
-  const { questions, answers, paper } = S;
-  let correct = 0;
-  const secMap = {};
-  questions.forEach((q, i) => {
-    const sec = q.section || SEC_NAMES[paper.section] || 'Mental Ability';
-    if (!secMap[sec]) secMap[sec] = { correct:0, total:0 };
+function finishTest(){
+  clearInterval(state.timerInt);
+  const{questions,answers,paper}=state;
+  let correct=0; const secMap={};
+  questions.forEach((q,i)=>{
+    const sec=q.section||'Mental Ability';
+    if(!secMap[sec])secMap[sec]={correct:0,total:0};
     secMap[sec].total++;
-    const k = answers[i] !== undefined ? String.fromCharCode(65+answers[i]) : '';
-    const ck = (q.ans||'').charAt(0).toUpperCase();
-    if (k === ck) { correct++; secMap[sec].correct++; }
+    const k=answers[i]!==undefined?String.fromCharCode(65+answers[i]):'';
+    const ck=(q.ans||'').charAt(0).toUpperCase();
+    if(k===ck){correct++;secMap[sec].correct++;}
   });
-  const score = Math.round((correct/questions.length)*paper.marks);
-  const max = paper.marks;
-  results[paper.id] = { score, max, date: new Date().toISOString() };
-  save();
-  // Update streak
-  const today = new Date().toISOString().slice(0,10);
-  const lastDay = localStorage.getItem('jnvst_last_day');
-  if (lastDay !== today) {
-    streak = lastDay === new Date(Date.now()-86400000).toISOString().slice(0,10) ? streak+1 : 1;
-    localStorage.setItem('jnvst_streak', streak);
-    localStorage.setItem('jnvst_last_day', today);
+  const score=Math.round((correct/questions.length)*paper.marks);
+  results[paper.id]={score,max:paper.marks,date:new Date().toISOString()};
+  saveR();
+  const today=new Date().toISOString().slice(0,10);
+  const last=localStorage.getItem('jnvst_last');
+  if(last!==today){
+    streak=last===new Date(Date.now()-86400000).toISOString().slice(0,10)?streak+1:1;
+    localStorage.setItem('jnvst_streak',streak);
+    localStorage.setItem('jnvst_last',today);
   }
-  showResults(score, max, correct, questions.length, secMap);
+  showResults(score,paper.marks,correct,questions.length,secMap);
 }
 
-function showResults(score, max, correct, total, secMap) {
+function showResults(score,max,correct,total,secMap){
   showPage('page-result');
-  document.getElementById('result-paper-name').textContent = S.paper.title;
-  document.getElementById('score-big').textContent = Math.round(score);
-  document.getElementById('score-max').textContent = Math.round(max);
-  const pct = Math.round((score/max)*100);
-  const v = pct>=90?'🏆 Excellent! Exam ready!' : pct>=75?'👍 Good job! Keep it up.' : pct>=60?'💪 Improving! Practice more.' : '📚 Keep going! Practice makes perfect.';
-  document.getElementById('verdict').textContent = `${correct}/${total} correct · ${v}`;
-  document.getElementById('sec-breakdown').innerHTML = Object.entries(secMap).map(([name,v]) => {
-    const p = Math.round((v.correct/v.total)*100);
-    const cls = p>=75?'pct-good':p>=50?'pct-ok':'pct-bad';
-    return `<div class="sec-score-row"><div class="sec-score-name">${name}</div><div style="display:flex;gap:8px;align-items:center"><div class="sec-score-val">${v.correct}/${v.total}</div><div class="sec-score-pct ${cls}">${p}%</div></div></div>`;
-  }).join('') || `<div class="sec-score-row"><div class="sec-score-name">Total</div><div class="sec-score-val">${correct}/${total}</div></div>`;
+  document.getElementById('res-nm').textContent=state.paper.title;
+  document.getElementById('sc-big').textContent=Math.round(score);
+  document.getElementById('sc-max').textContent=Math.round(max);
+  const pct=Math.round((score/max)*100);
+  const v=pct>=90?'🏆 उत्कृष्ट! परीक्षेसाठी तयार!':pct>=75?'👍 चांगले! आणखी सराव करा.':
+    pct>=60?'💪 सुधारत आहात! सराव सुरू ठेवा.':'📚 अजून सराव आवश्यक — हिम्मत ठेवा!';
+  document.getElementById('verdict').textContent=`${correct}/${total} बरोबर · ${v}`;
+  document.getElementById('sec-bd').innerHTML=Object.entries(secMap).map(([nm,v])=>{
+    const p=Math.round((v.correct/v.total)*100);
+    const cls=p>=75?'pct-g':p>=50?'pct-o':'pct-b';
+    return `<div class="ss-row"><div class="ss-nm">${nm}</div>
+      <div style="display:flex;gap:7px;align-items:center">
+        <span style="font-size:12px;color:var(--muted)">${v.correct}/${v.total}</span>
+        <span class="${cls}" style="font-size:12px;font-weight:700">${p}%</span>
+      </div></div>`;
+  }).join('')||`<div class="ss-row"><div class="ss-nm">एकूण</div><div style="font-size:12px;color:var(--muted)">${correct}/${total}</div></div>`;
 }
 
-function reviewAnswers() {
-  S.reviewMode = true;
-  S.current = 0;
+function reviewAns(){
+  state.reviewMode=true;state.current=0;
   showPage('page-test');
-  document.getElementById('test-name').textContent = 'Reviewing: ' + S.paper.title;
-  document.getElementById('timer').textContent = '—';
-  renderQuestion();
+  document.getElementById('test-nm').textContent='उत्तरे तपासा: '+state.paper.title;
+  document.getElementById('timer').textContent='—';
+  renderQ();
 }
 
-function startTimer(secs) {
-  clearInterval(S.timerInterval);
-  let rem = secs;
-  const el = document.getElementById('timer');
-  S.timerInterval = setInterval(() => {
+function startTimer(secs){
+  clearInterval(state.timerInt);
+  let rem=secs;
+  const el=document.getElementById('timer');
+  state.timerInt=setInterval(()=>{
     rem--;
-    const m = Math.floor(rem/60), s = rem%60;
-    el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-    el.className = 'timer' + (rem < 60 ? ' warn' : '');
-    if (rem <= 0) { clearInterval(S.timerInterval); finishTest(); }
-  }, 1000);
+    const m=Math.floor(rem/60),s=rem%60;
+    el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    el.className='timer'+(rem<60?' warn':'');
+    if(rem<=0){clearInterval(state.timerInt);finishTest();}
+  },1000);
 }
 
-function confirmExit() {
-  if (confirm('Exit test? Your progress will be lost.')) { clearInterval(S.timerInterval); goHome(); }
+function confirmExit(){
+  if(confirm('चाचणी सोडायची? प्रगती जतन होणार नाही.'))
+    {clearInterval(state.timerInt);goHome();}
 }
-
-function goHome() {
-  showPage('page-home');
-  renderHome();
-}
-
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+function goHome(){showPage('page-home');renderHome();}
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
 
-let activeTab = 'home';
-function showBottomTab(tab, btn) {
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+let activeTab='home';
+function showTab(tab,btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('page-home').querySelector('.scroll').style.display = tab === 'home' ? '' : 'none';
-  document.getElementById('tab-progress').style.display = tab === 'progress' ? 'block' : 'none';
-  document.getElementById('tab-info').style.display = tab === 'info' ? 'block' : 'none';
-  if (tab === 'progress') renderProgress();
+  const hs=document.getElementById('home-scroll');
+  hs.style.display=tab==='home'?'':'none';
+  document.getElementById('tab-progress').style.display=tab==='progress'?'block':'none';
+  document.getElementById('tab-info').style.display=tab==='info'?'block':'none';
+  if(tab==='progress')renderProgress();
 }
 
-function renderProgress() {
-  const allDone = ALL_PAPERS.filter(p => results[p.id]);
-  if (!allDone.length) {
-    document.getElementById('progress-content').innerHTML = '<div class="empty">No tests completed yet.<br>Start practicing to see your progress here!</div>';
+function renderProgress(){
+  const allDone=ALL_PAPERS.filter(p=>results[p.id]);
+  if(!allDone.length){
+    document.getElementById('prog-content').innerHTML=
+      '<div style="text-align:center;padding:40px;color:var(--muted);font-size:13px">अजून कोणतीही चाचणी पूर्ण केली नाही.<br>सराव सुरू करा!</div>';
     return;
   }
-  const bySection = { mat:[], arith:[], lang:[], full:[], daily:[] };
-  allDone.forEach(p => {
-    const r = results[p.id];
-    const pct = Math.round((r.score/r.max)*100);
-    (bySection[p.section] = bySection[p.section]||[]).push(pct);
+  const byS={mat:[],arith:[],lang:[],full:[],daily:[]};
+  allDone.forEach(p=>{
+    const r=results[p.id];
+    const pct=Math.round((r.score/r.max)*100);
+    (byS[p.section]=byS[p.section]||[]).push(pct);
   });
-  let html = '';
-  Object.entries({mat:'🧠 Mental Ability',arith:'🔢 Arithmetic',lang:'📖 Language',full:'📝 Full Mock',daily:'📅 Daily Tests'}).forEach(([sec,label]) => {
-    const arr = bySection[sec];
-    if (!arr||!arr.length) return;
-    const avg = Math.round(arr.reduce((a,b)=>a+b)/arr.length);
-    const best = Math.max(...arr);
-    html += `<div class="info-card">
-      <h3>${label}</h3>
-      <div class="info-row"><span class="label">Tests done</span><span class="val">${arr.length}</span></div>
-      <div class="info-row"><span class="label">Average score</span><span class="val ${avg>=75?'pct-good':avg>=50?'pct-ok':'pct-bad'}">${avg}%</span></div>
-      <div class="info-row"><span class="label">Best score</span><span class="val pct-good">${best}%</span></div>
-      <div class="prog-wrap" style="margin-top:8px"><div class="prog-bar" style="width:${avg}%"></div></div>
+  let html='';
+  [['mat','🧠 मानसिक क्षमता'],['arith','🔢 अंकगणित'],['lang','📖 भाषा'],
+   ['full','📝 संपूर्ण चाचणी'],['daily','📅 दैनंदिन']].forEach(([sec,label])=>{
+    const arr=byS[sec]; if(!arr||!arr.length)return;
+    const avg=Math.round(arr.reduce((a,b)=>a+b)/arr.length);
+    const best=Math.max(...arr);
+    const cls=avg>=75?'pct-g':avg>=50?'pct-o':'pct-b';
+    html+=`<div class="info-card"><h3>${label}</h3>
+      <div class="info-row"><span class="lbl">चाचण्या</span><span class="val">${arr.length}</span></div>
+      <div class="info-row"><span class="lbl">सरासरी</span><span class="val ${cls}">${avg}%</span></div>
+      <div class="info-row"><span class="lbl">सर्वोत्तम</span><span class="val pct-g">${best}%</span></div>
+      <div class="prog-w" style="margin-top:7px"><div class="prog-b" style="width:${avg}%"></div></div>
     </div>`;
   });
-  document.getElementById('progress-content').innerHTML = html;
+  document.getElementById('prog-content').innerHTML=html;
 }
 
-// PWA service worker
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
-}
-
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 renderHome();
 </script>
 </body>
