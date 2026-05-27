@@ -108,14 +108,17 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sa
 .sec-tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;
   border-radius:20px;margin-bottom:9px}
 .q-text{font-size:14px;font-weight:600;line-height:1.6;color:var(--text);margin-bottom:4px}
+.svg-wrap{margin:10px 0 14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svg-wrap svg{width:100% !important;min-width:280px;height:auto !important;display:block;
+  border-radius:8px;border:1px solid var(--border);background:var(--bg);padding:4px}
 
 /* SVG FIGURE DISPLAY */
 .fig-wrap{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px;
   justify-content:center;align-items:flex-end}
 .fig-item{display:flex;flex-direction:column;align-items:center;gap:4px}
 .fig-lbl{font-size:11px;font-weight:700;color:var(--muted)}
-.fig-item svg{border:1px solid var(--border);border-radius:6px;background:var(--bg);
-  display:block}
+.fig-item svg{border:1.5px solid var(--border);border-radius:8px;background:var(--bg);
+  display:block;min-height:80px}
 
 /* OPTIONS */
 .options{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
@@ -133,7 +136,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sa
 .opt-inner{display:flex;flex-direction:column;gap:4px;flex:1}
 .opt-text{font-size:13px;color:var(--text);line-height:1.5}
 /* SVG inside option */
-.opt-inner svg{border:1px solid var(--border);border-radius:5px;background:var(--bg)}
+.opt-inner svg{border:1.5px solid var(--border);border-radius:6px;background:var(--bg);min-height:70px}
 
 .explain{background:var(--bg2);border-left:3px solid var(--blue);padding:9px 11px;
   border-radius:0 var(--radius) var(--radius) 0;font-size:12px;color:var(--muted);
@@ -859,6 +862,8 @@ function renderQ(){
     sec.includes('Lang')||sec==='भाषा'?'भाषा':'मानसिक क्षमता';
 
   const correctKey=(q.ans||'').charAt(0).toUpperCase();
+  // SVG figure — medium size display
+  const svgHTML = q.svg ? `<div class="svg-wrap">${q.svg}</div>` : '';
 
   // Build options HTML
   let optsHTML='';
@@ -875,7 +880,7 @@ function renderQ(){
       const clickable=!answered&&!reviewMode;
       return `<div class="${cls}" onclick="${clickable?`selectOpt(${i})`:''}" style="${!clickable?'cursor:default':''}">
         <span class="opt-key">${key}</span>
-        <div class="opt-inner">${S(70,70,svgContent)}</div>
+        <div class="opt-inner">${S(90,90,svgContent)}</div>
       </div>`;
     }).join('');
   } else {
@@ -911,14 +916,13 @@ function renderQ(){
       <span class="sec-tag ${badgeCls}">${secLabel}</span>
       ${passageHTML}
       <div class="q-text">प्र${current+1}. ${questionText}</div>
-      ${q.isVisual&&q.svgQuestion?q.svgQuestion:''}
       <div class="options">${optsHTML}</div>
       ${expHTML}`;
   } else {
     document.getElementById('q-area').innerHTML=`
       <span class="sec-tag ${badgeCls}">${secLabel}</span>
       <div class="q-text">प्र${current+1}. ${q.qText||qText}</div>
-      ${q.isVisual&&q.svgQuestion?q.svgQuestion:''}
+      ${svgHTML}
       <div class="options">${optsHTML}</div>
       ${expHTML}`;
   }

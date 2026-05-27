@@ -21,8 +21,8 @@ const S = {
     `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="${anchor}" fill="#222" font-family="Arial">${t}</text>`,
   arrow: (x1,y1,x2,y2,col='#222') =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2" marker-end="url(#arr)"/>`,
-  wrap: (content, w=320, h=90) =>
-    `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;background:transparent">
+  wrap: (content, w=380, h=110) =>
+    `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-height:90px;max-width:100%;display:block;background:transparent">
       <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
         <path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>
       ${content}</svg>`
@@ -338,7 +338,7 @@ const MAT = [
     dirs.forEach(([d,l],i)=>{
       out+=arrowSVG(215+i*30,15,d,['A','B','C','D'][i]);
     });
-    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,338,72);
+    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,460,100);
   })(),
   opts:["A) ↓","B) ↑","C) ←","D) →"],
   ans:"C",
@@ -363,11 +363,11 @@ const MAT = [
     out+=S.box(278,28,42,30,'none','#222',2); out+=S.text(299,78,'C',11);
     out+=`<polygon points="336,62 321,22 351,22" fill="none" stroke="#222" stroke-width="2"/>`;
     out+=S.text(336,78,'D',11);
-    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,360,84);
+    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,490,110);
   })(),
   opts:["A) हिरा (◇ — 45° फिरवलेला चौकोन)","B) चौकोन (तसाच)","C) आयत","D) त्रिकोण"],
-  ans:"A",
-  exp:"△ उलटवल्यास ▽. तसेच □ ला 45° फिरवल्यास ◇ (हिरा). उत्तर A."
+  ans:"B",
+  exp:"△ वरून खाली उलटवल्यास ▽ होतो. परंतु □ (चौकोन) वरून खाली उलटवला तरी तोच □ दिसतो — कारण चौकोन चारही बाजूंनी सारखा असतो. उत्तर B."
 },
 
 // ── FIGURE SERIES (8 questions) ──────────────────────────────────
@@ -416,7 +416,7 @@ const MAT = [
     });
     out+=S.box(254,8,66,66,'#fffbe6','#e0a000',2);
     out+=S.text(287,48,'?',28); out+=S.text(287,82,'?',11);
-    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,332,88);
+    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,450,120);
   })(),
   opts:["A) ↑ (वरचा बाण)","B) ↓ (खालचा बाण)","C) → (उजवा बाण)","D) ← (डावा बाण)"],
   ans:"D",
@@ -450,28 +450,28 @@ const MAT = [
 
 // ── MIRROR IMAGE (8 questions) ───────────────────────────────────
 {
-  q:"दिलेल्या आकृतीचे उभ्या आरशातील प्रतिबिंब कोणते?",
+  q:"दिलेल्या अक्षराचे उभ्या आरशातील प्रतिबिंब कोणते?",
   svg: (() => {
     let out='';
-    // Original: P shape (opens right)
-    out+=`<text x="4" y="13" font-size="11" fill="#555" font-family="Arial">दिलेली:</text>`;
-    out+=`<text x="38" y="58" font-size="42" font-family="Arial" fill="#222">P</text>`;
-    out+=S.line(80,5,80,82,'#bbb',1.5);
-    out+=`<text x="82" y="13" font-size="11" fill="#555" font-family="Arial">पर्याय:</text>`;
-    // A=q, B=P, C=b, D=d
-    const chars=['q','P','b','d'];
-    const correct='q'; // mirror of P is q
-    chars.forEach((c,i)=>{
-      const ox=92+i*60;
-      out+=S.box(ox,18,52,52,'#f8f8f8','#888',1);
-      out+=`<text x="${ox+14}" y="${56}" font-size="32" font-family="Arial" fill="#222">${c}</text>`;
-      out+=S.text(ox+26,80,['A','B','C','D'][i],12);
+    // Original: 'b' — loop opens to RIGHT side
+    // Vertical mirror flips left-right → loop goes to LEFT = 'd'
+    out+=`<text x="4" y="14" font-size="12" fill="#185FA5" font-family="Arial" font-weight="bold">दिलेले अक्षर →</text>`;
+    out+=`<rect x="10" y="18" width="70" height="70" fill="#e8f4ff" stroke="#185FA5" stroke-width="2"/>`;
+    out+=`<text x="24" y="76" font-size="56" font-family="serif" fill="#222">b</text>`;
+    out+=`<line x1="90" y1="5" x2="90" y2="95" stroke="#ccc" stroke-width="2" stroke-dasharray="5,3"/>`;
+    out+=`<text x="96" y="14" font-size="11" fill="#555" font-family="Arial">आरसा प्रतिबिंब कोणते?</text>`;
+    // A=d (CORRECT: b mirrored = d), B=p, C=b (same, wrong), D=q
+    [['d','#e8ffe8','#2d6a1f'],['p','#f8f8f8','#888'],['b','#f8f8f8','#888'],['q','#f8f8f8','#888']].forEach(([c,bg,br],i)=>{
+      const ox=96+i*64;
+      out+=`<rect x="${ox}" y="18" width="58" height="70" fill="${bg}" stroke="${br}" stroke-width="${i===0?2:1}"/>`;
+      out+=`<text x="${ox+12}" y="${76}" font-size="52" font-family="serif" fill="#222">${c}</text>`;
+      out+=`<text x="${ox+29}" y="${96}" font-size="12" text-anchor="middle" fill="#333" font-family="Arial">${['A','B','C','D'][i]}</text>`;
     });
-    return S.wrap(out,338,86);
+    return S.wrap(out,360,100);
   })(),
-  opts:["A) q","B) P (तसेच)","C) b","D) d"],
+  opts:["A) d","B) p","C) b (तसाच)","D) q"],
   ans:"A",
-  exp:"'P' चे उभ्या आरशातील प्रतिबिंब 'q' असते — डावी-उजवी उलटते."
+  exp:"'b' मध्ये गोल भाग उजव्या बाजूला आहे. उभ्या आरशात डावी-उजवी बदलते — गोल भाग डावीकडे जातो = 'd'. उत्तर A."
 },
 {
   q:"दिलेल्या बाणाचे आरशातील प्रतिबिंब कोणते?",
@@ -491,7 +491,7 @@ const MAT = [
       out+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#222" stroke-width="2.5" marker-end="url(#arr)"/>`;
       out+=S.text([118,188,240,300][i],82,lbl,12);
     });
-    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,330,88);
+    return S.wrap(`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#222"/></marker></defs>${out}`,450,120);
   })(),
   opts:["A) ← (डावा बाण)","B) → (उजवा बाण)","C) ↑ (वरचा बाण)","D) ↓ (खालचा बाण)"],
   ans:"A",
