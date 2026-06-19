@@ -426,7 +426,7 @@ function renderQ(){
   document.getElementById('bnx').textContent=cur===qs.length-1?(rev?'पूर्ण':'समाप्त ✓'):'पुढे →';
 
   const sec=q.section||'Mental Ability';
-  const sc=sec.includes('Arith')||sec==='अंकगणित'?'ba bg':'bg':sec.includes('Lang')||sec==='भाषा'?'ba':'bb';
+  const sc=sec.includes('Arith')||sec==='अंकगणित'?'bg':sec.includes('Lang')||sec==='भाषा'?'ba':'bb';
   const sl=sec.includes('Arith')||sec==='अंकगणित'?'अंकगणित':sec.includes('Lang')||sec==='भाषा'?'भाषा':'मानसिक क्षमता';
   const ck=(q.ans||'').charAt(0).toUpperCase();
 
@@ -557,7 +557,7 @@ function showPage(id){
   document.getElementById(id).classList.add('on');
 }
 
-let _tab='home';
+
 function showTab(tab,btn){
   document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
