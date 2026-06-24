@@ -836,9 +836,9 @@ export default function handler(req,res){
     const arith=pick(ARITH,6).map(q=>({...q,section:'Arithmetic'}));
     const lang=getLangQs(1).slice(0,6);
     questions=[...mat,...arith,...lang];
-  } else if(prompt.includes('Arithmetic')||prompt.includes('अंकगणित')){
+  } else if(prompt.includes('Arithmetic')||prompt.includes('अंकगणित')||prompt.includes('arith')){
     questions=pick(ARITH,n);
-  } else if(prompt.includes('Language')||prompt.includes('भाषा')){
+  } else if(prompt.includes('Language')||prompt.includes('भाषा')||prompt.includes('lang')||prompt.includes('Marathi')||prompt.includes('comprehension')){
     questions=getLangQs(Math.ceil(n/5)).slice(0,n);
   } else {
     questions=getBalancedMAT(n).map(q=>({...q,section:'Mental Ability'}));
