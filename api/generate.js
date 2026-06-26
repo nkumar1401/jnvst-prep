@@ -8,7 +8,7 @@ const S = {
   c:(cx,cy,r,f='none',s='#111',sw=2)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`,
   p:(pts,f='none',s='#111',sw=2)=>`<polygon points="${pts}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`,
   l:(x1,y1,x2,y2,s='#111',w=2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s}" stroke-width="${w}"/>`,
-  t:(x,y,txt,sz=12,f='#111',a='middle')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${f}" text-anchor="${a}" font-family="Arial">${txt}</text>`,
+  t:(x,y,txt,sz=12,f='#111',a='middle')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${f}" text-anchor="${a}" font-family="'Noto Sans Devanagari',Arial">${txt}</text>`,
   dot:(cx,cy,r=4,f='#111')=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"/>`,
   arr:(x1,y1,x2,y2,col='#111')=>{
     const dx=x2-x1,dy=y2-y1,d=Math.sqrt(dx*dx+dy*dy)||1;
@@ -137,10 +137,10 @@ svg:(()=>{
   };
   const Q=[1,0,0,1]; // TL black, TR white, BL white, BR black
   let o='';
-  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृती</text>`;
+  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृती</text>`;
   o+=QB(5,18,88); o+=draw2x2(5,18,Q);
   o+=S.l(100,5,100,115,'#999',1.5);
-  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या</text>`;
+  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या</text>`;
   const pats=[[1,0,0,1],[0,1,0,1],[0,1,1,0],[1,1,0,0]];
   // C matches Q
   pats.forEach((p,i)=>{const x=105+i*98;const ok=i===0;o+=OB(x,18,88,ok);o+=draw2x2(x,18,p);o+=OL(x,18,88,i);});
@@ -166,10 +166,10 @@ svg:(()=>{
   };
   // Q: dot at top (270°), square at bottom (90°)
   let o='';
-  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृती</text>`;
+  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृती</text>`;
   o+=QB(5,18,88); o+=drawSpoke(5,18,270,90);
   o+=S.l(100,5,100,115,'#999',1.5);
-  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या</text>`;
+  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या</text>`;
   // A: dot right(0°) sq bottom(90°)  B: dot top(270°) sq left(180°)  C: dot top(270°) sq bottom(90°)=CORRECT  D: dot bottom(90°) sq top(270°)
   const opts2=[[0,90],[270,180],[270,90],[90,270]];
   opts2.forEach(([d,sq],i)=>{const x=105+i*98;const ok=i===2;o+=OB(x,18,88,ok);o+=drawSpoke(x,18,d,sq);o+=OL(x,18,88,i);});
@@ -199,10 +199,10 @@ svg:(()=>{
     return s;
   };
   let o='';
-  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृती</text>`;
+  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृती</text>`;
   o+=QB(5,18,88); o+=drawR7(5,18,0);
   o+=S.l(100,5,100,115,'#999',1.5);
-  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या</text>`;
+  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या</text>`;
   [0,1,2,3].forEach((v,i)=>{const x=105+i*98;o+=OB(x,18,88,v===0);o+=drawR7(x,18,v);o+=OL(x,18,88,i);});
   return S.w(o,500,122);
 })(),
@@ -226,10 +226,10 @@ svg:(()=>{
     return s;
   };
   let o='';
-  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृती</text>`;
+  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृती</text>`;
   o+=QB(5,18,88); o+=drawLines(5,18,0);
   o+=S.l(100,5,100,115,'#999',1.5);
-  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या</text>`;
+  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या</text>`;
   [1,0,2,3].forEach((v,i)=>{const x=105+i*98;o+=OB(x,18,88,v===0);o+=drawLines(x,18,v);o+=OL(x,18,88,i);});
   return S.w(o,500,122);
 })(),
@@ -247,7 +247,7 @@ const B3=[
 svg:(()=>{
   // Q figure: 3 nested squares visible + filled centre + TOP-RIGHT missing
   let o='';
-  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृती</text>`;
+  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृती</text>`;
   o+=QB(5,18,88);
   // Draw nested squares with top-right quadrant grayed out
   o+=S.r(5+6,18+6,76,76);
@@ -258,7 +258,7 @@ svg:(()=>{
   o+=`<rect x="${5+44}" y="${18+6}" width="38" height="38" fill="#ddd" stroke="#999" stroke-width="1" stroke-dasharray="4,2"/>`;
   o+=S.t(5+63,18+29,'?',14,'#888');
   o+=S.l(100,5,100,115,'#999',1.5);
-  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या</text>`;
+  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या</text>`;
   // Options: A=correct(2 nested small squares top-right), B=wrong orientation, C=wrong size, D=wrong position
   const drawOpt=(x,y,v)=>{
     if(v===0) return S.r(x+4,y+4,40,40)+S.r(x+14,y+14,20,20); // correct: 2 nested top-left area
@@ -276,7 +276,7 @@ exp:"प्रश्न आकृती: एकमेकांमध्ये 4 
 {q:"डाव्या बाजूस प्रश्न आकृती दिलेली आहे. त्यातील एक भाग गाळलेला (?) आहे. गाळलेल्या भागात कोणती आकृती बसेल ते उत्तर आकृत्यांमधून शोधा.",
 svg:(()=>{
   let o='';
-  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृती</text>`;
+  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृती</text>`;
   o+=QB(5,18,88);
   const cx=5+44, cy=18+44;
   // Both diagonals
@@ -291,7 +291,7 @@ svg:(()=>{
   o+=`<polygon points="${5+82},${18+6} ${5+82},${18+82} ${cx},${cy}" fill="#ddd" stroke="#999" stroke-width="1" stroke-dasharray="4,2"/>`;
   o+=S.t(5+70,18+44,'?',13,'#888');
   o+=S.l(100,5,100,115,'#999',1.5);
-  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या</text>`;
+  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या</text>`;
   const drawOpt=(x,y,v)=>{
     const mx=x+44,my=y+44;
     if(v===0) return S.p(`${x+76},${y+6} ${x+76},${y+82} ${mx},${my}`,'none','#111',2); // correct: right empty triangle
@@ -309,7 +309,7 @@ exp:"प्रश्न आकृती: चौकोनात X-रेषा �
 {q:"डाव्या बाजूस प्रश्न आकृती दिलेली आहे. त्यातील एक भाग गाळलेला (?) आहे. गाळलेल्या भागात कोणती आकृती बसेल ते उत्तर आकृत्यांमधून शोधा.",
 svg:(()=>{
   let o='';
-  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृती</text>`;
+  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृती</text>`;
   o+=QB(5,18,88);
   // Outer square, divider lines, some triangles filled in alternating pattern
   o+=S.r(5+6,18+6,76,76);
@@ -328,7 +328,7 @@ svg:(()=>{
   o+=`<rect x="${5+6}" y="${18+44}" width="38" height="38" fill="#ddd" stroke="#999" stroke-width="1" stroke-dasharray="4,2"/>`;
   o+=S.t(5+25,18+66,'?',13,'#888');
   o+=S.l(100,5,100,115,'#999',1.5);
-  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या</text>`;
+  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या</text>`;
   const drawOpt=(x,y,v)=>{
     if(v===0) // correct: BL quad with diagonal + empty triangle
       return S.r(x+4,y+4,40,40)+S.l(x+4,y+44,x+44,y+4)+S.p(`${x+4},${y+4} ${x+44},${y+4} ${x+4},${y+44}`,'none','#111');
@@ -348,7 +348,7 @@ exp:"प्रश्न आकृती: 4 भागांत विभागल
 {q:"डाव्या बाजूस प्रश्न आकृती दिलेली आहे. त्यातील एक भाग गाळलेला (?) आहे. गाळलेल्या भागात कोणती आकृती बसेल ते उत्तर आकृत्यांमधून शोधा.",
 svg:(()=>{
   let o='';
-  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृती</text>`;
+  o+=`<text x="5" y="14" font-size="12" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृती</text>`;
   o+=QB(5,18,88);
   // Large square divided: top-left=small square, top-right=wide rect, bottom-left=thin tall rect, bottom-right=MISSING
   o+=S.r(5+6,18+6,76,76); // outer
@@ -359,7 +359,7 @@ svg:(()=>{
   o+=`<rect x="${5+26}" y="${18+26}" width="56" height="56" fill="#ddd" stroke="#999" stroke-width="1" stroke-dasharray="4,2"/>`;
   o+=S.t(5+54,18+56,'?',13,'#888');
   o+=S.l(100,5,100,115,'#999',1.5);
-  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या</text>`;
+  o+=`<text x="105" y="14" font-size="12" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या</text>`;
   const drawOpt=(x,y,v)=>{
     if(v===0) return S.r(x+6,y+32,56,24,'none','#111'); // correct: wide bottom rect
     if(v===1) return S.r(x+6,y+6,76,76,'none','#111'); // wrong: whole square
@@ -401,10 +401,10 @@ svg:(()=>{
     return s;
   };
   let o='';
-  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृत्या (मालिका):</text>`;
+  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृत्या (मालिका):</text>`;
   for(let i=0;i<4;i++){o+=draw(5+i*96,16,i);}
   o+=S.l(393,5,393,108,'#999',1.5);
-  o+=`<text x="398" y="13" font-size="11" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
+  o+=`<text x="398" y="13" font-size="11" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
   // Options: A=correct(3 triangles arranged), B=wrong, C=wrong, D=wrong
   const drawOpt=(x,y,v)=>{
     let s=OB(x,y,88,v===0);
@@ -454,10 +454,10 @@ svg:(()=>{
     return s;
   };
   let o='';
-  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृत्या (मालिका):</text>`;
+  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृत्या (मालिका):</text>`;
   for(let i=0;i<4;i++) o+=draw(5+i*96,16,i);
   o+=S.l(393,5,393,108,'#999',1.5);
-  o+=`<text x="398" y="13" font-size="11" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
+  o+=`<text x="398" y="13" font-size="11" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
   const drawOpt=(x,y,v)=>{
     let s=OB(x,y,88,v===0);
     s+=S.c(x+44,y+50,30)+S.l(x+14,y+50,x+74,y+50)+S.l(x+44,y+20,x+44,y+80);
@@ -497,11 +497,11 @@ svg:(()=>{
     return s;
   };
   let o='';
-  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृत्या (मालिका):</text>`;
+  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृत्या (मालिका):</text>`;
   for(let i=1;i<=3;i++) o+=drawFlag(5+(i-1)*96,16,i);
   o+=drawFlag(5+3*96,16,0,true);
   o+=S.l(393,5,393,108,'#999',1.5);
-  o+=`<text x="398" y="13" font-size="11" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
+  o+=`<text x="398" y="13" font-size="11" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
   [4,3,2,5].forEach((n,i)=>{
     const x=398+i*96;
     let s=OB(x,16,88,n===4);
@@ -540,11 +540,11 @@ svg:(()=>{
     return s;
   };
   let o='';
-  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृत्या (मालिका):</text>`;
+  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृत्या (मालिका):</text>`;
   for(let i=0;i<3;i++) o+=drawArrows(5+i*96,16,i);
   o+=drawArrows(5+3*96,16,3,true);
   o+=S.l(393,5,393,108,'#999',1.5);
-  o+=`<text x="398" y="13" font-size="11" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
+  o+=`<text x="398" y="13" font-size="11" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
   [3,0,1,2].forEach((rot,i)=>{
     const x=398+i*96;
     o+=drawArrows(x,16,rot)+`<rect x="${x}" y="16" width="88" height="88" fill="${i===0?'#efffee':'transparent'}" stroke="${i===0?'#2d6a1f':'transparent'}" stroke-width="3"/>`;
@@ -576,7 +576,7 @@ svg:(()=>{
     return S.c(x+16,y+44,22)+S.c(x+46,y+44,22)+S.r(x+70,y+20,22,44); // wrong
   };
   let o='';
-  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृत्या:</text>`;
+  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृत्या:</text>`;
   [[5,0],[103,1]].forEach(([x,n])=>{o+=SF(x,16,90);o+=drawQ17(x,16,n);});
   o+=S.t(200,63,'::',18,'#999');
   [[212,2],[310,3]].forEach(([x,n],i)=>{
@@ -584,7 +584,7 @@ svg:(()=>{
     else{o+=SF(x,16,90);o+=drawQ17(x,16,n);}
   });
   o+=S.l(408,5,408,108,'#999',1.5);
-  o+=`<text x="413" y="13" font-size="11" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
+  o+=`<text x="413" y="13" font-size="11" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
   [3,4,5,6].forEach((n,i)=>{const x=413+i*93;o+=OB(x,16,88,n===3);o+=drawQ17(x,16,n);o+=OL(x,16,88,i);});
   return S.w(o,786,110);
 })(),
@@ -614,7 +614,7 @@ svg:(()=>{
     return `<ellipse cx="${cx}" cy="${cy}" rx="30" ry="30" fill="none" stroke="#111" stroke-width="2"/>`;
   };
   let o='';
-  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृत्या:</text>`;
+  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृत्या:</text>`;
   [[5,0],[103,1]].forEach(([x,n])=>{o+=SF(x,16,90);o+=drawQ18(x,16,n);});
   o+=S.t(200,63,'::',18,'#999');
   [[212,2],[310,-1]].forEach(([x,n],i)=>{
@@ -622,7 +622,7 @@ svg:(()=>{
     else{o+=SF(x,16,90);o+=drawQ18(x,16,n);}
   });
   o+=S.l(408,5,408,108,'#999',1.5);
-  o+=`<text x="413" y="13" font-size="11" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
+  o+=`<text x="413" y="13" font-size="11" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
   [3,4,5,6].forEach((n,i)=>{const x=413+i*93;o+=OB(x,16,88,n===3);o+=drawQ18(x,16,n);o+=OL(x,16,88,i);});
   return S.w(o,786,110);
 })(),
@@ -642,7 +642,7 @@ svg:(()=>{
     return S.arr(x+44,y+68,x+44,y+18)+S.c(x+24,y+36,7)+S.c(x+64,y+36,7);
   };
   let o='';
-  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृत्या:</text>`;
+  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृत्या:</text>`;
   [[5,0],[103,1]].forEach(([x,n])=>{o+=SF(x,16,90);o+=drawQ19(x,16,n);});
   o+=S.t(200,63,'::',18,'#999');
   [[212,2],[310,-1]].forEach(([x,n],i)=>{
@@ -650,7 +650,7 @@ svg:(()=>{
     else{o+=SF(x,16,90);o+=drawQ19(x,16,n);}
   });
   o+=S.l(408,5,408,108,'#999',1.5);
-  o+=`<text x="413" y="13" font-size="11" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
+  o+=`<text x="413" y="13" font-size="11" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
   [3,4,5,6].forEach((n,i)=>{const x=413+i*93;o+=OB(x,16,88,n===3);o+=drawQ19(x,16,n);o+=OL(x,16,88,i);});
   return S.w(o,786,110);
 })(),
@@ -678,7 +678,7 @@ svg:(()=>{
     return S.p(`${cx},${cy-28} ${cx-28},${cy+22} ${cx+28},${cy+22}`); // triangle
   };
   let o='';
-  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="Arial" font-weight="bold">प्रश्न आकृत्या:</text>`;
+  o+=`<text x="5" y="13" font-size="11" fill="#1a56a4" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">प्रश्न आकृत्या:</text>`;
   [[5,0],[103,1]].forEach(([x,n])=>{o+=SF(x,16,90);o+=drawQ20(x,16,n);});
   o+=S.t(200,63,'::',18,'#999');
   [[212,2],[310,-1]].forEach(([x,n],i)=>{
@@ -686,7 +686,7 @@ svg:(()=>{
     else{o+=SF(x,16,90);o+=drawQ20(x,16,n);}
   });
   o+=S.l(408,5,408,108,'#999',1.5);
-  o+=`<text x="413" y="13" font-size="11" fill="#555" font-family="Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
+  o+=`<text x="413" y="13" font-size="11" fill="#555" font-family="'Noto Sans Devanagari',Arial" font-weight="bold">उत्तर आकृत्या:</text>`;
   [3,4,5,6].forEach((n,i)=>{const x=413+i*93;o+=OB(x,16,88,n===3);o+=drawQ20(x,16,n);o+=OL(x,16,88,i);});
   return S.w(o,786,110);
 })(),
