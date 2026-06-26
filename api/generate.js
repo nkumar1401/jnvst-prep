@@ -3,7 +3,7 @@
 // SVG figures match real paper style exactly
 
 const S = {
-  w:(c,w,h)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:${w}px;height:auto;display:block">${c}</svg>`,
+  w:(c,w,h)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" style="width:100%;max-width:100%;height:auto;display:block;min-height:80px">${c}</svg>`,
   r:(x,y,w,h,f='none',s='#111',sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`,
   c:(cx,cy,r,f='none',s='#111',sw=2)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`,
   p:(pts,f='none',s='#111',sw=2)=>`<polygon points="${pts}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`,
@@ -19,10 +19,10 @@ const S = {
 };
 
 // Outer box for each cell — blue for question figure, normal for options
-const QB=(x,y,sz=88)=>`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#eef4ff" stroke="#1a56a4" stroke-width="3"/>`;
-const OB=(x,y,sz=88,ok=false)=>`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="${ok?'#efffee':'#fff'}" stroke="${ok?'#2d6a1f':'#333'}" stroke-width="${ok?3:1.5}"/>`;
+const QB=(x,y,sz=100)=>`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="#eef4ff" stroke="#1a56a4" stroke-width="3"/>`;
+const OB=(x,y,sz=100,ok=false)=>`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="${ok?'#efffee':'#fff'}" stroke="${ok?'#2d6a1f':'#333'}" stroke-width="${ok?3:1.5}"/>`;
 const OL=(x,y,sz,i)=>S.t(x+sz/2,y+sz+16,['A','B','C','D'][i],15,'#222');
-const SF=(x,y,sz=88,isQ=false)=>`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="${isQ?'#fffbe6':'#f4f8ff'}" stroke="${isQ?'#e0a000':'#1a56a4'}" stroke-width="${isQ?2.5:2}"/>`;
+const SF=(x,y,sz=100,isQ=false)=>`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="${isQ?'#fffbe6':'#f4f8ff'}" stroke="${isQ?'#e0a000':'#1a56a4'}" stroke-width="${isQ?2.5:2}"/>`;
 
 // ================================================================
 // BHAG 1 — ODD ONE OUT (Q1-4) — 2026 paper exact questions
