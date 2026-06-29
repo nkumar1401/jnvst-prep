@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1a56a4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JNVST Prep">
+<link rel="manifest" href="/manifest.json">
+<title>JNVST Prep — नवोदय विद्यालय इयत्ता 6वी</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a56a4;--bdk:#0f3a75;--blt:#eef4ff;
+  --grn:#2a6010;--glt:#efffee;
+  --red:#9b1c1c;--rlt:#fdf2f2;
+  --amb:#7c4a00;--alt:#fdf3dc;
+  --tx:#111;--mt:#555;--bd:rgba(0,0,0,0.13);
+  --bg:#fff;--bg2:#f4f6f9;--r:10px;--rl:14px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--tx:#f0f0f0;--mt:#aaa;--bd:rgba(255,255,255,0.12);
+    --bg:#1c1c1e;--bg2:#2c2c2e;--blt:#0a2040;--glt:#0a2a10;--rlt:#2a0808;--alt:#2a1a00}
+}
+html,body{height:100%;font-family:'Noto Sans Devanagari',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bg2);color:var(--tx);-webkit-tap-highlight-color:transparent}
+.app{max-width:500px;margin:0 auto;min-height:100vh;background:var(--bg2)}
+
+/* HEADER */
+.hdr{background:var(--blue);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:20}
+.hdr-top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:17px;font-weight:700}
+.hdr-sub{font-size:11px;opacity:.85;margin-top:2px}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:500px;
+  background:var(--bg);border-top:.5px solid var(--bd);display:flex;z-index:20;
+  padding-bottom:env(safe-area-inset-bottom)}
+.nb{flex:1;padding:9px 4px 7px;text-align:center;border:none;background:transparent;
+  cursor:pointer;color:var(--mt);font-size:10px;font-weight:600}
+.nb svg{width:21px;height:21px;display:block;margin:0 auto 3px;stroke:currentColor;
+  fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb.on{color:var(--blue)}
+
+/* SCROLL */
+.scr{overflow-y:auto;padding:12px 12px 80px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:var(--bg);border-radius:var(--r);padding:11px 8px;text-align:center;border:.5px solid var(--bd)}
+.sn{font-size:21px;font-weight:700;color:var(--blue)}
+.sl{font-size:10px;color:var(--mt);margin-top:2px}
+
+/* STREAK */
+.streak{background:var(--alt);border:.5px solid rgba(124,74,0,.25);border-radius:var(--r);
+  padding:9px 13px;display:flex;align-items:center;gap:7px;margin-bottom:12px;
+  font-size:12px;color:var(--amb);font-weight:600}
+
+/* DIVIDER */
+.div{font-size:10px;color:var(--mt);font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;margin:12px 0 7px}
+
+/* PAPER CARD */
+.pc{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--rl);
+  padding:13px;margin-bottom:8px;cursor:pointer}
+.pc:active{transform:scale(.99)}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pc-t{font-size:14px;font-weight:600;color:var(--tx)}
+.pc-s{font-size:11px;color:var(--mt);margin-top:2px}
+.badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px}
+.bb{background:var(--blt);color:var(--bdk)}
+.bg{background:var(--glt);color:var(--grn)}
+.ba{background:var(--alt);color:var(--amb)}
+.bd2{background:var(--glt);color:var(--grn)}
+.prg{height:4px;background:var(--bg2);border-radius:20px;margin-top:8px;overflow:hidden}
+.prb{height:100%;border-radius:20px;background:var(--blue)}
+
+/* DAILY CARD */
+.dc{background:linear-gradient(135deg,var(--blue),var(--bdk));color:#fff;border:none;
+  border-radius:var(--rl);padding:14px;margin-bottom:12px;cursor:pointer;width:100%;text-align:left}
+.dc:active{transform:scale(.99)}
+
+/* TEST HEADER */
+.th{background:var(--blue);color:#fff;padding:11px 14px;position:sticky;top:0;z-index:10}
+.ttr{display:flex;justify-content:space-between;align-items:center}
+.tn{font-size:13px;font-weight:700}
+.xb{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:11px;
+  padding:5px 11px;border-radius:20px;cursor:pointer}
+.tmr{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.timer{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer.warn{color:#fca5a5}
+.qc{font-size:12px;opacity:.85}
+.tpw{height:3px;background:rgba(255,255,255,.3);margin-top:7px;border-radius:20px;overflow:hidden}
+.tpb{height:100%;background:#fff;border-radius:20px;transition:width .3s}
+
+/* DOT NAV */
+.dsc{overflow-x:auto;padding:9px 13px;background:var(--bg);border-bottom:.5px solid var(--bd)}
+.dr{display:flex;gap:5px;width:max-content}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bd);
+  font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--mt);background:var(--bg);flex-shrink:0}
+.dot.ans{background:var(--blt);color:var(--blue);border-color:var(--blue)}
+.dot.cur{border:2.5px solid var(--blue);color:var(--blue)}
+.dot.ok{background:var(--glt);color:var(--grn);border-color:var(--grn)}
+.dot.ng{background:var(--rlt);color:var(--red);border-color:var(--red)}
+
+/* QUESTION AREA */
+.qa{padding:13px 13px 20px}
+.stag{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;margin-bottom:9px}
+.qt{font-size:14px;font-weight:600;line-height:1.65;color:var(--tx);margin-bottom:8px}
+
+/* SVG FIGURE — the key part */
+.fig{margin:8px 0 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg);border-radius:8px;border:1.5px solid var(--bd);padding:8px}
+.fig svg{display:block;width:100% !important;height:auto !important;
+  min-height:100px;max-width:100% !important}
+/* Mobile: ensure figures are large enough to see */
+@media(max-width:480px){
+  .fig{padding:6px 4px}
+  .fig svg{min-height:90px}
+  .qa{padding:10px 10px 20px}
+}
+
+/* PASSAGE BOX */
+.pb{background:var(--blt);border-left:3px solid var(--blue);border-radius:0 var(--r) var(--r) 0;
+  padding:10px 12px;font-size:12px;color:var(--tx);line-height:1.7;margin-bottom:12px}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;
+  border:1px solid var(--bd);border-radius:var(--r);cursor:pointer;
+  background:var(--bg);transition:all .12s;min-height:44px}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--blue);background:var(--blt)}
+.opt.ok{border-color:var(--grn);background:var(--glt)}
+.opt.ng{border-color:var(--red);background:var(--rlt)}
+.ok2{font-size:12px;font-weight:700;min-width:18px;color:var(--mt)}
+.opt.sel .ok2{color:var(--blue)}
+.opt.ok .ok2{color:var(--grn)}
+.opt.ng .ok2{color:var(--red)}
+.ot{font-size:13px;color:var(--tx);line-height:1.5;flex:1}
+
+/* EXPLANATION */
+.exp{background:var(--bg2);border-left:3px solid var(--blue);padding:9px 11px;
+  border-radius:0 var(--r) var(--r) 0;font-size:12px;color:var(--mt);
+  line-height:1.6;margin-top:10px}
+.exp strong{color:var(--tx)}
+
+/* NAV ROW */
+.nr{display:flex;gap:8px;padding:11px 13px;background:var(--bg);
+  border-top:.5px solid var(--bd);position:sticky;bottom:0}
+.nr button{flex:1;padding:11px;border-radius:var(--r);font-size:13px;font-weight:700;
+  cursor:pointer;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.nr button:active{transform:scale(.98)}
+.bpri{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+
+/* RESULT */
+.rh{background:var(--blue);color:#fff;padding:26px 20px;text-align:center}
+.sc{font-size:50px;font-weight:800}
+.rb{padding:13px}
+.ssr{display:flex;justify-content:space-between;align-items:center;
+  padding:11px 13px;background:var(--bg);border:.5px solid var(--bd);
+  border-radius:var(--r);margin-bottom:7px}
+.ssn{font-size:13px;font-weight:600}
+.pg{color:var(--grn);font-size:12px;font-weight:700}
+.po{color:var(--amb);font-size:12px;font-weight:700}
+.pr{color:var(--red);font-size:12px;font-weight:700}
+
+/* GENERATING */
+.gen{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:60vh;padding:32px;text-align:center}
+.spin{width:42px;height:42px;border:4px solid var(--bg2);border-top-color:var(--blue);
+  border-radius:50%;animation:spin .8s linear infinite;margin-bottom:15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* INFO */
+.ic{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--rl);
+  padding:14px;margin-bottom:9px}
+.ic h3{font-size:14px;font-weight:700;margin-bottom:7px}
+.ir{display:flex;justify-content:space-between;padding:7px 0;
+  border-bottom:.5px solid var(--bd);font-size:12px}
+.ir:last-child{border-bottom:none}
+.ir .l{color:var(--mt)}
+.ir .v{font-weight:600}
+
+.page{display:none}
+.page.on{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HOME -->
+<div id="ph" class="page on">
+  <div class="hdr">
+    <div class="hdr-top">
+      <div class="logo">📚 JNVST Prep</div>
+      <span style="font-size:11px;opacity:.85">इयत्ता 6वी · मोफत</span>
+    </div>
+    <div class="hdr-sub">नवोदय विद्यालय प्रवेश परीक्षा सराव — मराठी माध्यम</div>
+  </div>
+  <div class="scr" id="hscr">
+    <div class="streak"><span style="font-size:18px">🔥</span><span id="stxt">आजची सराव सुरू करा!</span></div>
+    <div class="stats">
+      <div class="st"><div class="sn" id="sd">0</div><div class="sl">चाचण्या</div></div>
+      <div class="st"><div class="sn" id="sa">—</div><div class="sl">सरासरी</div></div>
+      <div class="st"><div class="sn" id="sb">—</div><div class="sl">सर्वोत्तम</div></div>
+    </div>
+    <button class="dc" onclick="startDaily()">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-size:15px;font-weight:700">📅 आजची दैनंदिन चाचणी</div>
+          <div style="font-size:11px;opacity:.85;margin-top:3px">20 मिश्र प्रश्न · 24 मिनिटे</div>
+        </div>
+        <span class="badge" style="background:rgba(255,255,255,.2);color:#fff">सुरू करा</span>
+      </div>
+    </button>
+    <div class="div">🧠 मानसिक क्षमता — 20 पेपर</div>
+    <div id="ml"></div>
+    <div class="div">🔢 अंकगणित — 20 पेपर</div>
+    <div id="al"></div>
+    <div class="div">📖 भाषा (मराठी) — 20 पेपर</div>
+    <div id="ll"></div>
+    <div class="div">📝 संपूर्ण सराव — 50 पेपर</div>
+    <div id="fll"></div>
+  </div>
+  <nav class="bnav">
+    <button class="nb on" onclick="showTab('home',this)">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>मुख्यपृष्ठ
+    </button>
+    <button class="nb" onclick="showTab('prog',this)">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>प्रगती
+    </button>
+    <button class="nb" onclick="showTab('info',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>माहिती
+    </button>
+  </nav>
+</div>
+
+<div id="tprog" style="display:none;padding:12px 12px 80px"><div id="pcon"></div></div>
+<div id="tinfo" style="display:none;padding:12px 12px 80px">
+  <div class="ic"><h3>📊 JNVST 2026 परीक्षा नमुना</h3>
+    <div class="ir"><span class="l">एकूण प्रश्न</span><span class="v">80</span></div>
+    <div class="ir"><span class="l">एकूण गुण</span><span class="v">100</span></div>
+    <div class="ir"><span class="l">वेळ</span><span class="v">2 तास</span></div>
+    <div class="ir"><span class="l">नकारात्मक गुण</span><span class="v">नाही ✅</span></div>
+    <div class="ir"><span class="l">मानसिक क्षमता</span><span class="v">40 प्र · 50 गुण</span></div>
+    <div class="ir"><span class="l">अंकगणित</span><span class="v">20 प्र · 25 गुण</span></div>
+    <div class="ir"><span class="l">भाषा चाचणी</span><span class="v">20 प्र · 25 गुण</span></div>
+  </div>
+  <div class="ic"><h3>🧠 MAT — 5 भाग (प्रत्येकी 8 प्रश्न)</h3>
+    <div class="ir"><span class="l">भाग 1</span><span class="v">विषम शोधा (Odd One Out)</span></div>
+    <div class="ir"><span class="l">भाग 2</span><span class="v">आकृती जुळवणे (Figure Matching)</span></div>
+    <div class="ir"><span class="l">भाग 3</span><span class="v">गाळलेला भाग (Missing Part)</span></div>
+    <div class="ir"><span class="l">भाग 4</span><span class="v">आकृती मालिका (Figure Series)</span></div>
+    <div class="ir"><span class="l">भाग 5</span><span class="v">साधर्म्य (Analogy)</span></div>
+  </div>
+  <div class="ic"><h3>💡 परीक्षा टिप्स</h3>
+    <p style="font-size:12px;color:var(--mt);line-height:1.7">• मानसिक क्षमता 50% गुण — रोज आकृत्या पाहून सराव करा<br>• नकारात्मक गुण नाहीत — सर्व प्रश्न सोडवा<br>• 90+ गुण म्हणजे निश्चित निवड<br>• आकृती प्रश्न: आधी प्रश्न आकृती नीट पाहा, मग options</p>
+  </div>
+  <div class="ic" style="text-align:center;padding:18px">
+    <div style="font-size:12px;color:var(--mt)">स्वरासाठी आणि नवोदयचे स्वप्न पाहणाऱ्या प्रत्येक विद्यार्थ्यासाठी ❤️</div>
+    <div style="font-size:11px;color:var(--mt);margin-top:5px">संपूर्ण मोफत · PYQ 2023-2026 आधारित</div>
+  </div>
+</div>
+
+<!-- GENERATING -->
+<div id="pgen" class="page">
+  <div class="gen">
+    <div class="spin"></div>
+    <div style="font-size:16px;font-weight:700;color:var(--tx)" id="gt">चाचणी तयार होत आहे...</div>
+    <div style="font-size:13px;color:var(--mt);margin-top:5px" id="gs">प्रश्न लोड होत आहेत...</div>
+  </div>
+</div>
+
+<!-- TEST -->
+<div id="pt" class="page">
+  <div class="th">
+    <div class="ttr">
+      <div class="tn" id="tnm">पेपर</div>
+      <button class="xb" onclick="exit()">✕ बाहेर</button>
+    </div>
+    <div class="tmr">
+      <div class="timer" id="tmr">00:00</div>
+      <div class="qc" id="qc">प्र 1/10</div>
+    </div>
+    <div class="tpw"><div class="tpb" id="tpb" style="width:0%"></div></div>
+  </div>
+  <div class="dsc"><div class="dr" id="dr"></div></div>
+  <div id="qa" class="qa"></div>
+  <div class="nr">
+    <button id="bpv" onclick="prev()" style="flex:.7">← मागे</button>
+    <button id="bnx" onclick="next()" class="bpri">पुढे →</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="pr" class="page">
+  <div class="rh">
+    <div style="font-size:13px;opacity:.85" id="rpn"></div>
+    <div class="sc" id="rsc">0</div>
+    <div style="font-size:15px;opacity:.85">पैकी <span id="rmx">100</span> गुण</div>
+    <div style="font-size:13px;opacity:.9;margin-top:7px" id="rvd"></div>
+  </div>
+  <div class="rb">
+    <div class="div">विभागनिहाय कामगिरी</div>
+    <div id="sbd"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button onclick="review()" style="flex:1;padding:11px;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--bd);background:var(--bg);color:var(--tx)">उत्तरे तपासा</button>
+      <button onclick="home()" style="flex:1;padding:11px;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;border:none;background:var(--blue);color:#fff">मुख्यपृष्ठ</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ── PAPER DEFINITIONS ──────────────────────────────────────────
+const PAPERS={
+  mat:Array.from({length:20},(_,i)=>({id:`mat_${i+1}`,title:`मानसिक क्षमता — पेपर ${i+1}`,sec:'mat',qs:10,marks:12.5,mins:15})),
+  arith:Array.from({length:20},(_,i)=>({id:`arith_${i+1}`,title:`अंकगणित — पेपर ${i+1}`,sec:'arith',qs:10,marks:12.5,mins:15})),
+  lang:Array.from({length:20},(_,i)=>({id:`lang_${i+1}`,title:`भाषा — पेपर ${i+1}`,sec:'lang',qs:10,marks:12.5,mins:15})),
+  mock:Array.from({length:50},(_,i)=>({id:`mock_${i+1}`,title:`संपूर्ण सराव चाचणी ${i+1}`,sec:'full',qs:80,marks:100,mins:120}))
+};
+const ALL=[...PAPERS.mat,...PAPERS.arith,...PAPERS.lang,...PAPERS.mock];
+const PROMPTS={
+  mat:'Generate 10 JNVST Class 6 Mental Ability MCQ. All non-verbal. JSON array [{q,opts:["A)..","B)..","C)..","D).."],ans:"A",exp:"..."}]',
+  arith:'Arithmetic: Generate 10 JNVST Class 6 Arithmetic MCQ in Marathi. JSON array [{q,opts:["A)..","B)..","C)..","D).."],ans:"A",exp:"..."}]',
+  lang:'Language: Generate 10 JNVST Class 6 Marathi भाषा comprehension MCQ. JSON array [{q,opts:["A)..","B)..","C)..","D).."],ans:"A",exp:"..."}]',
+  full:'Generate 80 JNVST Class 6 MCQ: 40 MAT, 20 Arithmetic, 20 Marathi. JSON [{section:"Mental Ability"|"Arithmetic"|"Language",q,opts:["A)..","B)..","C)..","D).."],ans:"A",exp:"..."}]',
+  daily:'Generate 20 JNVST MCQ mix: 8 MAT, 6 Arithmetic, 6 Marathi. JSON [{section:"Mental Ability"|"Arithmetic"|"Language",q,opts:["A)..","B)..","C)..","D).."],ans:"A",exp:"..."}]'
+};
+
+// ── STATE ──────────────────────────────────────────────────────
+let ST={paper:null,qs:[],cur:0,ans:{},tint:null,rev:false};
+let RES={};
+let streak=0;
+try{RES=JSON.parse(localStorage.getItem('jnvst_r')||'{}');}catch(e){}
+try{streak=parseInt(localStorage.getItem('jnvst_s')||'0');}catch(e){}
+const save=()=>{try{localStorage.setItem('jnvst_r',JSON.stringify(RES));}catch(e){}};
+
+// ── RENDER HOME ────────────────────────────────────────────────
+function renderHome(){
+  const vals=Object.values(RES);
+  document.getElementById('sd').textContent=vals.length;
+  if(vals.length){
+    const pcts=vals.map(r=>Math.round(r.score/r.max*100));
+    document.getElementById('sa').textContent=Math.round(pcts.reduce((a,b)=>a+b)/pcts.length)+'%';
+    document.getElementById('sb').textContent=Math.max(...pcts)+'%';
+  }
+  document.getElementById('stxt').textContent=streak>0?`${streak} दिवसांची streak — चांगले!`:'आजची सराव सुरू करा!';
+  document.getElementById('ml').innerHTML=PAPERS.mat.map(pcHTML).join('');
+  document.getElementById('al').innerHTML=PAPERS.arith.map(pcHTML).join('');
+  document.getElementById('ll').innerHTML=PAPERS.lang.map(pcHTML).join('');
+  document.getElementById('fll').innerHTML=PAPERS.mock.map(pcHTML).join('');
+}
+
+function pcHTML(p){
+  const r=RES[p.id];
+  const pct=r?Math.round(r.score/r.max*100):0;
+  const badge=r?`<span class="badge bd2">✓ ${Math.round(r.score)}/${Math.round(r.max)}</span>`
+    :`<span class="badge ${p.sec==='arith'?'bg':p.sec==='lang'?'ba':'bb'}">सुरू</span>`;
+  const ql=p.sec==='full'?'80 प्रश्न':'10 प्रश्न';
+  return `<div class="pc" onclick="launch('${p.id}')">
+    <div class="pc-top"><div>
+      <div class="pc-t">${p.title}</div>
+      <div class="pc-s">${ql} · ${p.mins} मि · नकारात्मक गुण नाहीत</div>
+    </div>${badge}</div>
+    ${r?`<div class="prg"><div class="prb" style="width:${pct}%"></div></div>`:''}
+  </div>`;
+}
+
+// ── LAUNCH ─────────────────────────────────────────────────────
+async function launch(id){
+  const p=ALL.find(x=>x.id===id);
+  if(!p) return;
+  showPage('pgen');
+  document.getElementById('gt').textContent=`${p.title} तयार होत आहे...`;
+  document.getElementById('gs').textContent='प्रश्न लोड होत आहेत...';
+  try{
+    const qs=await fetchQs(PROMPTS[p.sec]||PROMPTS.mat,p.qs);
+    beginTest(p,qs);
+  }catch(e){
+    alert('चाचणी सुरू करता आली नाही: '+e.message);
+    home();
+  }
+}
+
+async function startDaily(){
+  const today=new Date().toLocaleDateString('mr-IN',{day:'numeric',month:'short'});
+  const p={id:'daily_'+new Date().toISOString().slice(0,10),
+    title:`दैनंदिन चाचणी — ${today}`,sec:'daily',qs:20,marks:20,mins:24};
+  showPage('pgen');
+  document.getElementById('gt').textContent='दैनंदिन चाचणी तयार होत आहे...';
+  document.getElementById('gs').textContent='20 मिश्र प्रश्न लोड होत आहेत...';
+  try{
+    const qs=await fetchQs(PROMPTS.daily,20);
+    beginTest(p,qs);
+  }catch(e){
+    alert('चाचणी सुरू करता आली नाही: '+e.message);
+    home();
+  }
+}
+
+async function fetchQs(prompt,count){
+  const r=await fetch('/api/generate',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({prompt,count})
+  });
+  if(!r.ok){const e=await r.json().catch(()=>({error:r.statusText}));throw new Error(e.error||'Server error');}
+  const d=await r.json();
+  if(!d.questions?.length) throw new Error('प्रश्न मिळाले नाहीत');
+  return d.questions;
+}
+
+// ── TEST ───────────────────────────────────────────────────────
+function beginTest(paper,qs){
+  ST={paper,qs,cur:0,ans:{},tint:null,rev:false};
+  showPage('pt');
+  document.getElementById('tnm').textContent=paper.title;
+  renderQ();
+  startTimer(paper.mins*60);
+}
+
+function renderQ(){
+  const{qs,cur,ans,rev}=ST;
+  const q=qs[cur];
+  const a=ans[cur];
+  const done=a!==undefined;
+  document.getElementById('qc').textContent=`प्र ${cur+1}/${qs.length}`;
+  document.getElementById('tpb').style.width=Math.round((cur+1)/qs.length*100)+'%';
+  document.getElementById('bpv').style.opacity=cur===0?'0.4':'1';
+  document.getElementById('bnx').textContent=cur===qs.length-1?(rev?'पूर्ण':'समाप्त ✓'):'पुढे →';
+
+  const sec=q.section||'Mental Ability';
+  const sc=sec.includes('Arith')||sec==='अंकगणित'?'bg':sec.includes('Lang')||sec==='भाषा'?'ba':'bb';
+  const sl=sec.includes('Arith')||sec==='अंकगणित'?'अंकगणित':sec.includes('Lang')||sec==='भाषा'?'भाषा':'मानसिक क्षमता';
+  const ck=(q.ans||'').charAt(0).toUpperCase();
+
+  // Build options HTML
+  const optList=(q.opts||q.options||[]);
+  const optsHTML=optList.map((o,i)=>{
+    const k=String.fromCharCode(65+i);
+    let cls='opt';
+    if(done||rev){
+      if(i===a) cls+=k===ck?' ok':' ng';
+      else if(k===ck) cls+=' ok';
+    } else if(i===a) cls+=' sel';
+    const cl=!done&&!rev;
+    return `<div class="${cls}" onclick="${cl?`pick(${i})`:''}" style="${!cl?'cursor:default':''}">
+      <span class="ok2">${k}</span>
+      <span class="ot">${o.replace(/^[A-D][.)]\s*/,'')}</span>
+    </div>`;
+  }).join('');
+
+  const expHTML=(done||rev)&&q.exp?`<div class="exp"><strong>स्पष्टीकरण:</strong> ${q.exp}</div>`:'';
+
+  // Handle passage questions
+  const qText=q.q||q.question||'';
+  let html='';
+  html+=`<span class="stag ${sc}">${sl}</span>`;
+
+  if(qText.includes('📖 उतारा वाचा:')&&qText.includes('प्रश्न:')){
+    const parts=qText.split('प्रश्न:');
+    const ptxt=parts[0].replace('📖 उतारा वाचा:','').replace(/^["'\s]+|["'\s]+$/g,'').trim();
+    const qtxt=parts[1].trim();
+    html+=`<div class="pb">📖 <strong>उतारा वाचा:</strong><br><br>${ptxt}</div>`;
+    html+=`<div class="qt">प्र${cur+1}. ${qtxt}</div>`;
+  } else {
+    html+=`<div class="qt">प्र${cur+1}. ${qText}</div>`;
+  }
+
+  // SVG figure — render inline
+  if(q.svg) html+=`<div class="fig">${q.svg}</div>`;
+
+  html+=`<div class="opts">${optsHTML}</div>${expHTML}`;
+  document.getElementById('qa').innerHTML=html;
+  renderDots();
+}
+
+function renderDots(){
+  const{qs,cur,ans,rev}=ST;
+  document.getElementById('dr').innerHTML=qs.map((q,i)=>{
+    let c='dot';
+    if(i===cur)c+=' cur';
+    if(ans[i]!==undefined){
+      if(rev){const k=String.fromCharCode(65+ans[i]);const ck=(q.ans||'').charAt(0).toUpperCase();c+=k===ck?' ok':' ng';}
+      else c+=' ans';
+    }
+    return `<div class="${c}" onclick="jump(${i})">${i+1}</div>`;
+  }).join('');
+}
+
+function pick(i){ST.ans[ST.cur]=i;renderQ();}
+function next(){
+  if(ST.cur<ST.qs.length-1){ST.cur++;renderQ();}
+  else if(ST.rev)home();
+  else finish();
+}
+function prev(){if(ST.cur>0){ST.cur--;renderQ();}}
+function jump(i){ST.cur=i;renderQ();}
+
+function finish(){
+  clearInterval(ST.tint);
+  const{qs,ans,paper}=ST;
+  let correct=0;const sm={};
+  qs.forEach((q,i)=>{
+    const s=q.section||'Mental Ability';
+    if(!sm[s])sm[s]={c:0,t:0};
+    sm[s].t++;
+    const k=ans[i]!==undefined?String.fromCharCode(65+ans[i]):'';
+    const ck=(q.ans||'').charAt(0).toUpperCase();
+    if(k===ck){correct++;sm[s].c++;}
+  });
+  const score=Math.round(correct/qs.length*paper.marks);
+  RES[paper.id]={score,max:paper.marks};save();
+  const today=new Date().toISOString().slice(0,10);
+  const last=localStorage.getItem('jnvst_ld');
+  if(last!==today){
+    streak=last===new Date(Date.now()-86400000).toISOString().slice(0,10)?streak+1:1;
+    localStorage.setItem('jnvst_s',streak);
+    localStorage.setItem('jnvst_ld',today);
+  }
+  showResult(score,paper.marks,correct,qs.length,sm);
+}
+
+function showResult(score,max,correct,total,sm){
+  showPage('pr');
+  document.getElementById('rpn').textContent=ST.paper.title;
+  document.getElementById('rsc').textContent=Math.round(score);
+  document.getElementById('rmx').textContent=Math.round(max);
+  const pct=Math.round(score/max*100);
+  const v=pct>=90?'🏆 उत्कृष्ट! परीक्षेसाठी तयार!':pct>=75?'👍 चांगले! आणखी सराव करा.':pct>=60?'💪 सुधारत आहात!':'📚 आणखी सराव आवश्यक.';
+  document.getElementById('rvd').textContent=`${correct}/${total} बरोबर · ${v}`;
+  document.getElementById('sbd').innerHTML=Object.entries(sm).map(([n,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    const cl=p>=75?'pg':p>=50?'po':'pr';
+    return `<div class="ssr"><div class="ssn">${n}</div>
+      <div style="display:flex;gap:7px;align-items:center">
+        <span style="font-size:12px;color:var(--mt)">${v.c}/${v.t}</span>
+        <span class="${cl}">${p}%</span>
+      </div></div>`;
+  }).join('');
+}
+
+function review(){ST.rev=true;ST.cur=0;showPage('pt');document.getElementById('tnm').textContent='उत्तरे: '+ST.paper.title;document.getElementById('tmr').textContent='—';renderQ();}
+function exit(){if(confirm('चाचणी सोडायची?')){clearInterval(ST.tint);home();}}
+function home(){showPage('ph');renderHome();}
+
+function startTimer(s){
+  clearInterval(ST.tint);let r=s;
+  const el=document.getElementById('tmr');
+  ST.tint=setInterval(()=>{
+    r--;
+    const m=Math.floor(r/60),sc=r%60;
+    el.textContent=String(m).padStart(2,'0')+':'+String(sc).padStart(2,'0');
+    el.className='timer'+(r<60?' warn':'');
+    if(r<=0){clearInterval(ST.tint);finish();}
+  },1000);
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+
+function showTab(tab,btn){
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const hs=document.getElementById('hscr');
+  hs.style.display=tab==='home'?'':'none';
+  document.getElementById('tprog').style.display=tab==='prog'?'block':'none';
+  document.getElementById('tinfo').style.display=tab==='info'?'block':'none';
+  if(tab==='prog')renderProg();
+}
+
+function renderProg(){
+  const done=ALL.filter(p=>RES[p.id]);
+  if(!done.length){document.getElementById('pcon').innerHTML='<div style="text-align:center;padding:40px;color:var(--mt);font-size:13px">अजून कोणतीही चाचणी नाही.<br>सराव सुरू करा!</div>';return;}
+  const bS={};
+  done.forEach(p=>{const r=RES[p.id];const pct=Math.round(r.score/r.max*100);(bS[p.sec]=bS[p.sec]||[]).push(pct);});
+  let html='';
+  [['mat','🧠 मानसिक क्षमता'],['arith','🔢 अंकगणित'],['lang','📖 भाषा'],['full','📝 संपूर्ण'],['daily','📅 दैनंदिन']].forEach(([s,l])=>{
+    const a=bS[s];if(!a?.length)return;
+    const avg=Math.round(a.reduce((x,y)=>x+y)/a.length);const best=Math.max(...a);
+    const cl=avg>=75?'pg':avg>=50?'po':'pr';
+    html+=`<div class="ic"><h3>${l}</h3>
+      <div class="ir"><span class="l">चाचण्या</span><span class="v">${a.length}</span></div>
+      <div class="ir"><span class="l">सरासरी</span><span class="v ${cl}">${avg}%</span></div>
+      <div class="ir"><span class="l">सर्वोत्तम</span><span class="v pg">${best}%</span></div>
+      <div class="prg" style="margin-top:7px"><div class="prb" style="width:${avg}%"></div></div>
+    </div>`;
+  });
+  document.getElementById('pcon').innerHTML=html;
+}
+
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+renderHome();
+</script>
+</body>
+</html>
